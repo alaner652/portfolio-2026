@@ -6,7 +6,6 @@ export const alt = 'small R — About'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/** /about：頭像 + 「我是 small R。」+ 語言 logo */
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await ogLocale(params)
   const d = getDict(locale).about

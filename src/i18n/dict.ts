@@ -1,9 +1,5 @@
 import type { Locale } from '@/i18n/config'
 
-/* ── 介面字串 ──
-   zh 是原文。en 裡「介面標籤」（按鈕、欄位名、數量）已經是英文；
-   「他自己寫的句子」照原文意思翻。 */
-
 export const zh = {
   nav: {
     about: '關於',
@@ -19,10 +15,12 @@ export const zh = {
     skip: '跳到主要內容',
   },
   footer: {
-    ask: '有東西想一起做？',
+    ask: '一起做點有用的東西。',
+    scope: '工程合作、軟體專案、產品開發，或長期的技術合作，都可以聊。',
     askHire: '說說你想做什麼 ↓',
     copy: '複製',
     orEmail: '或寄信',
+    orDiscord: '或用',
     copied: '已複製',
     copiedLive: '信箱已複製',
     hireNote: '做什麼、給誰用、大概什麼時候要。不用寫規格書，Discord 回得比信快。',
@@ -33,17 +31,17 @@ export const zh = {
   },
   home: {
     hi: '嗨，我是 small R —',
-    line1: '不只寫程式，',
-    line2: '也打造自己的產品。',
-    /** line2 裡要變橘的那段字 */
-    accent: '產品',
-    cta: '看我做過的東西 →',
-    tagline: '寫網站、做資安、也做遊戲。',
+    line1: 'Systems Engineer',
+    line2: '& Builder.',
+    accent: 'Builder',
+    cta: '看作品 →',
+    cta2: '談合作',
+    tagline: '設計可靠的系統，把產品做出來，把複雜的問題變成能用的解法。',
     offDuty: '工作之外',
     skills: '會的東西',
     contributions: (n: string) => `最近一年 ${n} 次貢獻`,
     bentoLabel: '工作之外、技能、GitHub',
-    work: '做過的東西',
+    work: '精選作品',
     allWork: (n: number) => `全部 ${n} 個 →`,
     caseLink: '看完整介紹 →',
     more: (n: number) => `還有 ${n} 個 →`,
@@ -54,14 +52,15 @@ export const zh = {
   },
   projects: {
     title: '做過的東西',
-    h1a: '還在跑的，',
-    h1b: '以及一些已經停了的',
-    note: '停掉的也留著 ↓',
+    h1a: '做過的系統，',
+    h1b: '和它們現在的狀態',
+    note: '上線、開發中、已停止 ↓',
     all: '全部',
     search: '搜尋',
     searchPlaceholder: '專案或技術',
     empty: (q: string) => `沒有符合「${q}」的專案。`,
     caseLink: '看完整介紹 →',
+    status: '狀態',
     category: '分類',
     tech: '技術',
     links: '連結',
@@ -78,7 +77,7 @@ export const zh = {
       string,
       string
     >,
-    description: 'small R (alaner652) 做過的東西：還在跑的、開源的，以及一些已經停了的。',
+    description: 'small R (alaner652) 做過的系統與產品，以及每一個現在的狀態：上線、開發中或已停止。',
   },
   blog: {
     title: '心得分享',
@@ -124,11 +123,11 @@ export const zh = {
     ridingPrev: '上一張',
     ridingNext: '下一張',
     description:
-      'small R (alaner652) 的經歷與會的東西。全端工程師，在大學電算中心做授權範圍內的資安工作。',
+      'small R (alaner652) 的經歷與會的東西。系統工程師，替學校交付實際上線的系統，在大學電算中心做授權範圍內的資安工作。',
   },
   resume: {
     title: '履歷',
-    role: '全端工程師 · 資安',
+    role: '系統工程師 · 資安',
     experience: '經歷',
     projects: '專案',
     skills: '技能',
@@ -136,7 +135,7 @@ export const zh = {
     offDuty: '工作之外',
     location: '台北 · GMT+8',
     signature: '— small R',
-    description: '吳宸麒 — 全端工程師，專注在資安、自動化與逆向。',
+    description: '吳宸麒 — 系統工程師，專注在系統交付、資安與整合。',
   },
   hire: {
     title: '接案',
@@ -168,9 +167,9 @@ export const zh = {
       '找 small R 接 Roblox 案：戰鬥系統、技能與打擊感、遊戲系統，也能接整個遊戲。客戶評價、接案紀錄和作品都在這頁。按案報價，PayPal 收款。',
   },
   site: {
-    title: 'alaner652 — Software Engineer, Security, Builder',
+    title: 'alaner652 — Systems Engineer & Builder',
     description:
-      'small R（alaner652），台北的全端工程師，專注資安。用攻擊者的視角把產品做到上線；在大學電算中心做授權範圍內的資安與內部自動化。',
+      'small R（alaner652），台北的系統工程師。設計並交付組織實際在用的資訊系統，也在大學電算中心做授權範圍內的資安與內部自動化。',
   },
 }
 
@@ -191,10 +190,13 @@ export const en: Dict = {
     skip: 'Skip to content',
   },
   footer: {
-    ask: 'Got something to build together?',
+    ask: "Let's build something meaningful.",
+    scope:
+      'Open to engineering collaborations, software projects, product development, and long-term technical partnerships.',
     askHire: 'Tell me what you want to build ↓',
     copy: 'Copy',
     orEmail: 'or email',
+    orDiscord: 'or on',
     copied: 'Copied',
     copiedLive: 'Email copied',
     hireNote:
@@ -206,16 +208,18 @@ export const en: Dict = {
   },
   home: {
     hi: "Hi, I'm small R —",
-    line1: "I don't just write code,",
-    line2: 'I build my own products.',
-    accent: 'products',
-    cta: "See what I've built →",
-    tagline: 'Websites, security, and games.',
+    line1: 'Systems Engineer',
+    line2: '& Builder.',
+    accent: 'Builder',
+    cta: 'Explore my work →',
+    cta2: "Let's collaborate",
+    tagline:
+      'Designing reliable systems, building meaningful products, and turning complex problems into practical solutions.',
     offDuty: 'Off duty',
     skills: 'Skills',
     contributions: (n) => `${n} contributions in the last year`,
     bentoLabel: 'Off duty, skills, GitHub',
-    work: 'Work',
+    work: 'Selected work',
     allWork: (n) => `All ${n} →`,
     caseLink: 'Read the case →',
     more: (n) => `${n} more →`,
@@ -226,14 +230,15 @@ export const en: Dict = {
   },
   projects: {
     title: 'Work',
-    h1a: 'Still running,',
-    h1b: 'and a few that stopped',
-    note: 'The stopped ones stay too ↓',
+    h1a: 'Systems I’ve built,',
+    h1b: 'and where they stand',
+    note: 'Live, in progress, stopped ↓',
     all: 'All',
     search: 'Search',
     searchPlaceholder: 'project or tech',
     empty: (q) => `No projects match "${q}".`,
     caseLink: 'Read the case →',
+    status: 'Status',
     category: 'Category',
     tech: 'Stack',
     links: 'Links',
@@ -248,7 +253,7 @@ export const en: Dict = {
     link: { github: 'GitHub', video: 'Video', roblox: 'Roblox', live: 'Live site' },
     categories: { Web: 'Web', AI: 'AI', 工具: 'Tools', 遊戲: 'Games', 資安: 'Security' },
     description:
-      'Things small R (alaner652) has built: still running, open source, and a few that stopped.',
+      'Systems and products small R (alaner652) has built, and where each one stands: live, in progress or stopped.',
   },
   blog: {
     title: 'Writing',
@@ -294,11 +299,11 @@ export const en: Dict = {
     ridingPrev: 'Previous photo',
     ridingNext: 'Next photo',
     description:
-      'small R (alaner652): background and skills. Full-stack engineer doing authorized security work at a university computing center.',
+      'small R (alaner652): background and skills. Systems engineer who delivers systems a school runs on and does authorized security work at a university computing center.',
   },
   resume: {
     title: 'Resume',
-    role: 'Full-stack engineer · Security',
+    role: 'Systems engineer · Security',
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',
@@ -307,7 +312,7 @@ export const en: Dict = {
     location: 'Taipei · GMT+8',
     signature: '— small R',
     description:
-      'Wu Chen-Chi — full-stack engineer focused on security, automation and reverse engineering.',
+      'Wu Chen-Chi — systems engineer focused on delivery, security and integration.',
   },
   hire: {
     title: 'Hire',
@@ -344,11 +349,9 @@ export const en: Dict = {
   site: {
     title: zh.site.title,
     description:
-      "small R (alaner652), a full-stack engineer in Taipei focused on security. Ships products with an attacker's eye; does authorized security work and internal automation at a university computing center.",
+      'small R (alaner652), a systems engineer in Taipei. Designs and delivers information systems that organizations actually run on, and does authorized security work and internal automation at a university computing center.',
   },
 }
-
-/* en 的句子（標語、手寫註記、自介）是照原文意思翻的；內容（作品、年份故事、服務…）在 content.en.ts。 */
 
 export const DICTS: Record<Locale, Dict> = { zh, en }
 export const getDict = (locale: Locale) => DICTS[locale]

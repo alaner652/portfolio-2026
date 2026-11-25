@@ -9,7 +9,6 @@ import { content } from '@/i18n/content'
 import { t } from '@/i18n/server'
 import { cn } from '@/lib/utils'
 
-/** 頁首：左邊一張方形照片，右邊手寫「嗨 —」、大標、自介、手寫簽名。手機照片滿版在上。 */
 export function AboutHero() {
   const d = t().about
   const { ABOUT_WHO } = content()
@@ -67,7 +66,6 @@ export function AboutHero() {
   )
 }
 
-/** 四句一路上學到的話：桌面四格細線分隔，手機橫向捲。 */
 export function Beliefs() {
   const { ABOUT_WORDS } = content()
   return (
@@ -100,7 +98,6 @@ export function Beliefs() {
   )
 }
 
-/** 年份清單：巨大的空心年份（只放區間的第一個年份），現在那一年填橘；右邊標題和一句話。 */
 export function Timeline() {
   const d = t().about
   const { JOURNEY } = content()
@@ -166,8 +163,6 @@ export function Timeline() {
   )
 }
 
-/** 會的東西：條列。左邊標題，右邊一組一列（mono 分類 + 一排技術），
-    有 logo 的前面帶小磚（跟首頁 Bento 同一組 svg），沒有的只放文字。 */
 export function SkillList() {
   const d = t().about
   const { SKILLS } = content()
@@ -183,7 +178,6 @@ export function SkillList() {
             <div className="text-text-3 font-mono text-[11px] md:pt-2.5 md:text-[13px]">
               {g.label}
             </div>
-            {/* 每項一顆同款細框標籤：有沒有 logo 都裝在一樣的框裡，才不會像圖掉了；框也把項目邊界分清楚 */}
             <ul className="mt-2 flex flex-wrap gap-2 md:mt-0">
               {g.items.map((name) => (
                 <li
@@ -202,7 +196,6 @@ export function SkillList() {
   )
 }
 
-/** 工作之外：滿版一張正面迎來的追焦照收尾，標題壓在照片左下；底下四張照真實比例錯落排，點了放大。 */
 export function Riding() {
   const d = t().about
   return (

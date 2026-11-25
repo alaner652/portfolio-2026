@@ -1,34 +1,29 @@
 @import 'tailwindcss';
 
 @theme {
-  /* 站上所有 hover 轉場都是 180ms，設成預設值就不用每個 class 再寫一次 */
 }
 
 @theme inline {
-  /* ── 色票（design-handoff/HANDOFF.md）──
-     暗色為主、一個橘色、灰階分層。沒有光暈、沒有彩色陰影、沒有分類色盤。 */
-  --color-bg: #0e1013; /* 頁面底 */
-  --color-bg-deep: #0a0b0d; /* 履歷頁底、強調區塊底 */
+  --color-bg: #0e1013;
+  --color-bg-deep: #0a0b0d;
   --color-surface: #16191d;
   --color-raised: #1e2227;
-  --color-line: #23272d; /* 分隔線 */
-  --color-border: #2a2e34; /* 元件外框 */
-  --color-border-strong: #3a3f46; /* 按鈕外框、空心字描邊 */
+  --color-line: #23272d;
+  --color-border: #2a2e34;
+  --color-border-strong: #3a3f46;
   --color-text: #f2efe9;
-  --color-text-body: #c4c7cd; /* 長文正文 */
+  --color-text-body: #c4c7cd;
   --color-text-2: #a3a7ae;
   --color-text-3: #7c8189;
-  --color-accent: #ff8648; /* 唯一強調色 */
+  --color-accent: #ff8648;
   --color-accent-hover: #ff9d68;
-  --color-on-accent: #120a05; /* 橘底上的字 */
+  --color-on-accent: #120a05;
   --color-accent-soft: rgba(255, 134, 72, 0.12);
   --color-selection: #5a2a12;
   --color-selection-text: #ffd9c4;
-  --color-live: #4ade80; /* 首頁「最近」那顆綠點，只用在這裡 */
-  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1); /* 跟 src/lib/motion.ts 的 ease.out 同一條 */
+  --color-live: #4ade80;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
 
-  /* ── 字級 ──
-     內文級距沿用；頁面上的大字（88/104/112/120/140）直接照稿寫 clamp，不另起名字。 */
   --text-2xs: 0.72rem;
   --text-xs: 0.8rem;
   --text-sm: 0.875rem;
@@ -41,27 +36,18 @@
   --text-lg--line-height: inherit;
   --text-xl--line-height: inherit;
   --text-lead: clamp(1.05rem, 1.7vw, 1.25rem);
-  --text-h2: clamp(1.75rem, 3.2vw, 3.5rem); /* 區塊標題 56px */
-  --text-h1: clamp(2.25rem, 5vw, 4rem); /* 內頁標題 64px */
+  --text-h2: clamp(1.75rem, 3.2vw, 3.5rem);
+  --text-h1: clamp(2.25rem, 5vw, 4rem);
 
-  /* ── 字體（三種，各有工作）──
-     Noto Sans TC：全部內文與標題（粗標題用 900）。
-     JetBrains Mono：只用在導覽編號、日期、閱讀時間、小標籤。
-     Caveat：手寫註記，每頁一兩處；沒有中文字，所以中文接霞鶩文楷。 */
   --font-body: var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand: var(--font-caveat), 'LXGW WenKai TC', var(--font-noto-tc), cursive;
 
-  /* ── 圓角 ──
-     稿上幾乎沒有圓角：相片 2px、截圖 4–6px、按鈕膠囊。card 留給 Bento 那三格。 */
   --radius-chip: 6px;
   --radius-card: 10px;
   --radius-photo: 2px;
 }
 
-/* ── 版面 ──
-   wrap：1320 寬 + 左右 40（手機 20），全站共用。
-   outline-num：空心的大數字（年份、月份、作品數），字填頁面底色、描一條細線。 */
 @utility wrap {
   width: 100%;
   max-width: 1320px;
@@ -79,8 +65,6 @@
   -webkit-text-stroke: 1px var(--color-border-strong);
 }
 
-/* ── 導覽列與 Footer ──
-   em：信箱 hover 時 4px 橘底線從左畫出來。 */
 .em {
   background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0% 4px no-repeat;
   transition: background-size 0.45s var(--ease-out-soft);
@@ -90,9 +74,6 @@
   background-size: 100% 4px;
 }
 
-/* ── 文章內文（.prose-portfolio）──
-   稿：正文 17/1.9 text-body、首段放大一級、h2 黑體、拉出來的引言 34/900 左邊 4px 橘線、
-   行內程式碼偏橘、連結橘色底線、程式碼區塊深底上下線 + 行號。 */
 .prose-portfolio {
   font-size: 17px;
   line-height: 1.9;
@@ -106,7 +87,7 @@
   color: var(--color-text);
   line-height: 1.3;
   margin-bottom: 0.6em;
-  scroll-margin-top: 88px; /* 錨點跳轉時標題不能被 sticky nav 蓋住 */
+  scroll-margin-top: 88px;
 }
 .prose-portfolio h1 {
   font-size: clamp(1.6rem, 3vw, 2rem);
@@ -127,14 +108,12 @@
 .prose-portfolio > *:first-child {
   margin-top: 0;
 }
-/* 導言：第一段放大一級、用主文字色 */
 .prose-portfolio > p:first-child {
   font-size: 1.3em;
   line-height: 1.8;
   font-weight: 500;
   color: var(--color-text);
 }
-/* 作品案例的一段（詳情頁的編號區塊裡）：標題已經在左欄，所以不放大第一段；字級跟詳情頁其他區塊一致 */
 .prose-portfolio.prose-section {
   font-size: 15px;
 }
@@ -195,7 +174,6 @@
   color: inherit;
   font-size: inherit;
 }
-/* 行號：每行一個 .code-line，前面用 counter 印號碼；user-select none 所以不會被選到或複製 */
 .prose-portfolio .code-line::before {
   counter-increment: line;
   content: counter(line);
@@ -232,7 +210,6 @@
   border-top: 1px solid var(--color-line);
   margin: 2.5em 0;
 }
-/* 拉出來的一句話：全文最值得記住的那句 */
 .prose-portfolio blockquote {
   margin: 1.8em 0;
   padding-left: 1em;
@@ -284,7 +261,6 @@
   border-bottom: none;
 }
 
-/* 履歷裡的要點：比文章小一號，清單貼著標題 */
 .prose-portfolio.prose-cv {
   font-size: 14.5px;
   line-height: 1.8;
@@ -301,7 +277,6 @@
   margin-bottom: 0;
 }
 
-/* mermaid：用載入的字體（含中文） */
 .mermaid,
 .mermaid text,
 .mermaid .nodeLabel,
@@ -313,7 +288,6 @@
   font-size: 0.82em;
 }
 
-/* 補充框（Card / TaskList）：裡面的段落和清單不要再吃外邊距 */
 .prose-portfolio .mdx-card > :last-child {
   margin-bottom: 0;
 }
@@ -325,7 +299,6 @@
   color: var(--color-text);
 }
 
-/* 空心大字（/projects 的列編號）：線稿，滑到那列或選到就填成橘色實心 */
 .ghost {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--color-border-strong);
@@ -335,9 +308,6 @@
   -webkit-text-stroke: 0;
 }
 
-/* ── 動畫（docs/動畫設計.md）──
-   元件層的動畫走 motion（src/components/motion/*）；這裡只放三種純 CSS 就夠的：
-   換頁（View Transitions）、跑馬燈（常駐）、hover 過渡的 easing。 */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(.page) {
     animation: page-out 0.22s var(--ease-out-soft) both;
@@ -373,12 +343,8 @@
   }
 }
 
-/* ── 導覽列底下的區塊 ──
-   導覽列浮在頁面上不佔版面，main 從最上緣開始、用 padding-top 讓出 --nav-h。
-   頁首如果有自己的底（照片、斜紋、履歷的深色桌面），加 data-nav-overlay：往上墊到膠囊底下，
-   再用同樣的 padding 把內容推回原位，底色才會一路鋪到頁面頂端。只加在每頁最上面那一塊。 */
 :root {
-  --nav-h: 70px; /* Nav：pt-3 (12) + h-14 (56) + 上下邊框 (2) */
+  --nav-h: 70px;
 }
 [data-nav-overlay] {
   margin-top: calc(var(--nav-h) * -1);
@@ -391,14 +357,6 @@
   }
 }
 
-/* ── 背景點綴（全部靜態，沒有動畫）──
-   grain：整頁一層很淡的顆粒，fixed、不吃滑鼠，讓大面積暗底不是一塊平的。
-   每一區用不同的點綴，免得整站到處長得一樣（2026-10-17，他嫌全站點陣單調又詭異）：
-   stripes：135° 細斜紋，取自設計稿佔位圖的斜紋，用在首頁 Hero（沒照片時）和頁尾。
-   blueprint：細格線，像藍圖，只用在接案頁「怎麼合作」那條流程帶。
-   fade-down：往下淡出，用在 Hero，免得跟下面的內容打架。
-   履歷頁不放點綴：一張紙放在素色桌面上就好。
-   不是光暈、不用徑向漸層。列印時全部拿掉。 */
 .grain {
   position: fixed;
   inset: 0;
@@ -428,15 +386,11 @@
   }
 }
 
-/* 列印：標題跟它底下的內容不要被切到兩頁、連結不印底線。
-   導覽、頁尾、跳過連結用元素上的 print:hidden 藏，底色在 layout 的 body 上處理。 */
 @media print {
-  /* 進場動畫沒跑完就按列印：全部直接完成狀態 */
   [style*='opacity'] {
     opacity: 1 !important;
     transform: none !important;
   }
-  /* 履歷：整張紙白底黑字，邊線換淺灰，外部連結後面印出網址 */
   .resume-paper,
   .resume-paper * {
     color: #000 !important;
@@ -468,10 +422,19 @@
   }
 }
 
+@font-face {
+  font-family: 'Latin Quotes';
+  src: local('Helvetica Neue'), local('Roboto'), local('Segoe UI'), local('Arial');
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
 @layer base {
+  :root:lang(en) {
+    --font-body: 'Latin Quotes', var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  }
+
   * {
     box-sizing: border-box;
-    /* Tailwind v4 的預設邊框色是 currentColor，這裡改成線條色當保底 */
     border-color: var(--color-border);
     margin: 0;
     padding: 0;

@@ -3,7 +3,6 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useEffect, useState } from 'react'
 
-/** 首頁 Hero 的文字跟著捲動往下漂並淡出（y = scroll × 0.3，700px 內淡到 0）。桌面才做。 */
 export function HeroDrift({
   className,
   children,

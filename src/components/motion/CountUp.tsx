@@ -5,7 +5,6 @@ import { useEffect } from 'react'
 
 import { ease } from '@/lib/motion'
 
-/** 作品頁右上的空心作品數：載入後從 00 跑到真實數字，1.4s。 */
 export function CountUp({ to, className }: { to: number; className?: string }) {
   const n = useMotionValue(0)
   const text = useTransform(n, (v) => String(Math.round(v)).padStart(2, '0'))

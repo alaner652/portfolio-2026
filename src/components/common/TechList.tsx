@@ -4,8 +4,6 @@ import { cn } from '@/lib/utils'
 
 const ICON_MAP: Record<string, string> = SKILL_ICONS
 
-/** 作品用到的技術：跟技能區同一組 logo，有 logo 的排前面（技能名稱要跟 SKILLS 一致才對得到），
-    沒有的照原順序接在後面、只顯示文字。 */
 export function TechList({
   items,
   size = 16,

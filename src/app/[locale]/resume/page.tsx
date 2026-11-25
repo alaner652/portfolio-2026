@@ -1,5 +1,3 @@
-import type { Metadata } from 'next'
-import { LLink as Link } from '@/i18n/client'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import type { ReactNode } from 'react'
@@ -7,6 +5,7 @@ import remarkGfm from 'remark-gfm'
 
 import { Reveal } from '@/components/motion/Reveal'
 import { SITE_CONFIG, WORK_ITEMS } from '@/constants'
+import { LLink as Link } from '@/i18n/client'
 import { content } from '@/i18n/content'
 import { zh } from '@/i18n/dict'
 import { pageMeta } from '@/i18n/meta'
@@ -17,10 +16,6 @@ export function generateMetadata({ params }: { params: Promise<{ locale: string 
   return params.then(({ locale }) => pageMeta(locale, 'resume', '/resume', 'profile'))
 }
 
-/* ── 把 resume.mdx 拆成版面要的形狀 ──
-   `## 標題` 切段；經歷和專案再用 `### 標題` 切成一條一條，
-   每條底下第一行是 meta：經歷是時間（「2026 – 現在」）、專案是技術（「_FastAPI · Next.js_」），
-   再往下才是要點。文字只在 MDX 裡維護一份，這裡只決定放哪裡。 */
 interface CVSection {
   title: string
   body: string
@@ -78,8 +73,6 @@ function Bullets({ source }: { source: string }) {
   )
 }
 
-/** 專案標題「Agora-AI — 校務 AI 助理」對到 WORK_ITEMS，連去作品頁 */
-/** 英文履歷裡的專案標題 */
 const ALIASES: Record<string, string> = {
   'Breakfast shop ordering system': 'order',
   'Girls Band Shot': 'girls-band-shot',
@@ -91,7 +84,6 @@ function caseHref(title: string) {
   return item ? `/projects/${item.slug}` : undefined
 }
 
-/** 區塊標題：mono 小字、橘色、拉開字距 */
 function H({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <h2
@@ -125,8 +117,6 @@ const resumeJsonLd = {
   },
 }
 
-/** 履歷：深色底上一張紙。抬頭（名字／職稱／聯絡）→ 摘要 → 左欄經歷＋專案、右欄技能＋學歷＋工作之外 → 手寫簽名。
-    用瀏覽器列印（⌘P）就能存成 PDF：整張紙變白底黑字（globals.css 的 @media print .resume-paper），導覽藏起來，連結印出網址。 */
 export default async function ResumePage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await initLocale(params)
   const d = t().resume
@@ -148,7 +138,6 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
         dangerouslySetInnerHTML={{ __html: JSON.stringify(resumeJsonLd) }}
       />
       <div className="mx-auto max-w-[1040px] px-3 pt-4 pb-12 md:px-10 md:pt-8 md:pb-24 print:max-w-none print:p-0">
-        {/* 整張紙從下面微縮著落下來（docs/動畫設計.md 履歷 1）；紙裡面的內容不另外動 */}
         <Reveal
           load
           as="article"
@@ -163,11 +152,10 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
           }}
           className="resume-paper border-line bg-[#14171a] border px-4.5 py-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] md:px-16 md:py-14 print:border-0 print:p-0 print:shadow-none"
         >
-          {/* 抬頭 */}
           <header className="border-text grid gap-4 border-b-2 pb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-6 md:pb-7">
             <div>
               <h1 className="text-text text-[34px] leading-none font-black tracking-[-0.02em] md:text-[52px]">
-                吳宸麒{''}
+                吳宸麒{' '}
                 <span className="text-text-2 text-[15px] font-medium tracking-normal md:text-2xl">
                   Wu Chen-Chi
                 </span>
@@ -208,7 +196,6 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
           )}
 
           <div className="mt-7 grid gap-10 md:mt-9 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-12">
-            {/* 左欄：經歷、專案 */}
             <div>
               <H>{d.experience}</H>
               {experience.map((e) => (
@@ -256,7 +243,6 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
               })}
             </div>
 
-            {/* 右欄：技能、學歷、工作之外 */}
             <div>
               <H>{d.skills}</H>
               <dl className="text-sm leading-[1.75]">

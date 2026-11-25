@@ -2,7 +2,6 @@ import { SITE_CONFIG } from '@/constants'
 
 export interface ContributionDay {
   date: string
-  /** GitHub 自己分的 0–4 深淺 */
   level: 0 | 1 | 2 | 3 | 4
   count: number
 }
@@ -12,8 +11,6 @@ export interface Contributions {
   total: number
 }
 
-/** 抓 GitHub 個人頁那張貢獻圖。走公開的 HTML 片段，不用 token；一天重抓一次。
-    GitHub 改版面就會抓不到，抓不到回 null，Bento 那格自己降級，不要讓首頁掛掉。 */
 export async function getContributions(): Promise<Contributions | null> {
   const handle = SITE_CONFIG.github.split('/').pop()
   if (!handle) return null
@@ -26,7 +23,6 @@ export async function getContributions(): Promise<Contributions | null> {
     if (!res.ok) return null
     const html = await res.text()
 
-    // 每天一個 <td data-date data-level id>，次數在另一個 <tool-tip for={id}> 裡
     const counts = new Map<string, number>()
     for (const m of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
       const n = /^(\d[\d,]*) contribution/.exec(m[2])

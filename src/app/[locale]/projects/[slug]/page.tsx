@@ -42,7 +42,6 @@ export async function generateMetadata({
       type: 'website',
       locale: l === 'en' ? 'en_US' : 'zh_TW',
       siteName: SITE_CONFIG.name,
-      // 預覽圖由同層的 opengraph-image.tsx 產生（封面 + 標題 + 技術 logo），不直接用原始截圖
     },
     twitter: {
       card: 'summary_large_image',
@@ -54,7 +53,6 @@ export async function generateMetadata({
 }
 
 type LinkLabels = ReturnType<typeof getDict>['projects']['link']
-/** youtu.be/ID、youtube.com/watch?v=ID、/shorts/ID 都抓得到；不是 YouTube 回 null */
 function youtubeId(url: string) {
   return url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)?.[1] ?? null
 }
@@ -66,7 +64,6 @@ function linkLabel(url: string, L: LinkLabels) {
   return L.live
 }
 
-/** 一段：左邊編號 + 標題，右邊內容。 */
 function Sec({ no, title, children }: { no: string; title: string; children: React.ReactNode }) {
   return (
     <section className="border-line grid gap-4 border-t py-10 md:grid-cols-12 md:gap-8 md:py-14">
@@ -79,9 +76,6 @@ function Sec({ no, title, children }: { no: string; title: string; children: Rea
   )
 }
 
-/** 作品詳情：滿版截圖當底的頁首 → 一列事實（分類／技術／連結）→ 概述 → 中段 → 畫面 → 下一個作品。
-    中段：有案例（src/content/projects/{slug}.mdx）就照它的 ## 切成編號區塊；沒有就用 WORK_ITEMS 的
-    highlights／lessons（「我做的事」「學到的事」）。編號照實際出現的區塊連號。 */
 export default async function ProjectPage({
   params,
 }: {
@@ -97,9 +91,7 @@ export default async function ProjectPage({
   const next = items[(index + 1) % items.length]
   const links = [item.link, item.demo].filter((l): l is string => Boolean(l))
   const caseStudy = getCaseStudy(slug, locale)
-  // GitHub 卡不算產品畫面，不放進「畫面」；有影片時封面已經是影片的 poster，不再重複列一張
   const screens = [
-    // 本機 mp4 會拿封面當 poster，就不重複列；YouTube 有自己的縮圖，封面照放
     ...(item.preview && !item.card && !(item.video && !youtubeId(item.video))
       ? [item.preview]
       : []),
@@ -133,7 +125,6 @@ export default async function ProjectPage({
 
   return (
     <article>
-      {/* 頁首：截圖鋪滿、壓暗，標題壓在下緣。GitHub 卡那種圖再加一點模糊，別讓它像一張沒放好的圖 */}
       <header
         className="relative flex min-h-[52svh] flex-col justify-end overflow-hidden md:min-h-[min(720px,88svh)]"
         data-nav-overlay=""
@@ -163,7 +154,7 @@ export default async function ProjectPage({
             <Link href="/projects" className="text-text-2 hover:text-text transition-colors">
               {d.title}
             </Link>
-            {''}/ {item.title}
+            {' '}/ {item.title}
           </nav>
           <h1 className="text-text mt-3 text-[clamp(44px,12vw,56px)] leading-none font-black tracking-[-0.04em] md:mt-4 md:text-[clamp(72px,9.5vw,140px)] md:leading-[0.95] md:tracking-[-0.05em]">
             {item.title}
@@ -176,10 +167,13 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      {/* 事實列 */}
       <div className="border-line border-y">
-        <dl className="wrap grid gap-x-6 text-[15px] md:grid-cols-3">
-          <div className="border-line flex justify-between gap-4 border-b py-3 md:block md:border-r md:border-b-0 md:py-5">
+        <dl className="wrap grid gap-x-6 text-[15px] md:grid-cols-[auto_auto_minmax(0,1fr)_auto]">
+          <div className="border-line flex justify-between gap-4 border-b py-3 md:block md:border-r md:border-b-0 md:py-5 md:pr-10">
+            <dt className="text-text-3 shrink-0 text-[13px]">{d.status}</dt>
+            <dd className="text-accent md:mt-1">{item.status}</dd>
+          </div>
+          <div className="border-line flex justify-between gap-4 border-b py-3 md:block md:border-r md:border-b-0 md:py-5 md:pr-10 md:pl-6">
             <dt className="text-text-3 shrink-0 text-[13px]">{d.category}</dt>
             <dd className="text-text md:mt-1">{d.categories[item.category] ?? item.category}</dd>
           </div>
@@ -229,12 +223,9 @@ export default async function ProjectPage({
         ))}
         {(screens.length > 0 || item.video) && (
           <Sec no={String(middle.length + 2).padStart(2, '0')} title={d.screens}>
-            {/* 封面在前，網站其他分頁接在後面，一張一列照順序往下排 */}
             <div className="grid gap-4 md:gap-6">
-              {/* 影片按了才載：preload=metadata 只拿長度和第一格，不拖慢頁面 */}
               {item.video && youtubeId(item.video) && (
                 <div className="border-border aspect-video overflow-hidden rounded border bg-black">
-                  {/* nocookie 網域：沒按播放前不放追蹤 cookie */}
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${youtubeId(item.video)}?rel=0`}
                     title={d.videoAlt(item.title)}
@@ -278,7 +269,6 @@ export default async function ProjectPage({
         )}
       </div>
 
-      {/* 下一個作品 */}
       <Link href={`/projects/${next.slug}`} className="group/next border-line block border-t">
         <div className="wrap flex items-end justify-between gap-6 py-8 md:py-12">
           <div>

@@ -1,10 +1,6 @@
-/* ── 內容的英文版 ──
-   constants/index.ts 是原文；這裡只放要換掉的欄位，用 slug（作品）或順序（其他）對回去。
-   專案名稱不翻，當品牌名。 */
-
 export const WORK_EN: Record<
   string,
-  { status: string; result?: string; description: string; highlights?: string[]; lessons?: string[] }
+  { title?: string; status: string; result?: string; description: string; highlights?: string[]; lessons?: string[] }
 > = {
   labslot: {
     status: 'Live on campus',
@@ -14,11 +10,11 @@ export const WORK_EN: Record<
       'Staff sign in with their school account, see each computer lab’s week (scheduled classes and periods already booked), request periods, and an administrator approves. Timetables and roles are read from the school database, read-only; requests and the audit log live in LabSlot’s own SQLite. Frontend and backend ship as one jar, deployed with Docker on the school’s Ubuntu server. Every choice started with one question: will this hold up when nobody is watching it?',
   },
   testa: {
-    status: 'Pre-launch',
+    status: 'Awaiting rollout',
     result:
-      'An online exam system for a school’s admission exam: deployed on the school’s VM, and verified on production images with 300 candidates at once and a full exam with no Internet.',
+      'An online learning platform for a school: courses, assignments, grades and exams in one place. Deployed on the school’s VM, load and recovery tested, not yet in use.',
     description:
-      'Teachers write questions, an exam officer schedules the exam and prints login slips, and candidates sit it in a computer lab with a candidate number and login code. Choice and fill-in questions grade themselves; essays are graded anonymously by one or more teachers. Timing, submission and grading happen only on the server, and papers sent to candidates never contain answers. Everything runs on one VM inside the school and works with or without the Internet; an optional AI import turns old papers into questions with a small local model, keeping only the answers the paper itself holds. Next comes a rehearsal in a real lab.',
+      'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one VM inside the school, with all data in PostgreSQL and daily backups.',
   },
   'build-the-cat-gunner': {
     status: 'Live',
@@ -33,6 +29,7 @@ export const WORK_EN: Record<
       'Wraps the school system (timetable, attendance, grades, leave requests, work-study clock-ins) into 18 MCP tools, so MCP-capable AI apps like Claude Code and Claude Desktop can query and act straight from the chat. stdio transport, no extra backend; credentials stay in memory and never touch disk. Tools with side effects carry destructiveHint and ask the user first. Page flows and parsing rules carried over from Agora-AI, rewritten in TypeScript as a standalone project.',
   },
   'taipei-codefest': {
+    title: 'Town Pass Assistant',
     status: 'Hackathon award',
     result:
       'Town Pass has so many services that most people struggle to find their way, let alone people with disabilities or older residents; so we built more than an agent and made the service usable. Honorable Mention, Taipei CodeFest 2026.',
@@ -115,7 +112,6 @@ export const WORK_EN: Record<
   },
 }
 
-/** 照 JOURNEY 的順序 */
 export const JOURNEY_EN: { track: string; title: string; detail: string }[] = [
   {
     track: 'Games',
@@ -139,7 +135,7 @@ export const JOURNEY_EN: { track: string; title: string; detail: string }[] = [
     track: 'Games',
     title: 'Joined CubexStudios',
     detail:
-      "Started writing game scripts with CubexStudios, and later became co-founder and lead scripter. Since 2026 we've been building the studio's own games.",
+      "Started writing game scripts with CubexStudios, and later became lead scripter. Since 2026 we've been building the studio's own games.",
   },
   {
     track: 'Community',
@@ -154,37 +150,42 @@ export const JOURNEY_EN: { track: string; title: string; detail: string }[] = [
       'Fewer events, more time alone digging in; security grew out of this year. Started applying for internships too.',
   },
   {
+    track: 'Systems',
+    title: 'Building systems for the school',
+    detail:
+      'Between April and June I found vulnerabilities in the school system and reported them through HITCON ZeroDay; the computing center brought me in for authorized security work and internal automation. Then I built two systems for the school: LabSlot, a computer-lab booking system, is live on campus; Testa, an online learning platform, is deployed on the school’s VM. It was the first time something I built was what an organization uses every day, and the questions became accounts, permissions, backups and handover.',
+  },
+  {
     track: 'Now',
     title: "A year that hasn't started yet",
     detail:
-      "Between April and June I found vulnerabilities in the school system and reported them through HITCON ZeroDay; the computing center brought me in, and I'm still there. In games I'm no longer just the scripter: I'm building the studio's own games with CubexStudios, and I shipped Build The Cat Gunner myself, handling design, UI, balancing, ads and post-launch data. I also built two systems for the school: LabSlot, a computer-lab booking system, and Testa, an online exam system for its admission exam. Part-time work, startup ideas and self-study go on in parallel.",
+      "The computing center work continues. On the games side I no longer only write scripts: I'm building the studio's own games with CubexStudios, and I published Build The Cat Gunner myself, doing the design, UI, balancing, ads and post-launch analytics. Part-time work, starting things up and self-study all continue in parallel.",
   },
 ]
 
-/** 照 OFFERS 的順序。verb 是首頁 80px 的大字，後面會接一個橘色句點 */
 export const OFFERS_EN: { verb: string; label: string; description: string }[] = [
   {
     verb: 'Build',
     label: 'End-to-end delivery',
     description:
-      'Front end, back end, deployment and ops, all by one person. 一句一幀 and the breakfast-shop ordering system were built this way.',
+      'From requirements and architecture to front end, back end, deployment and operations, all by one person. LabSlot is live on campus; Testa is deployed on the school’s VM.',
   },
   {
     verb: 'Defend',
-    label: "Attacker's view",
+    label: 'Security and reliability',
     description:
-      'Look at my own work the way an attacker would. Found an IDOR in a school system, disclosed it responsibly, and was invited into the computing center to fix it.',
+      'Look at my own work the way an attacker would. Found an IDOR in a school system, disclosed it responsibly, and was invited into the computing center to fix it. Systems I deliver are backed up, and the restore has been rehearsed.',
   },
   {
-    verb: 'Figure it out',
-    label: 'Reverse engineering and automation',
+    verb: 'Integrate',
+    label: 'Systems integration',
     description:
-      "Turn undocumented systems into usable APIs and tools. That's where Agora-AI came from.",
+      'Work out an undocumented existing system and connect to it without touching it. LabSlot and Testa only read the school database, read-only; not a line of the school’s own systems changed.',
   },
 ]
 
 export const ABOUT_WHO_EN =
-  "small R, alaner652 online. Taught myself Roblox Studio in middle school; in 2022 I started taking Roblox commissions, paid in Robux at first and in cash from 2024. Later I built my own products, front end, back end and deployment all by myself. In 2026 I reported a vulnerability in the school's administrative system, the computing center brought me in, and now I do authorized security work and internal automation there."
+  "small R, alaner652 online. Taught myself Roblox Studio in middle school and started taking Roblox commissions in 2022; later I built my own products, front end, back end and deployment all by myself. In 2026 I reported a vulnerability in the school's administrative system, the computing center brought me in for authorized security work and internal automation, and I went on to design and deliver two systems for the school: LabSlot, a computer-lab booking system, and Testa, an online learning platform. What I want to build now is systems an organization actually runs on, and I'm learning how to turn technology into products that last."
 
 export const ABOUT_WORDS_EN = {
   lead: 'What I like keeps changing: games first, then the web, now security. No one at home works in tech and there was no cram school; every step was looked up and figured out alone. The lines below were actually learned along the way, not made up.',
@@ -206,9 +207,9 @@ export const ABOUT_WORDS_EN = {
 }
 
 export const HIRE_EN = {
-  lead: 'Roblox scripter focused on combat systems: combos, skills, hit feel and FPS frameworks, and whole games too. Commissions since 2022, paid work since 2024, and now co-founder and lead scripter at CubexStudios.',
+  lead: 'Roblox scripter focused on combat systems: combos, skills, hit feel and FPS frameworks, and whole games too. Commissions since 2022, paid work since 2024, and now lead scripter at CubexStudios.',
   studio:
-    'Started scripting for CubexStudios in 2024, including a commissioned sword combat system (Sword System). Later became co-founder and lead scripter; since 2026 we build the studio’s own games.',
+    'Started scripting for CubexStudios in 2024, including a commissioned sword combat system (Sword System). Later became lead scripter; since 2026 we build the studio’s own games.',
   services: [
     {
       label: 'Combat systems',
@@ -273,7 +274,6 @@ export const HIRE_EN = {
   ],
 }
 
-/** 照 SKILLS 的順序 */
 export const SKILLS_EN_LABELS = [
   'Languages',
   'Game development',

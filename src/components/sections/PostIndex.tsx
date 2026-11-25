@@ -1,10 +1,9 @@
 'use client'
 
-import { LLink as Link } from '@/i18n/client'
 import { useMemo, useState } from 'react'
 
 import { Reveal, RevealItem } from '@/components/motion/Reveal'
-
+import { LLink as Link } from '@/i18n/client'
 import { useDict } from '@/i18n/client'
 import type { Locale } from '@/i18n/config'
 import { cn } from '@/lib/utils'
@@ -17,7 +16,6 @@ function shortDate(date: string) {
   return `${m}.${d}`
 }
 
-/** 照「年-月」分組，順序跟 posts 一樣新的在前。 */
 function groupByMonth(posts: BlogPost[], monthLabel: (y: string, m: number) => string) {
   const groups: { key: string; mm: string; label: string; posts: BlogPost[] }[] = []
   for (const post of posts) {
@@ -33,8 +31,6 @@ function groupByMonth(posts: BlogPost[], monthLabel: (y: string, m: number) => s
   return groups
 }
 
-/** /blog 的目錄：上面一排 #標籤 + 搜尋，底下照月份分組，月份是空心大數字。
-    最新那篇放大並帶摘要（frontmatter 的 description），其餘一列一篇。 */
 export function PostIndex({ posts, tags }: { posts: BlogPost[]; tags: string[]; locale: Locale }) {
   const d = useDict().blog
   const [tag, setTag] = useState(ALL)
@@ -60,7 +56,6 @@ export function PostIndex({ posts, tags }: { posts: BlogPost[]; tags: string[]; 
         <div
           role="group"
           aria-label={d.title}
-          // 手機標籤一排橫滑：右緣淡出，看得出還有東西
           className="-mx-5 flex gap-5 overflow-x-auto px-5 font-mono text-[13px] [mask-image:linear-gradient(90deg,#000_85%,transparent)] [scrollbar-width:none] md:mx-0 md:flex-wrap md:gap-6 md:px-0 md:text-sm md:[mask-image:none]"
         >
           {[ALL, ...tags].map((t) => (
@@ -90,7 +85,6 @@ export function PostIndex({ posts, tags }: { posts: BlogPost[]; tags: string[]; 
         </label>
       </div>
 
-      {/* 換標籤／搜尋：整段重掛，淡入一次（docs/動畫設計.md 文章 4） */}
       <Reveal
         load
         small
@@ -103,8 +97,6 @@ export function PostIndex({ posts, tags }: { posts: BlogPost[]; tags: string[]; 
           <div key={g.key} className="mb-5 grid gap-x-8 md:mb-14 md:grid-cols-12">
             <div className="flex items-end gap-3 md:col-span-3 md:block">
               <div className="md:sticky md:top-24">
-                {/* 月份從底下升起（跟關於頁的年份刻意不同）。
-                    觀察的是外層的 clip 框，不是被推到框外的數字本身：被 clip 掉的元素 IntersectionObserver 永遠看不到它。 */}
                 <Reveal
                   stagger={0}
                   className="-mb-[0.06em] overflow-clip pb-[0.06em]"
@@ -143,7 +135,6 @@ export function PostIndex({ posts, tags }: { posts: BlogPost[]; tags: string[]; 
                         >
                           {post.frontmatter.title}
                         </span>
-                        {/* 每篇都帶摘要，只看標題猜不出在講什麼；最新那篇字大一點、不截斷 */}
                         {post.frontmatter.description && (
                           <span
                             className={cn(

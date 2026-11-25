@@ -1,5 +1,3 @@
-import type { Metadata } from 'next'
-
 import { CountUp } from '@/components/motion/CountUp'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { ProjectIndex } from '@/components/sections/ProjectIndex'
@@ -12,7 +10,6 @@ export function generateMetadata({ params }: { params: Promise<{ locale: string 
   return params.then(({ locale }) => pageMeta(locale, 'projects', '/projects', 'website'))
 }
 
-/** 頁首：小字頁名、兩行標題，右邊一個空心的作品總數和一句手寫。 */
 export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
   await initLocale(params)
   const d = t().projects

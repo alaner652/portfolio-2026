@@ -5,8 +5,6 @@ import { useRef } from 'react'
 
 import { dur, ease } from '@/lib/motion'
 
-/** 關於頁年份列的外框（docs/動畫設計.md 關於 4–5）：
-    左邊一條 2px 橘線，長度 = 這個列表捲過的比例（桌面才顯示）。 */
 export function YearRail({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLOListElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 70%', 'end 40%'] })
@@ -22,8 +20,6 @@ export function YearRail({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** 一個空心年份：經過視窗中段（40%–60%）時描邊從灰亮到白、字放大 1.04，離開再回去。
-    填橘的「現在」那一年不經過這裡。 */
 export function YearSpot({
   children,
   className,

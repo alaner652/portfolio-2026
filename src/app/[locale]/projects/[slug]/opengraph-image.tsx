@@ -11,7 +11,6 @@ export function generateStaticParams() {
   return WORK_ITEMS.map((w) => ({ slug: w.slug }))
 }
 
-/** 作品詳情：封面 + 作品名 + 一句結果 + 用到的技術 logo */
 export default async function Image({
   params,
 }: {

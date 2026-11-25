@@ -7,8 +7,6 @@ import type { BlogPost, BlogPostFrontmatter } from '@/types'
 
 const BLOG_DIR = path.join(process.cwd(), 'src/content/blog')
 
-/** 估閱讀時間：中文每分鐘約 400 字、英文約 200 詞，兩種混著算。
-    先把程式碼區塊和 MDX 標籤拿掉，不然一篇貼了很多 log 的文章會被算成半小時。 */
 export function estimateReadingMinutes(content: string): number {
   const text = content
     .replace(/```[\s\S]*?```/g,'')
@@ -23,7 +21,6 @@ export function estimateReadingMinutes(content: string): number {
 export function getAllPosts(): BlogPost[] {
   if (!fs.existsSync(BLOG_DIR)) return []
 
-  // *.en.mdx 是翻譯，不算一篇獨立文章
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.mdx') && !f.endsWith('.en.mdx'))
 
   return files
@@ -41,7 +38,6 @@ export function getAllPosts(): BlogPost[] {
     .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
 }
 
-/** 讀一篇。locale 是 en 時先找 slug.en.mdx，沒有就退回中文並把 lang 標成 zh，頁面好提示。 */
 export function getPostBySlug(
   slug: string,
   locale: 'zh' | 'en' = 'zh'
@@ -66,20 +62,13 @@ export function getPostBySlug(
   }
 }
 
-/* ── 作品案例 ──
-   src/content/projects/{slug}.mdx（英文版 {slug}.en.mdx），slug 對到 WORK_ITEMS。
-   有這個檔的作品，詳情頁在概述後面照 ## 標題切段，每段一個編號區塊；沒有就照舊用 highlights／lessons。
-   不需要 frontmatter：標題、結果、技術、畫面都還是讀 WORK_ITEMS，這裡只放長文。 */
-
 const CASE_DIR = path.join(process.cwd(), 'src/content/projects')
 
 export interface CaseSection {
   title: string
-  /** 這段的 MDX 原始碼，不含 ## 標題那一行 */
   body: string
 }
 
-/** 照 ## 切段。程式碼區塊（含 mermaid）裡的 ## 不算標題；第一個 ## 之前的文字不要，案例的導言就是 WORK_ITEMS 的描述。 */
 export function splitSections(content: string): CaseSection[] {
   const sections: CaseSection[] = []
   let fence = false
@@ -98,7 +87,6 @@ export function splitSections(content: string): CaseSection[] {
   return sections
 }
 
-/** 讀一篇案例。locale 是 en 時先找 slug.en.mdx，沒有就退回中文（lang 標 zh，頁面好提示）。沒有案例回 null。 */
 export function getCaseStudy(
   slug: string,
   locale: 'zh' | 'en' = 'zh'

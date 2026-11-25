@@ -13,9 +13,6 @@ interface Item {
 
 const NO = (i: number) => String(i + 1).padStart(2, '0')
 
-/** 接案頁「先講清楚」的手風琴（docs/動畫設計.md 接案 7）：
-    一列一題，按一下高度展開 0.35s、答案淡入、「+」轉 45°；同時只開一題。
-    欄位跟上面「接什麼」對齊（80px 編號欄）。 */
 export function Accordion({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<number | null>(null)
   return (

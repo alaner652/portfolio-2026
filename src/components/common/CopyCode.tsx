@@ -3,7 +3,6 @@
 import { Check } from 'lucide-react'
 import { useEffect, useState, type MouseEvent } from 'react'
 
-/** 程式碼區塊右上的「複製」：抓同一個 figure 裡的 <pre> 文字（行號是 CSS 畫的，不會被複製到）。兩秒後字恢復。 */
 export function CopyCode() {
   const [copied, setCopied] = useState(false)
 
@@ -20,7 +19,6 @@ export function CopyCode() {
       await navigator.clipboard.writeText(pre.innerText)
       setCopied(true)
     } catch {
-      // 沒權限就算了
     }
   }
 

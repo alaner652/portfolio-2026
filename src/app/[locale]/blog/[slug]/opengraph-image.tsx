@@ -10,7 +10,6 @@ export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }))
 }
 
-/** 單篇文章：文章標題 + 描述，kicker 放日期與閱讀時間，底下列標籤 */
 export default async function Image({
   params,
 }: {

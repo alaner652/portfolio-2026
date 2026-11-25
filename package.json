@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --max-warnings 0",
     "shots": "node scripts/shots.mjs",
     "skill-icons": "node scripts/skill-icons.mjs"
   },
@@ -44,7 +44,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-tailwindcss": "^3.18.3",
     "prettier": "^3.8.4",
     "shadcn": "^4.19.0",
     "tailwindcss": "^4",

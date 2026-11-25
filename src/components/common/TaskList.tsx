@@ -7,9 +7,7 @@ type Props = {
   tasks: string
 }
 
-/** 文章裡的待辦清單：做完的是橘色實心小方框 + 勾勾 icon、沒做的是空心方框；做完的字亮、沒做的字暗。跟 Card 同一種框。 */
 export function TaskList({ title, tasks }: Props) {
-  // MDX 傳進來的是字串，格式錯了不該讓整個路由 500
   let items: Task[] = []
   try {
     const parsed: unknown = JSON.parse(tasks)

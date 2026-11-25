@@ -1,12 +1,10 @@
 import Image from 'next/image'
-import { LLink as Link } from '@/i18n/client'
 
 import { WorkRows } from '@/components/home/WorkRows'
+import { LLink as Link } from '@/i18n/client'
 import { content } from '@/i18n/content'
 import { t } from '@/i18n/server'
 
-/** 做過的東西：第一件精選放大（截圖微斜 -1°、右邊一段），接著兩件一列一件，最後「還有 N 個」。
-    精選和列表都讀 WORK_ITEMS 標 featured 的那幾件，順序照資料。 */
 export function Work() {
   const d = t()
   const { WORK_ITEMS } = content()
@@ -37,6 +35,7 @@ export function Work() {
               alt={d.projects.screenAlt(lead.title)}
               width={1200}
               height={600}
+              loading="eager"
               sizes="(min-width: 768px) 740px, 100vw"
               className="aspect-2/1 w-full object-cover object-top"
             />
@@ -44,7 +43,7 @@ export function Work() {
         )}
         <div className="flex flex-col gap-3 md:col-span-5 md:gap-4">
           <span className="text-accent font-mono text-xs md:text-[13px]">
-            01 · {d.projects.categories[lead.category] ?? lead.category}
+            01 · {lead.status}
           </span>
           <span className="text-text group-hover/lead:text-accent text-[36px] leading-none font-black tracking-[-0.03em] md:text-[56px] transition-colors">
             {lead.title}

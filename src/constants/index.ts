@@ -22,12 +22,10 @@ export const SITE_CONFIG: SiteConfig = {
   threads: 'https://www.threads.com/@alaner652',
   discord: 'https://discord.gg/HXn95dRd',
   email: 'hhgg12661@gmail.com',
-  // 2026-10-17 暫時換成解析度較高的玩偶近照（原本的 /avatar.jpg 只有 400px，先留著）
   avatar: '/avatar-plush.jpg',
-  // 首頁 Hero 的滿版人物照（橫式、人在右 1/3）。放進 public/ 再填路徑；沒填就是純暗底
   heroPhoto: undefined,
   description:
-    'small R（alaner652），台北的全端工程師，專注資安。用攻擊者的視角把產品做到上線；在大學電算中心做授權範圍內的資安與內部自動化。',
+    'small R（alaner652），台北的系統工程師。設計並交付組織實際在用的資訊系統，也在大學電算中心做授權範圍內的資安與內部自動化。',
   location: 'Taipei',
   timezone: 'GMT+8',
   copyright: '© 2026 small R · 台北',
@@ -41,13 +39,9 @@ export const NAV_LINKS: NavLink[] = [
   { label: '接案', href: '/hire' },
 ]
 
-/** /about「我是誰」那張卡的自介，首頁 Bento 也拿同一段。裡面的每個事實都來自下面的
-    JOURNEY / EDUCATION，這裡只是把它們串成話；改了那邊記得回來對一次。 */
 export const ABOUT_WHO =
-  'small R，網路上叫 alaner652。國中自己摸 Roblox Studio，2022 年開始接 Roblox 案子，先是收 Robux，2024 年起收現金；後來自己做產品，前端後端部署一個人包。2026 年因為通報校務系統的漏洞被電算中心找進去，現在在授權範圍內做資安和內部自動化。'
+  'small R，網路上叫 alaner652。國中自己摸 Roblox Studio，2022 年開始接 Roblox 案子；後來自己做產品，前端、後端、部署一個人包。2026 年因為通報校務系統的漏洞被電算中心找進去，在授權範圍內做資安和內部自動化，接著替學校設計並交付了電腦教室借用系統 LabSlot 和線上學習平台 Testa。現在想做的是組織真的在用的系統，也在學怎麼把技術變成能長期經營的產品。'
 
-/** /about「我想說的」那張卡：一段開場 + 幾句從專案和文章裡撿回來的話。
-    lines 每一句後面的 from 是它出自哪裡，不要放沒有出處的金句。 */
 export const ABOUT_WORDS = {
   lead: '喜歡的東西一直在換：一開始是遊戲，後來是網頁，現在是資安。家裡沒有人做資訊，也沒補習班，每一段都是自己查資料摸出來的。下面幾句是一路上真的學到的，不是想出來的。',
   lines: [
@@ -58,33 +52,29 @@ export const ABOUT_WORDS = {
   ],
 }
 
-/** 首頁「我能做什麼」的三步，照交付流程排。每一步都對應下面 WORK_ITEMS / JOURNEY
-    裡的實際東西，不要寫沒有東西撐的主張。履歷的 Summary 是同一組說法的英文版，改這裡也要一起改。 */
 export const OFFERS: Offer[] = [
   {
     verb: '做出來',
     label: '端到端交付',
-    description: '前端、後端、部署維運一個人做完。一句一幀、早餐店點餐系統都是這樣做出來的。',
+    description:
+      '從需求、架構、前後端到部署維運，一個人做完。LabSlot 已在校內上線，Testa 已部署到學校的 VM。',
   },
   {
     verb: '守得住',
-    label: '攻防視角',
+    label: '資安與可靠性',
     description:
-      '用攻擊者的方式看自己做的東西。在一套校務系統找到 IDOR，負責任揭露後受邀進電算中心修補。',
+      '用攻擊者的方式看自己做的東西。在校務系統找到 IDOR，負責任揭露後受邀進電算中心修補；交付的系統都有備份，還原實際演練過。',
   },
   {
-    verb: '摸清楚',
-    label: '逆向與自動化',
-    description: '把沒有文件的系統摸清楚，變成能用的 API 和工具。Agora-AI 就是這樣來的。',
+    verb: '接得上',
+    label: '系統整合',
+    description:
+      '把沒有文件的既有系統摸清楚，接上去而不動它。LabSlot 和 Testa 都只唯讀讀取學校的資料庫，學校原本的系統一行都沒改。',
   },
 ]
 
-/** /hire 的內容。這頁的讀者是要付錢的人，不是審查委員：只講接什麼、怎麼合作、做過哪些，
-    不講學歷。examples 對到 WORK_ITEMS 的 title，改專案名記得回來對一次。 */
 export const HIRE = {
-  lead: 'Roblox 腳本師，專長是戰鬥系統：連段、技能、打擊感、FPS 框架，也能接整個遊戲。2022 年開始接案、2024 年起正式收費，現在是 CubexStudios 的共同創辦人兼首席腳本師。',
-  /** 客戶在 Discord 留的評價。桌機放原始截圖（public/proof/reviews/，原檔在 docs/roblox-evidence/raw/），
-      text 是截圖裡的原文（錯字也不改），給替代文字和手機版用。 */
+  lead: 'Roblox 腳本師，專長是戰鬥系統：連段、技能、打擊感、FPS 框架，也能接整個遊戲。2022 年開始接案、2024 年起正式收費，現在是 CubexStudios 的首席腳本師。',
   reviews: [
     {
       name: 'King Croc',
@@ -122,10 +112,6 @@ export const HIRE = {
       text: 'SmallR是我在進行多次合作中，最愉快的一次，他寫的腳本非常順暢，並完美的完成我的所有需求，因此我十分推薦他跟您做合作',
     },
   ] satisfies HireReview[],
-  /** PayPal 收款紀錄，只列個人客戶。用原始截圖（真實性），頭像模糊、姓名用遮罩條蓋掉；金額照原圖顯示
-      （public/proof/receipts/，原檔在 docs/roblox-evidence/raw/；2026-10-18 他選「原始截圖 + 一點美化」）。
-      CubexStudios 的三筆不列在這裡，寫成工作室經歷（他是共同創辦人，算客戶付款會灌水）。
-      備註照收據原文，被 PayPal 截斷的那則保留刪節號。 */
   receipts: [
     {
       image: '/proof/receipts/paypal-1.jpg',
@@ -166,8 +152,6 @@ export const HIRE = {
       day: 29,
       memo: 'Keep up the great work',
     },
-    // 用 Robux 付的委託：客戶在 Discord 貼出買下我開的 Game Pass（2024-02，dunny）。
-    // 頭像模糊、名字遮掉，跟 PayPal 收據同一種處理（2026-10-19 他說要處理）
     {
       image: '/proof/receipts/robux-1.jpg',
       width: 1276,
@@ -188,7 +172,7 @@ export const HIRE = {
     },
   ] satisfies HireReceipt[],
   studio:
-    '2024 年開始替 CubexStudios 寫腳本，委託過劍類戰鬥系統（Sword System）。後來成為共同創辦人兼首席腳本師，2026 年起一起做工作室自己的遊戲。',
+    '2024 年開始替 CubexStudios 寫腳本，委託過劍類戰鬥系統（Sword System）。後來成為首席腳本師，2026 年起一起做工作室自己的遊戲。',
   services: [
     {
       label: '戰鬥系統',
@@ -212,7 +196,6 @@ export const HIRE = {
       examples: ['Build The Cat Gunner'],
     },
   ] satisfies HireService[],
-  /** 「接什麼」標題底下的一句：原本「怎麼寫」那一段（2026-11-10 拿掉）縮成這一行，字照原文。 */
   servicesNote:
     '在編輯器寫 strict Luau，Lune 跑自動化測試，Rojo 同步進 Studio；可調的數值都放在 config。',
   steps: [
@@ -237,7 +220,6 @@ export const HIRE = {
         '程式碼歸你：可以是 Rojo 專案，也可以直接放進你的 place。數值放在 config，會說明怎麼調。交付後約定期限內的問題我處理。',
     },
   ] satisfies HireStep[],
-  /** 先講清楚省大家時間。 */
   notes: [
     {
       q: '可以用英文溝通嗎？',
@@ -256,24 +238,44 @@ export const HIRE = {
       a: '接。網頁產品、LINE Bot、自動化、系統整合、授權範圍內的資安檢測都做過，案例在作品集。',
     },
   ],
-  /** /hire「作品」要列的專案，照 WORK_ITEMS 的 title。 */
   cases: ['soullike', 'Build The Cat Gunner', 'Cooking Game'],
 }
 
-/** 所有專案一份清單，照「影響力（外部認可、真實使用者、付費）× 技術深度」排，停掉的也留著。
-    前三個標 featured 上首頁。排名標準與上次的數據見 memory 的 portfolio-ranking（2026-11-10 起）。
-    電算中心的資安工作不在這裡：那是經歷，不是作品，寫在 JOURNEY 和 OFFERS。
-    category 對應清單上方的篩選 chip；preview 由 `npm run shots` 產生：有產品畫面的放畫面，
-    沒有的放 GitHub 的 repo 卡（2026-10-15 決定：沒圖的列空著更糟）。
-    result 是一句結果，全部取自 description 裡已經寫的事，不另外加數字。 */
 export const WORK_ITEMS: WorkItem[] = [
   {
-    // 2026 臺北城市通微服務大黑客松佳作（2026-11-08），五人團隊「全員被電組」。repo 在隊友帳號下，
-    // 只寫他自己 commit 裡做的事：MVP 在 ~/small-R/side-projects/codefest_MCP（Ynoob87 20 個 commit，先 MCP 接 Claude、後改直接函式呼叫），
-    // 正式 repo 是 Ynoob87 的 12 個 commit（tools/townpass、工具接進 agent、聊天框版面）；
-    // 停車場和公廁改接官方資料、open_official_service、填表、語音都是隊友做的，不要寫進來。
-    // 例外：共用服務工具庫（tools/townpass/src/registry）是他提的想法、justin 實作，只能寫「我提出、隊友實作」。
-    // 參賽證明（certificate）只露他自己的名字、四位隊友模糊（2026-11-10 他要的）；合照有隊友的臉（more-1）
+    status: '校內上線',
+    tone: 'live',
+    category: 'Web',
+    slug: 'labslot',
+    featured: true,
+    title: 'LabSlot',
+    result: '替學校做的電腦教室借用系統，部署在校內伺服器；學校原本的系統一行都沒改。',
+    description:
+      '教職員用學校帳號登入，看每間電腦教室一週的課表和已借出的節次，按節申請、管理員審核。課表與身分從學校資料庫唯讀讀取，申請與紀錄存在自己的 SQLite；前後端打包成一個 jar，用 Docker 部署在學校的 Ubuntu 伺服器。每個選擇都先問一句：沒有人盯著的時候，它撐得住嗎？',
+    metrics: ['Java', 'Spring Boot', 'React', 'TypeScript', 'SQLite', 'Docker'],
+    link: 'https://labslot.tpcu.edu.tw/',
+    preview: '/shots/works/labslot/cover.jpg',
+    coverTone: 'light',
+    gallery: ['/shots/works/labslot/more-1.jpg', '/shots/works/labslot/more-2.jpg'],
+  },
+  {
+    status: '已部署，待啟用',
+    tone: 'open',
+    category: 'Web',
+    slug: 'testa',
+    featured: true,
+    title: 'Testa',
+    result:
+      '替學校做的線上學習平台，課程、作業、成績和考試在同一個地方。已部署到學校的 VM，完成負載與復原測試，還沒正式啟用。',
+    description:
+      '老師在課程裡放教材、出作業、開討論、辦考試；學生用學校帳號登入，交作業、作答、看成績。名單和課程每天從學校資料庫唯讀同步，學校的系統停了，課程照常能用。考試的計時、交卷、批改只在伺服器做，送給學生的試卷不含答案；選擇與填空自動批改，申論題由一到多位老師匿名評分。整套用 Docker Compose 跑在校內一台 VM 上，資料都在 PostgreSQL，每天備份。',
+    metrics: ['Java', 'Spring Boot', 'Vue', 'PostgreSQL', 'Docker'],
+    preview: '/shots/works/testa/cover.jpg',
+    video: '/shots/works/testa/intro.mp4',
+    coverTone: 'light',
+    gallery: [1, 2, 3].map((n) => `/shots/works/testa/more-${n}.jpg`),
+  },
+  {
     status: '黑客松佳作',
     tone: 'open',
     category: 'AI',
@@ -305,48 +307,10 @@ export const WORK_ITEMS: WorkItem[] = [
     ],
   },
   {
-    // 替學校做的電腦教室借用系統（2026-11 上線）。repo 是私人的、正式站在校內，所以沒有公開連結。
-    // 不寫學校名稱、網址、教室代碼、人數，也不寫學校系統的資料表或弱點；截圖全是 DATA_MODE=demo 的示範資料。
-    // 完整案例在 src/content/projects/labslot.mdx（英文版 labslot.en.mdx）
-    status: '校內上線',
-    tone: 'live',
-    category: 'Web',
-    slug: 'labslot',
-    title: 'LabSlot',
-    result: '替學校做的電腦教室借用系統，部署在校內伺服器；學校原本的系統一行都沒改。',
-    description:
-      '教職員用學校帳號登入，看每間電腦教室一週的課表和已借出的節次，按節申請、管理員審核。課表與身分從學校資料庫唯讀讀取，申請與紀錄存在自己的 SQLite；前後端打包成一個 jar，用 Docker 部署在學校的 Ubuntu 伺服器。每個選擇都先問一句：沒有人盯著的時候，它撐得住嗎？',
-    metrics: ['Java', 'Spring Boot', 'React', 'TypeScript', 'SQLite', 'Docker'],
-    link: 'https://labslot.tpcu.edu.tw/',
-    preview: '/shots/works/labslot/cover.jpg',
-    coverTone: 'light',
-    gallery: ['/shots/works/labslot/more-1.jpg', '/shots/works/labslot/more-2.jpg'],
-  },
-  {
-    // 替學校招生考試做的線上考試系統（repo tpcu-testa，私人），目標 2026 年底上線；2026-11-16 部署到學校的 VM，但還沒辦過考試、也還沒在校內演練，所以不寫「上線」。
-    // 數字全部取自 repo 的 docs/status.md（300 人負載、斷網、重啟、備份還原）。截圖是 dev profile 的示範資料（假名字）。
-    // 不寫學校名稱、網址、考試人數。完整案例在 src/content/projects/testa.mdx（英文版 testa.en.mdx）
-    status: '準備上線',
-    tone: 'open',
-    category: 'Web',
-    slug: 'testa',
-    title: 'Testa',
-    result: '替學校招生考試做的線上考試系統：已部署到學校的 VM，在正式環境的映像檔上驗過 300 人同時作答與斷網考完一整場。',
-    description:
-      '教師出題、承辦人排考試並印登入單，考生在電腦教室用准考證號和登入碼作答；選擇與填空自動批改，申論題由一到多位老師匿名評分。計時、交卷、批改都只在伺服器做，送給考生的試卷不含答案。整套跑在校內一台 VM 上，有沒有外網都能運作；另有選用的 AI 匯入，用本機小模型把舊考卷整理成題目，答案只採用原檔裡寫的。接下來是到電腦教室實際演練。',
-    metrics: ['Java', 'Spring Boot', 'Vue', 'PostgreSQL', 'Docker'],
-    preview: '/shots/works/testa/cover.jpg',
-    // 介紹影片：86 秒、無配音，畫面是示範資料的截圖加動畫。他選擇直接放進 repo，不走 YouTube（2026-11-15），所以壓到約 10 MB
-    video: '/shots/works/testa/intro.mp4',
-    coverTone: 'light',
-    gallery: [1, 2, 3].map((n) => `/shots/works/testa/more-${n}.jpg`),
-  },
-  {
     status: '運作中',
     tone: 'live',
     category: '遊戲',
     slug: 'build-the-cat-gunner',
-    featured: true,
     title: 'Build The Cat Gunner',
     result: '接案之後第一款自己發行的 Roblox 遊戲。',
     description:
@@ -360,7 +324,6 @@ export const WORK_ITEMS: WorkItem[] = [
     tone: 'open',
     category: 'AI',
     slug: 'tpcu-mcp',
-    featured: true,
     title: 'TPCU MCP',
     result: 'Agora-AI 的範圍重新想過一次：不做後端，做成 MCP server。',
     description:
@@ -409,7 +372,6 @@ export const WORK_ITEMS: WorkItem[] = [
     metrics: ['Luau', 'Roblox Studio', 'Rojo'],
     link: 'https://www.roblox.com/games/87345305308537/soullike',
     preview: '/shots/works/soullike/cover.jpg',
-    // 實機影片：等上傳到 YouTube 後填網址（video: 'https://youtu.be/…'）。裁好的檔在 docs/soullike-demo-cropped.mp4
     gallery: [1, 2, 3, 4].map((n) => `/shots/works/soullike/more-${n}.jpg`),
   },
   {
@@ -495,7 +457,6 @@ export const WORK_ITEMS: WorkItem[] = [
   },
 ]
 
-/** /about「經歷」：照時間講，舊的在上，寫那一年在幹嘛。學歷的正式版只在 /resume（EDUCATION）。 */
 export const JOURNEY: JourneyEntry[] = [
   {
     period: '2019 — 2020',
@@ -525,7 +486,7 @@ export const JOURNEY: JourneyEntry[] = [
     track: '遊戲',
     title: '加入 CubexStudios',
     detail:
-      '開始和 CubexStudios 合作寫遊戲腳本，後來成為共同創辦人兼首席腳本師。2026 年起一起打造工作室自己的遊戲。',
+      '開始和 CubexStudios 合作寫遊戲腳本，後來成為首席腳本師。2026 年起一起打造工作室自己的遊戲。',
   },
   {
     period: '2024',
@@ -541,12 +502,20 @@ export const JOURNEY: JourneyEntry[] = [
     detail: '少跑外面，一個人專研更多東西，資安是這一年長出來的。也開始投實習。',
   },
   {
+    period: '2026',
+    track: '系統',
+    title: '替學校做系統',
+    milestone: true,
+    detail:
+      '4 到 6 月在校務系統找到漏洞，透過 HITCON ZeroDay 通報，之後被電算中心找進去，在授權範圍內做資安和內部自動化。接著替學校做了兩套系統：電腦教室借用系統 LabSlot 已在校內上線；線上學習平台 Testa 已部署到學校的 VM。第一次做的東西是一個組織每天要用的，要想的變成帳號、權限、備份和交接。',
+  },
+  {
     period: '2026 —',
     track: '現在',
     title: '還沒開始的一年',
     milestone: true,
     detail:
-      '4 到 6 月在校務系統找到漏洞，透過 HITCON ZeroDay 通報，之後被電算中心找進去，現在還在做。遊戲這邊不再只寫腳本：和 CubexStudios 做工作室自己的遊戲，也自己發行了 Build The Cat Gunner，企劃、UI、數值平衡、投廣告、上線後看數據都自己來。也替學校做了電腦教室借用系統 LabSlot，和招生考試要用的線上考試系統 Testa。打工、創業、自學繼續並行。',
+      '電算中心的工作還在做。遊戲這邊不再只寫腳本：和 CubexStudios 做工作室自己的遊戲，也自己發行了 Build The Cat Gunner，企劃、UI、數值平衡、投廣告、上線後看數據都自己來。打工、創業、自學繼續並行。',
     current: true,
   },
 ]
@@ -560,8 +529,6 @@ export const EDUCATION: EducationItem[] = [
   },
 ]
 
-/** /about 底下「工作之外」的追焦照。檔案在 public/riding/，原檔在 docs/追焦照/。
-    寬高要填真的，next/image 才不會在載入時跳版。 */
 export const RIDING_PHOTOS: Photo[] = [
   { src: '/riding/01.jpg', width: 1086, height: 724, alt: '山路彎道上的追焦照，背景是綠色山坡' },
   { src: '/riding/02.jpg', width: 1086, height: 724, alt: '沿著護欄壓彎的追焦照' },

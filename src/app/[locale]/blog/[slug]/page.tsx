@@ -14,8 +14,6 @@ import { mdxComponents, mdxOptions } from '@/lib/mdx-render'
 import { cn } from '@/lib/utils'
 import type { BlogPost } from '@/types'
 
-/** 從 MDX 原始碼撈 h2 當目錄。slug 用跟 rehype-slug 同一套 github-slugger，id 才對得上；
-    先把程式碼區塊拿掉，不然 log 裡的 ## 會被當成標題。 */
 function extractHeadings(content: string): TocHeading[] {
   const slugger = new GithubSlugger()
   const text = content.replace(/```[\s\S]*?```/g, '')
@@ -27,7 +25,6 @@ function extractHeadings(content: string): TocHeading[] {
   return headings
 }
 
-/** 相關文章：共同標籤最多的前兩篇。 */
 function related(all: BlogPost[], slug: string, tags: string[] = []) {
   return all
     .filter((p) => p.slug !== slug)
@@ -53,8 +50,6 @@ export async function generateMetadata({
   const post = getPostBySlug(slug, l)
   if (!post || post.frontmatter.hidden) return {}
   const path = `/blog/${slug}`
-  // 沒有英文版的文章，/en 底下顯示的其實是中文原文：語系和 canonical 都跟著文章實際的語言，
-  // 預覽卡才不會標成英文卻是中文內容，也不會出現兩個內容一樣的網址
   const canonicalUrl = localePath(post.lang, path)
   return {
     title: post.frontmatter.title,
@@ -91,17 +86,14 @@ export default async function PostPage({
   const d = t().blog
   const { slug } = await params
   const post = getPostBySlug(slug, locale)
-  // hidden 文章有自己的路由（例如 resume.mdx → /resume），不從 /blog 再曝光一次
   if (!post || post.frontmatter.hidden) notFound()
 
   const headings = extractHeadings(post.content)
   const posts = getAllPosts()
   const index = posts.findIndex((p) => p.slug === slug)
-  // 列表新的在前：上一篇是更早寫的，下一篇是更新的
   const older = index >= 0 ? posts[index + 1] : undefined
   const newer = index > 0 ? posts[index - 1] : undefined
 
-  // 語言和網址跟著文章實際的語言走（跟 generateMetadata 的 canonical 同一套）
   const postUrl = `${SITE_CONFIG.url}${localePath(post.lang, `/blog/${slug}`)}`
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -131,7 +123,6 @@ export default async function PostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      {/* 頁首：置中。麵包屑 / 第一個標籤、標題、日期 · 分鐘 · 標籤。三層錯開進場，正文不動 */}
       <Reveal
         load
         stagger={itemStagger}
@@ -164,8 +155,6 @@ export default async function PostPage({
         )}
       </Reveal>
 
-      {/* 內文：寬螢幕三欄，文章在正中間、目錄 + 相關靠右，左欄留空讓文章置中；
-          窄螢幕只剩文章，目錄改成底部膠囊 */}
       <div className="wrap grid grid-cols-1 gap-x-10 pb-12 md:pb-20 xl:grid-cols-[minmax(240px,1fr)_minmax(0,760px)_minmax(240px,1fr)]">
         <div
           id="post-body"
@@ -182,8 +171,6 @@ export default async function PostPage({
             {d.signature}, {y}.{m}
           </p>
         </div>
-        {/* 目錄 + 閱讀進度（取代原本頁首那條 3px 橘線）：桌機黏在右欄，手機是底部浮起來的膠囊 */}
-        {/* 寬度跟著右欄走，不另外寫死：比欄寬的話 Safari 會往右溢出、被 body 的 overflow-x 切掉 */}
         <aside className="hidden min-w-0 xl:col-start-3 xl:block">
           <div className="sticky top-28">
             <Toc headings={headings} minutes={post.readingMinutes} />

@@ -12,13 +12,11 @@ import { cn } from '@/lib/utils'
 
 const NO = (i: number) => String(i + 1).padStart(2, '0')
 
-/** 例子對到 WORK_ITEMS 就連作品頁；對不到的（電算中心的經歷）連關於頁。 */
 function exampleHref(title: string) {
   const item = WORK_ITEMS.find((w) => w.title === title)
   return item ? `/projects/${item.slug}` : '/about'
 }
 
-/** 頁首：mono 眉標、112px 大標（「撐得住」底下一塊橘色平塗）、一句話 + 橘色按鈕。 */
 export function HireHero() {
   const d = t().hire
   const { HIRE } = content()
@@ -37,7 +35,6 @@ export function HireHero() {
           {d.h1b}
           <span className="text-accent md:text-text relative inline-block md:isolate">
             {d.h1c}
-            {/* 橘條：H1 出來之後 0.3s 從左畫出 */}
             <Reveal
               load
               as="span"
@@ -74,14 +71,12 @@ export function HireHero() {
   )
 }
 
-/** 接什麼：一列一種案型（編號 / 大標 / 描述 + 交付 + 例子）。手機收成 details。 */
 export function Services() {
   const d = t().hire
   const { HIRE } = content()
   return (
     <section className="wrap pt-12 md:pt-24" id="services">
       <SecHead title={d.services} note={HIRE.servicesNote} />
-      {/* 桌面 */}
       <div className="hidden md:block">
         {HIRE.services.map((s, i) => (
           <Reveal
@@ -120,7 +115,6 @@ export function Services() {
           </Reveal>
         ))}
       </div>
-      {/* 手機 */}
       <div className="md:hidden">
         {HIRE.services.map((s, i) => (
           <details key={s.label} className="group/d border-line border-t">
@@ -144,8 +138,6 @@ export function Services() {
   )
 }
 
-/** 怎麼合作：深一階的底，四步用全站同一套巨大空心編號（關於頁的年份、文章頁的月份），
-    第一步填橘＝從這裡開始。桌面四欄細直線分隔，手機一步一列、編號在左。 */
 export function Process() {
   const d = t().hire
   const { HIRE } = content()
@@ -194,8 +186,6 @@ export function Process() {
   )
 }
 
-/** 做過的案子：跟首頁一樣的作品列（編號 / 大標 / 一句結果，滑過截圖跟著游標浮出），
-    不放三張風格不一的縮圖。 */
 export function Cases() {
   const d = t()
   const { HIRE, WORK_ITEMS: items0 } = content()
@@ -216,7 +206,6 @@ export function Cases() {
   )
 }
 
-/** 先講清楚：手風琴（motion/Accordion）。標題先進場。 */
 export function Faq() {
   const d = t().hire
   const { HIRE } = content()
@@ -230,7 +219,6 @@ export function Faq() {
   )
 }
 
-/** 一個區塊的標題列：大標 + 一行小字說明（評價怎麼來的、收據怎麼打碼） */
 function SecHead({ title, note }: { title: string; note?: string }) {
   return (
     <Reveal className="mb-6 md:mb-10">
@@ -240,7 +228,6 @@ function SecHead({ title, note }: { title: string; note?: string }) {
   )
 }
 
-/** 名字的第一個字當頭像：不拿別人的大頭貼來用 */
 function Initial({ name, className }: { name: string; className?: string }) {
   return (
     <span
@@ -255,19 +242,15 @@ function Initial({ name, className }: { name: string; className?: string }) {
   )
 }
 
-/** 原始截圖外面的那層框：深色襯底 + 細框 + 柔和陰影，內容不動，只是讓截圖跟網站搭得起來 */
 const SHOT_FRAME =
   'bg-surface border-border rounded-2xl border p-2 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)] md:p-2.5'
 
-/** 客戶怎麼說：桌機放 Discord 原始截圖（真實性比重打的字高），左右交錯排；
-    手機螢幕太窄，截圖縮下來字會糊，改顯示原文 + 連到原圖。 */
 export function Reviews() {
   const d = t().hire
   const { HIRE } = content()
   return (
     <section className="wrap pt-12 md:pt-24" id="reviews">
       <SecHead title={d.reviews} note={d.reviewsNote} />
-      {/* 桌機：原始截圖 */}
       <Reveal stagger={itemStagger} className="hidden flex-col gap-5 md:flex">
         {HIRE.reviews.map((r, i) => (
           <RevealItem key={r.name} className={cn('w-fit max-w-full', i % 2 === 1 && 'lg:self-end')}>
@@ -284,7 +267,6 @@ export function Reviews() {
           </RevealItem>
         ))}
       </Reveal>
-      {/* 手機：原文 + 原圖連結 */}
       <Reveal stagger={itemStagger} className="grid gap-4 md:hidden">
         {HIRE.reviews.map((r) => (
           <RevealItem key={r.name}>
@@ -313,7 +295,6 @@ export function Reviews() {
   )
 }
 
-/** 接案紀錄：PayPal 原始截圖（頭像模糊、姓名與金額遮掉）；右邊是工作室經歷（CubexStudios） */
 export function Receipts() {
   const d = t().hire
   const { HIRE } = content()
@@ -353,7 +334,6 @@ export function Receipts() {
   )
 }
 
-/** 讀完 FAQ 的人最想動手的時候：直接一顆 Discord 按鈕，不用捲回頁首找。 */
 export function EndCta() {
   const d = t().hire
   return (

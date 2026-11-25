@@ -1,0 +1,62 @@
+## Context and constraints
+
+Town Pass puts many city services in one app, and with that many services most people struggle to find the one they need, let alone people with disabilities or older residents. At Taipei CodeFest 2026 we built an accessible assistant: say a sentence or tap a suggestion to find accessible toilets or parking, or head to the right service with the details it already knows.
+
+It was a team of five, and my first hackathon. I led the pitch, the agent design and tool integration.
+
+Three constraints:
+
+- **City services cannot be done on someone's behalf.** The assistant can find things and lead the way, but submitting, paying and showing personal data must be done by the user.
+- **Conversations stay on the phone.** The model runs on the device and nothing is sent to the cloud.
+- **It has to run in the browser and on the phone.** It cannot depend on a separate server.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User<br/>voice · tap] --> A[Assistant<br/>on-device model]
+    A --> T[16 read-only tools<br/>timeouts · cache · format checks]
+    T --> S[Town Pass services]
+    T --> O[Open data]
+    A -->|only after confirming| L[Service page link]
+```
+
+Town Pass services and open datasets are all wrapped as read-only tools, with timeouts, caching and format checks handled in one layer. The model only decides which tool to use; it never gets a URL or a location.
+
+## Key trade-offs
+
+<Decision chose="Prove the idea with MCP and Claude first, then move to direct function calls" over="Build the final architecture from the start" lang="en">
+
+I wrote the MVP: Town Pass services wrapped as read-only MCP tools and hooked up to Claude, which showed quickly whether the idea worked. Once it did, the same tools became direct function calls so it could run in the browser and on the phone, with no server.
+
+</Decision>
+
+<Decision chose="Read-only: queries show directly, other actions wait for the user to confirm" over="Let the assistant submit for the user" lang="en">
+
+Query results show directly; before heading to a service, the user confirms. Pages that submit, pay or show personal data are links only, for the user to operate.
+
+</Decision>
+
+<Decision chose="The model never touches URLs or location" over="Hand URLs and coordinates to the model" lang="en">
+
+URLs come only from a list in the code, so the model cannot make one up. Coordinates are used in the browser just to compute distance and never enter the model's input.
+
+</Decision>
+
+<Decision chose="Propose a shared service tool registry" over="Hand-wire every new service" lang="en">
+
+After talking with a mentor we changed how services are connected, to lower the cost of maintaining them. The direction I proposed has a model on the host parse pages or API docs into tools step by step, so new services need no hand wiring. The team refactored in that direction and a teammate built it.
+
+</Decision>
+
+## Result and status
+
+Honorable Mention, Taipei CodeFest 2026.
+
+It is a hackathon prototype, not a shipped product: Android only for now, some services still on demo data, and an architecture that still feels patched together.
+
+## What I learned
+
+- **Teamwork is a skill of its own.** I used to build alone end to end; this time much of the effort went into aligning and merging.
+- **AI speeds things up but widens gaps in understanding.** Without low-level experience it is hard to tell a right answer from one that merely runs.
+- **Building it is far from shipping it.** Accessibility is more than adding an agent: screen-reader support, text size, haptic and voice feedback all matter.

@@ -33,7 +33,6 @@ const ZH = {
   EDUCATION,
 }
 
-/** 英文版：原文合併 content.en.ts 的覆蓋。連結、圖片、slug、專案名都不變。 */
 const EN: typeof ZH = {
   WORK_ITEMS: WORK_ITEMS.map((w) => ({ ...w, ...(WORK_EN[w.slug] ?? {}) })),
   JOURNEY: JOURNEY.map((j, i) => ({ ...j, ...(JOURNEY_EN[i] ?? {}) })),
@@ -56,7 +55,6 @@ const EN: typeof ZH = {
   EDUCATION: EDUCATION_EN,
 }
 
-/** 目前語系的內容。server component 不帶參數就讀請求的語系；要指定就傳 locale。 */
 export function content(locale: Locale = getLocale()) {
   return locale === 'en' ? EN : ZH
 }

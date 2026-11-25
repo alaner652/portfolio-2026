@@ -4,26 +4,11 @@ import nextVitals from 'eslint-config-next/core-web-vitals'
 import nextTs from 'eslint-config-next/typescript'
 import prettierConfig from 'eslint-config-prettier'
 import importPlugin from 'eslint-plugin-import'
-import tailwindPlugin from 'eslint-plugin-tailwindcss'
 
 export default defineConfig([
-  // Next.js core-web-vitals + TypeScript base
   ...nextVitals,
   ...nextTs,
 
-  // Tailwind class ordering
-  // no-custom-classname disabled: v4 design tokens defined in CSS are false positives
-  ...tailwindPlugin.configs['flat/recommended'],
-  {
-    settings: {
-      tailwindcss: {
-        config: {},
-        cssFiles: ['./src/app/globals.css'],
-      },
-    },
-  },
-
-  // Stricter TypeScript
   {
     files: ['**/*.{ts,tsx}'],
     plugins: { '@typescript-eslint': tsPlugin },
@@ -39,11 +24,10 @@ export default defineConfig([
         { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
       ],
       '@typescript-eslint/no-import-type-side-effects': 'error',
-      'no-undef': 'off', // TypeScript handles undefined checks
+      'no-undef': 'off',
     },
   },
 
-  // Import ordering
   {
     plugins: { import: importPlugin },
     rules: {
@@ -60,7 +44,6 @@ export default defineConfig([
     },
   },
 
-  // Code quality
   {
     rules: {
       eqeqeq: ['error', 'always', { null: 'ignore' }],
@@ -70,9 +53,10 @@ export default defineConfig([
     },
   },
 
-  // Ignore generated / build output
+  { files: ['scripts/**'], rules: { 'no-console': 'off' } },
+  { files: ['src/lib/og.tsx'], rules: { '@next/next/no-img-element': 'off' } },
+
   globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'src/components/ui/**']),
 
-  // Prettier last — disables all formatting rules that conflict
   prettierConfig,
 ])

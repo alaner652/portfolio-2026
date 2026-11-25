@@ -19,16 +19,13 @@ const LABEL: Record<string, 'about' | 'projects' | 'blog' | 'resume' | 'hire'> =
 }
 const NO = (i: number) => String(i + 1).padStart(2, '0')
 
-// 桌機連結：mono 編號 + 文字；目前頁面整個變橘（編號也是），hover 底下畫一條短線
 const DESKTOP_LINK =
   'group/nl text-text-2 hover:text-text aria-[current=page]:text-accent relative flex h-11 items-center gap-1 px-1 after:bg-accent after:absolute after:inset-x-1 after:bottom-2.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:transition-transform after:duration-250 after:ease-out hover:after:scale-x-100 transition-colors'
 const INDEX = 'text-text-3 group-aria-[current=page]/nl:text-accent font-mono text-[10px]'
 
-// 手機選單是整列可點：編號 + 文字，目前頁橘色 + 左側橘短槓
 const MOBILE_LINK =
   'group/ml text-text-2 hover:text-text aria-[current=page]:text-accent aria-[current=page]:border-accent -mx-3 flex h-11 items-center gap-3 border-l-2 border-transparent px-3 text-base transition-colors'
 
-/** 語言切換：一個 icon，點了換到另一個語系的同一頁。目標語系寫在 aria-label / title 裡。 */
 function LocaleSwitch({
   locale,
   path,
@@ -74,22 +71,15 @@ export function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
-  // 每個連結都是獨立頁面，所以 active 只看路徑；/blog/xxx 也算在「心得分享」底下
   function isActive(href: string) {
     return pathname === href || pathname.startsWith(`${href}/`)
   }
 
   return (
-    // 一直是一顆浮起來的膠囊（毛玻璃 + 細邊 + 淡影），不隨捲動切換；裡面的連結不變
-    // 浮在頁面上、不佔版面：sticky 讓它跟著捲，負的 margin-bottom 把它的高度還給 main，
-    // main 從頁面最上緣開始（換頁的 view transition 拍的是 main，否則膠囊後面會露出一條底色）。
-    // nav 本身固定 --nav-h 高：手機選單展開時膠囊往下長、蓋在內容上，不會把整頁往下推。
-    // 高度改了要同步 globals.css 的 --nav-h
     <nav
       aria-label="主要導覽"
       className="sticky top-0 z-50 mb-[calc(var(--nav-h)*-1)] h-(--nav-h) px-3 pt-3 sm:px-6 print:hidden"
     >
-      {/* 手機選單開著時，後面的內容壓暗；點暗處就收起來 */}
       <div
         aria-hidden="true"
         onClick={() => setMenuOpen(false)}
@@ -99,11 +89,9 @@ export function Nav() {
         )}
       />
       <div
-        // 圓角固定 1.75rem（= 收合時 3.5rem 高的一半，看起來就是膠囊），開選單時形狀不變、只往下長
         className="bg-bg/80 border-border mx-auto max-w-270 rounded-[1.75rem] border shadow-[0_12px_32px_-18px_rgba(0,0,0,0.6)] backdrop-blur-[12px]"
       >
         <div className="flex h-14 items-center justify-between px-5">
-          {/* 字標：手寫體。它只是回首頁，不做 hover。 */}
           <Link
             href="/"
             aria-label={d.home}
@@ -112,7 +100,6 @@ export function Nav() {
             small&nbsp;<span className="text-accent">R</span>
           </Link>
 
-          {/* 桌機：編號連結列 → 語言切換 icon */}
           <div className="flex items-center gap-4 text-sm max-[720px]:hidden">
             {NAV_LINKS.map((link, i) => (
               <Link
@@ -130,7 +117,6 @@ export function Nav() {
             <LocaleSwitch locale={locale} path={pathname} className="-mr-2 ml-1" />
           </div>
 
-          {/* 手機：開合選單 */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
@@ -143,7 +129,6 @@ export function Nav() {
           </button>
         </div>
 
-        {/* 手機選單常駐在 DOM，用 grid-template-rows 0fr → 1fr 讓外層盒子平滑往下長；收合時 inert 擋掉 focus */}
         <div
           id="nav-menu"
           inert={!menuOpen}

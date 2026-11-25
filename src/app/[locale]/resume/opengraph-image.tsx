@@ -6,7 +6,6 @@ export const alt = 'small R — Resume'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/** /resume：名字當標題，底下一排技能 logo（每組挑前兩個） */
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await ogLocale(params)
   const d = getDict(locale).resume

@@ -12,11 +12,8 @@ export interface TocHeading {
   text: string
 }
 
-/** 「讀到這裡」的線：視窗上方 30% */
 const READ_LINE = 0.3
 
-/** 目錄和閱讀進度合在一起算：進度看的是文章本體（#post-body），不是整頁，頁尾不會把進度拉低。
-    回傳 0–1 的進度、目前在第幾節。 */
 function useReading(headings: TocHeading[]) {
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState(-1)
@@ -56,7 +53,6 @@ function useReading(headings: TocHeading[]) {
 
 const NO = (i: number) => String(i + 1).padStart(2, '0')
 
-/** 一節：編號 + 標題。讀過的變淡、正在讀的橘色、還沒讀的灰（不打勾，2026-10-18 他不喜歡）。 */
 function Item({
   h,
   i,
@@ -96,7 +92,6 @@ function Item({
   )
 }
 
-/** 進度那一行：百分比 + 還剩幾分鐘 */
 function Status({ progress, minutes }: { progress: number; minutes: number }) {
   const d = useDict().blog
   const left = Math.ceil(minutes * (1 - progress))
@@ -107,7 +102,6 @@ function Status({ progress, minutes }: { progress: number; minutes: number }) {
   )
 }
 
-/** 桌機：右欄黏著的目錄。左邊一條軌道跟著讀的進度長，底下是百分比和剩下的時間。 */
 export function Toc({ headings, minutes }: { headings: TocHeading[]; minutes: number }) {
   const d = useDict().blog
   const { progress, active } = useReading(headings)
@@ -135,8 +129,6 @@ export function Toc({ headings, minutes }: { headings: TocHeading[]; minutes: nu
   )
 }
 
-/** 手機：底部一顆浮起來的膠囊（進度圈 + 目前這一節），開始讀之後才出現；
-    點開從底下拉出整份目錄，選一節就收起來跳過去。取代原本放在文章最上面、捲下去就找不到的折疊目錄。 */
 export function TocMobile({ headings, minutes }: { headings: TocHeading[]; minutes: number }) {
   const d = useDict().blog
   const { progress, active } = useReading(headings)

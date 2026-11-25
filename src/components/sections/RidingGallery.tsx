@@ -6,7 +6,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { LightboxImage } from '@/components/motion/Lightbox'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
-
 import { cn } from '@/lib/utils'
 import type { Photo } from '@/types'
 
@@ -21,9 +20,6 @@ type Labels = {
   next: string
 }
 
-/** 五張照 12 欄排，最寬的一格是 5 欄（約 540px），來源圖只有 1086px，再寬在 Retina 上就糊了。
-    桌面：直式那張在左邊撐兩列；右邊第一列 正面迎來（5）+ 山路彎道（3）、第二列 護欄壓彎（4）+ 高架橋下（4）。
-    手機兩欄：直式撐兩列、旁邊疊兩張，最後一列兩張並排。 */
 const GRID: { i: number; cls: string; pos?: string }[] = [
   { i: 3, cls: 'row-span-2 aspect-[2/3] md:col-span-4 md:aspect-auto md:h-full' },
   { i: 4, cls: 'aspect-[3/2] md:col-span-5', pos: 'object-[50%_35%]' },
@@ -52,7 +48,6 @@ export function RidingGallery({ photos, labels }: { photos: Photo[]; labels: Lab
     [count]
   )
 
-  // 燈箱開著時鎖住頁面捲動
   useEffect(() => {
     if (open === null) return
     const prev = document.body.style.overflow
@@ -78,7 +73,6 @@ export function RidingGallery({ photos, labels }: { photos: Photo[]; labels: Lab
         <span className="text-text-2 hidden shrink-0 text-[15px] md:inline">{labels.note}</span>
       </Reveal>
 
-      {/* 錯落的格子，點了放大 */}
       <Reveal
         as="ul"
         stagger={itemStagger}

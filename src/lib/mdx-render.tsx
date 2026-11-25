@@ -14,10 +14,6 @@ import { MetricChip } from '@/components/common/MetricChip'
 import { RevealWrapper } from '@/components/common/RevealWrapper'
 import { TaskList } from '@/components/common/TaskList'
 
-/* MDX 的渲染設定，部落格文章和作品案例共用一份：同一套元件、同一套程式碼區塊樣式。
-   新的 MDX 元件加在 mdxComponents，兩邊就都能用。 */
-
-/** 程式碼區塊：mermaid 交給 Mermaid；其他的每行包一個 span 讓 CSS 畫行號，外面套 MacWindow（語言 + 複製）。 */
 export function Pre({ children }: { children: ReactNode }) {
   if (isValidElement(children)) {
     const { className, children: code } = children.props as {
@@ -59,7 +55,6 @@ export function Pre({ children }: { children: ReactNode }) {
 export const mdxOptions = {
   mdxOptions: {
     remarkPlugins: [remarkGfm],
-    // 標題自動產生 id 並掛上錨點，長文才能建目錄與深連結
     rehypePlugins: [
       rehypeSlug,
       [rehypeAutolinkHeadings, { behavior: 'wrap', properties: { className: 'heading-anchor' } }],

@@ -13,8 +13,6 @@ interface CopyButtonProps {
   className?: string
 }
 
-/** 複製按鈕：按下去變成勾勾圖示 +「已複製」、底色翻橘，兩秒後恢復。沒有 clipboard 權限就什麼都不做。
-    勾勾用 lucide 的 Check（跟導覽列的 icon 同一套），不用 ✓ 字元：那個字元每個字型長得不一樣。 */
 export function CopyButton({
   text,
   label = '複製',
@@ -35,7 +33,6 @@ export function CopyButton({
       await navigator.clipboard.writeText(text)
       setCopied(true)
     } catch {
-      // 剪貼簿不可用：旁邊的 mailto 連結還在
     }
   }
 

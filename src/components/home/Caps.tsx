@@ -3,7 +3,6 @@ import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { content } from '@/i18n/content'
 import { t } from '@/i18n/server'
 
-/** 三個動詞：做出來、守得住、摸清楚。80px 黑體加一個橘色句點，底下一句說明。三欄，手機疊成一欄。 */
 export function Caps() {
   const { OFFERS } = content()
   return (

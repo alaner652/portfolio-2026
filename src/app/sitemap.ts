@@ -36,7 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  // 每條路由兩個語系，並互相標 hreflang
   return [...staticRoutes, ...projectRoutes, ...postRoutes].flatMap((r) => {
     const path = r.url.slice(base.length) || '/'
     const languages = Object.fromEntries(

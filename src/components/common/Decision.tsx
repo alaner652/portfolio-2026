@@ -1,16 +1,5 @@
 import type { ReactNode } from 'react'
 
-/** 案例裡的一個取捨：選了什麼、沒選什麼、為什麼。每篇案例都用這個寫決策，讀者掃過去就看得出判斷的軌跡。
-    不是卡片：上一條細線分開（第一個不畫），「選了／沒選」是左欄小標籤，理由是正文、跟右欄對齊。
-    字級跟著外層的正文走（em），放在文章或作品詳情頁都一樣比例。
-
-    MDX 用法：
-    <Decision chose="SQLite，一個檔案" over="另外架 PostgreSQL">
-      沒有人專職維護伺服器……
-    </Decision>
-
-    標籤預設中文；英文版的 MDX 寫 lang="en"。只收字串屬性：next-mdx-remote 預設擋掉 MDX 裡的 JS 運算式
-    （{...} 會被拿掉），所以不要設計成要傳陣列或物件的 prop。 */
 const LABELS = { zh: ['選了', '沒選'], en: ['Chose', 'Over'] } as const
 export function Decision({
   chose,

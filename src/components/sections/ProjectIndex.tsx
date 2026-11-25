@@ -31,7 +31,6 @@ function matches(item: WorkItem, q: string) {
   return hay.includes(q.toLowerCase())
 }
 
-/** 右欄的預覽：滑過哪一列就換成那件。手機版塞在第一列底下。 */
 function Preview({
   item,
   index,
@@ -43,7 +42,6 @@ function Preview({
   index: number
   className?: string
   d: P
-  /** 手機版接在列底下時標題已經在列上，不再印一次 */
   title?: boolean
 }) {
   const ext = [item.link, item.demo].filter((l): l is string => Boolean(l))
@@ -97,8 +95,6 @@ function Preview({
   )
 }
 
-/** 手機版的一件：整張卡可點。封面（GitHub 卡不算產品畫面，不放）→ 編號 · 分類 · 狀態 → 名稱 → 一句結果 → 技術。
-    手機沒有「滑過」，所以不做桌機那種跟著游標換的預覽，每件都把該看的直接攤開。 */
 function MobileCard({ item, index, d }: { item: WorkItem; index: number; d: P }) {
   return (
     <Link
@@ -137,8 +133,6 @@ function MobileCard({ item, index, d }: { item: WorkItem; index: number; d: P })
   )
 }
 
-/** /projects：一張目錄。左邊一列一件（空心大編號，滑過填橘），右邊黏著的預覽欄跟著換。
-    上方分類 tab 帶數量、搜尋框找專案或技術。 */
 export function ProjectIndex({ items: WORK_ITEMS }: { items: WorkItem[] }) {
   const d = useDict().projects
   const CATEGORIES = PROJECT_CATEGORIES.filter((c) => WORK_ITEMS.some((i) => i.category === c))
@@ -148,7 +142,7 @@ export function ProjectIndex({ items: WORK_ITEMS }: { items: WorkItem[] }) {
 
   const items = useMemo(
     () => WORK_ITEMS.filter((i) => (filter === ALL || i.category === filter) && matches(i, q)),
-    [filter, q]
+    [WORK_ITEMS, filter, q]
   )
   const activeIndex = Math.max(
     0,
@@ -202,7 +196,6 @@ export function ProjectIndex({ items: WORK_ITEMS }: { items: WorkItem[] }) {
       </div>
 
       <div className="wrap grid gap-8 pt-2 pb-20 md:grid-cols-12 md:gap-8 md:pb-24">
-        {/* 手機：卡片列表 */}
         <ol className="grid gap-4 md:hidden">
           {items.length === 0 && <li className="text-text-3 py-10 text-sm">{d.empty(q)}</li>}
           {items.map((item, i) => (
@@ -211,7 +204,6 @@ export function ProjectIndex({ items: WORK_ITEMS }: { items: WorkItem[] }) {
             </li>
           ))}
         </ol>
-        {/* 桌機：目錄 + 右邊跟著換的預覽 */}
         <ol className="hidden md:col-span-7 md:block" onPointerLeave={() => setHover(null)}>
           {items.length === 0 && <li className="text-text-3 py-10 text-sm">{d.empty(q)}</li>}
           <AnimatePresence initial={false}>
@@ -231,7 +223,7 @@ export function ProjectIndex({ items: WORK_ITEMS }: { items: WorkItem[] }) {
                     onPointerEnter={() => setHover(item.slug)}
                     onFocus={() => setHover(item.slug)}
                     className={cn(
-                      'group/row border-line grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b py-5 md:grid-cols-[5.5rem_minmax(0,1fr)_5rem_1.5rem] md:gap-x-5 md:py-6',
+                      'group/row border-line grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-4 border-b py-5 md:grid-cols-[5.5rem_minmax(0,1fr)_8.5rem_1.5rem] md:gap-x-5 md:py-6',
                       on && 'is-active'
                     )}
                   >
@@ -261,9 +253,7 @@ export function ProjectIndex({ items: WORK_ITEMS }: { items: WorkItem[] }) {
                         />
                       )}
                     </span>
-                    <span className="text-text-2 text-sm">
-                      {d.categories[item.category] ?? item.category}
-                    </span>
+                    <span className="text-text-2 text-sm whitespace-nowrap">{item.status}</span>
                     <span
                       className={cn(
                         'hidden transition-colors md:block',

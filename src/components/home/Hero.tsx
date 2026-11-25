@@ -1,23 +1,20 @@
 import Image from 'next/image'
-import { LLink as Link } from '@/i18n/client'
+
 
 import { Chars } from '@/components/motion/Chars'
 import { HeroDrift } from '@/components/motion/HeroDrift'
 import { Reveal } from '@/components/motion/Reveal'
 import { SITE_CONFIG } from '@/constants'
+import { LLink as Link } from '@/i18n/client'
 import { t } from '@/i18n/server'
-import { BUTTON_PRIMARY } from '@/lib/button'
+import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/lib/button'
 import { charsEnd } from '@/lib/motion'
 
-/** 第一屏：滿版人物照（有檔案才放；沒有就是暗底加點陣，文字改垂直置中、高度收短，免得上半屏空著）、左下角一句手寫開場、兩行主張、一顆按鈕。
-    照片上壓兩層黑色遮罩讓字讀得清楚（稿上唯一允許的漸層）。
-    動畫（docs/動畫設計.md 首頁 1–4）：手寫淡入、H1 逐字升起、按鈕最後進；整塊文字跟著捲動漂移淡出。 */
 export function Hero() {
   const d = t().home
   const LINE_1 = d.line1
   const LINE_2 = d.line2
   const photo = SITE_CONFIG.heroPhoto
-  // 逐字：第一行 0.1s 開始，第二行接在第一行最後一字之後；按鈕等第二行出完再 0.1s
   const t1 = 0.1
   const t2 = charsEnd(LINE_1, t1)
   const tCta = charsEnd(LINE_2, t2) + 0.1
@@ -61,13 +58,19 @@ export function Hero() {
         <Reveal
           load
           small
+          as="p"
           delay={tCta}
-          className="mt-6 flex flex-col gap-5 md:mt-10 md:flex-row md:items-center md:gap-7"
+          className="text-text-body mt-5 max-w-[34em] text-base leading-[1.8] md:mt-7 md:text-xl"
         >
+          {d.tagline}
+        </Reveal>
+        <Reveal load small delay={tCta + 0.1} className="mt-6 flex flex-wrap gap-3 md:mt-9">
           <Link href="/projects" className={BUTTON_PRIMARY}>
             {d.cta}
           </Link>
-          <span className="text-text-2 text-base">{d.tagline}</span>
+          <a href="#contact" className={BUTTON_SECONDARY}>
+            {d.cta2}
+          </a>
         </Reveal>
       </HeroDrift>
     </section>

@@ -3,7 +3,6 @@ import { Caps } from '@/components/home/Caps'
 import { Hero } from '@/components/home/Hero'
 import { Work } from '@/components/home/Work'
 import { Writing } from '@/components/home/Writing'
-
 import { SITE_CONFIG } from '@/constants'
 import { initLocale } from '@/i18n/server'
 
@@ -20,13 +19,11 @@ const personJsonLd = {
     SITE_CONFIG.discord,
     SITE_CONFIG.linkedin,
   ].filter(Boolean),
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Systems Engineer',
   description: SITE_CONFIG.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Taipei', addressCountry: 'TW' },
 }
 
-/** 首頁：Hero → Bento（追焦照／技能／GitHub，他最喜歡的三格）→ 做過的東西 → 三個動詞 → 最近寫的 → 大型 Footer。
-    年份和經歷只在 /about，不在這裡再講一次。 */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   await initLocale(params)
   return (
@@ -36,9 +33,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Hero />
-      <Bento />
       <Work />
       <Caps />
+      <Bento />
       <Writing limit={3} />
     </>
   )

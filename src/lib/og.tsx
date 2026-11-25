@@ -6,13 +6,6 @@ import { ImageResponse } from 'next/og'
 import SKILL_ICONS from '@/constants/skill-icons.json'
 import { DEFAULT_LOCALE, hasLocale, type Locale } from '@/i18n/config'
 
-/* ── 連結預覽圖（opengraph-image）的共用版型 ──
-   每個路由各自一個 opengraph-image.tsx，只決定「這頁要說什麼、配什麼圖」，排版都在這裡：
-   左上手寫字標、右上這頁的網址；中間 kicker（編號 · 頁名，跟導覽列一樣）+ 大標 + 一句說明；
-   右邊放這頁的代表圖（作品封面、頭像、截圖拼貼）；底下一排技能 logo 或幾個重點。
-   （satori 不支援 repeating-linear-gradient，網站上的斜紋點綴這裡畫不出來，就不放。）
-   顏色跟網站同一組 token。字型：標題 Noto Sans TC Black、內文 Regular、字標 Caveat。 */
-
 export const OG_SIZE = { width: 1200, height: 630 }
 
 const C = {
@@ -37,7 +30,6 @@ const MIME: Record<string, string> = {
   '.svg': 'image/svg+xml',
 }
 
-/** public/ 底下的檔案轉成 data URI，satori 只吃得到這種 */
 export async function publicImage(path: string) {
   const buf = await readFile(pub(path.replace(/^\//, '')))
   return `data:${MIME[extname(path).toLowerCase()] ?? 'image/png'};base64,${buf.toString('base64')}`
@@ -50,22 +42,14 @@ export async function ogLocale(params: Promise<{ locale: string }>): Promise<Loc
 
 export interface OgInput {
   locale: Locale
-  /** 這頁的網址路徑，右上角顯示 alaner652.com{path} */
   path: string
-  /** 標題上面那行小字：「02 · 做過的東西」 */
   kicker: string
-  /** 大標；給陣列就是自己決定換行（每個元素一行），不讓它斷在詞中間 */
   title: string | string[]
-  /** 標題裡要變橘的那段字（跟首頁 Hero 一樣） */
   accent?: string
   subtitle?: string
-  /** 右邊的代表圖（public/ 路徑）。shape 決定框的比例 */
   image?: { src: string; shape: 'wide' | 'square' }
-  /** 右邊改放幾張截圖拼成一疊（作品列表用） */
   stack?: string[]
-  /** 底下一排技能 logo（技能名稱要對得到 skill-icons.json） */
   icons?: string[]
-  /** 底下一排純文字重點（沒有 logo 的時候用） */
   tags?: string[]
 }
 
@@ -75,7 +59,6 @@ export async function ogImage(o: OgInput) {
     readFile(pub('fonts', 'NotoSansTC-Regular.ttf')),
     readFile(pub('fonts', 'Caveat-Bold.woff')),
   ])
-  // 同一個 logo 只放一次（Next.js 和 Next.js API Routes 共用一張）
   const icons = (o.icons ?? [])
     .filter((n, i, all) => ICON_MAP[n] && all.findIndex((m) => ICON_MAP[m] === ICON_MAP[n]) === i)
     .slice(0, 12)
@@ -87,8 +70,6 @@ export async function ogImage(o: OgInput) {
   ])
   const hasVisual = Boolean(image) || stack.length > 0
   const textWidth = stack.length ? 560 : hasVisual ? 600 : 1040
-  // 字級照最長那一行的實際字寬算：中日文一個字約 1em、英數約 0.56em，塞進文字欄寬，最大 96。
-  // 單一字串的標題先試一行放不放得下（字級 ≥ 56 就一行），太長才讓它自己折成兩行。
   const units = (t: string) =>
     [...t].reduce(
       (n, ch) => n + (/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef]/.test(ch) ? 1 : 0.56),
@@ -101,7 +82,6 @@ export async function ogImage(o: OgInput) {
     44,
     Math.min(96, Array.isArray(o.title) || oneLine >= 56 ? oneLine : fit(widest / 2))
   )
-  // 底下的重點：放得下幾個就放幾個（約 1000px 寬、22px 字），不讓最後一個被切掉
   const tags: string[] = []
   let used = 0
   for (const t of o.tags ?? []) {
@@ -125,7 +105,6 @@ export async function ogImage(o: OgInput) {
         position: 'relative',
       }}
     >
-      {/* 頂列：字標 / 網址 */}
       <div
         style={{
           display: 'flex',
@@ -143,7 +122,6 @@ export async function ogImage(o: OgInput) {
         </div>
       </div>
 
-      {/* 主體 */}
       <div style={{ display: 'flex', flex: 1, alignItems: 'center', position: 'relative' }}>
         <div style={{ display: 'flex', flexDirection: 'column', width: textWidth }}>
           <div style={{ display: 'flex', color: C.accent, fontSize: 24, letterSpacing: '0.06em' }}>
@@ -164,7 +142,6 @@ export async function ogImage(o: OgInput) {
               const at = o.accent ? l.indexOf(o.accent) : -1
               if (at < 0) return <span key={l}>{l}</span>
               return (
-                // whiteSpace: pre：flex 會吃掉片段頭尾的空格（英文的 own products 會黏在一起）
                 <span key={l} style={{ display: 'flex', whiteSpace: 'pre' }}>
                   {l.slice(0, at)}
                   <span style={{ color: C.accent }}>{o.accent}</span>
@@ -253,7 +230,6 @@ export async function ogImage(o: OgInput) {
         )}
       </div>
 
-      {/* 底列：logo 或重點，上面一條分隔線，左邊一小段橘色 */}
       <div
         style={{
           display: 'flex',

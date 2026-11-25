@@ -9,15 +9,11 @@ import type { WorkItem } from '@/types'
 
 interface WorkRowsProps {
   items: WorkItem[]
-  /** 列表編號從幾號開始（精選那件佔了 01） */
   start: number
-  /** 「還有 N 個」那列；不給就不顯示（接案頁只列三件） */
   rest?: number
   moreLabel?: string
 }
 
-/** 首頁作品清單：一列一件、細線分隔。滑過某列：標題變橘並右移 16px、其他列退到 35%、
-    那件的截圖跟著游標浮出並微傾 ±3°（純 transform / opacity）。最後一列「還有 N 個」帶去 /projects。 */
 export function WorkRows({ items, start, rest, moreLabel }: WorkRowsProps) {
   const [hover, setHover] = useState(-1)
   const [pos, setPos] = useState({ x: 0, y: 0 })
@@ -67,8 +63,11 @@ export function WorkRows({ items, start, rest, moreLabel }: WorkRowsProps) {
               >
                 {item.title}
               </span>
+              <span className="text-accent font-mono text-xs md:text-[13px]">{item.status}</span>
               {item.result && (
-                <span className="text-text-2 hidden text-base md:inline">{item.result}</span>
+                <span className="text-text-2 basis-full text-sm leading-[1.7] md:text-base">
+                  {item.result}
+                </span>
               )}
             </span>
             <span
@@ -97,7 +96,6 @@ export function WorkRows({ items, start, rest, moreLabel }: WorkRowsProps) {
         <div className="border-line border-t" />
       )}
 
-      {/* 跟著游標的截圖：桌面才有（手機沒有 hover） */}
       {current?.preview && (
         <div
           aria-hidden="true"

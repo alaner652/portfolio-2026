@@ -12,9 +12,6 @@ const STEP_MS = 55
 const REST_MS = 1800
 const ALPHA = [0, 0.25, 0.5, 0.75, 1]
 
-/** GitHub 貢獻圖 + 一條貪食蛇。蛇沿著直欄上下蛇行把有顏色的格子吃掉，吃完停一下再長回來。
-    畫在 canvas 上：格子照容器寬度撐開；寬度不夠就只畫最右邊塞得下的幾週。
-    reduce motion 時只畫格子，蛇不出來。純裝飾，aria-hidden，數字在旁邊的文字。 */
 export function ContributionSnake({ days, pad }: { days: ContributionDay[]; pad: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -30,7 +27,6 @@ export function ContributionSnake({ days, pad }: { days: ContributionDay[]; pad:
     const empty = color('--color-raised', '#1E2227')
     const ink = color('--color-text', '#F2EFE9')
 
-    // levels[col][row]：-1 是這一年還沒到／不存在的格子
     const totalCols = Math.ceil((pad + days.length) / ROWS)
     const levels = Array.from({ length: totalCols }, () => Array<number>(ROWS).fill(-1))
     days.forEach((d, i) => {
@@ -66,7 +62,6 @@ export function ContributionSnake({ days, pad }: { days: ContributionDay[]; pad:
       canvas.height = Math.round(height * dpr)
       canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      // 蛇行：偶數欄往下走，奇數欄往上走
       path = []
       for (let c = 0; c < cols; c++) {
         for (let r = 0; r < ROWS; r++) path.push([c, c % 2 ? ROWS - 1 - r : r])
@@ -118,7 +113,6 @@ export function ContributionSnake({ days, pad }: { days: ContributionDay[]; pad:
     }
 
     layout()
-    // 先畫靜態格子；蛇等整格進視窗才開始跑（docs/動畫設計.md 首頁 7）
     head = -SNAKE - 1
     draw()
     let io: IntersectionObserver | null = null

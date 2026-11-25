@@ -1,16 +1,13 @@
-import { LLink as Link } from '@/i18n/client'
-
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
+import { LLink as Link } from '@/i18n/client'
 import { t } from '@/i18n/server'
 import { getAllPosts } from '@/lib/mdx'
 
-/** 「2026-09-05」→「09.05」 */
 export function shortDate(date: string) {
   const [, m, d] = date.split('-')
   return `${m}.${d}`
 }
 
-/** 最近寫的：左邊標題 + 手寫一句，右邊三篇一列一篇（標題 + 日期 · 分鐘），最後「全部 N 篇 →」。 */
 export function Writing({ limit = 3 }: { limit?: number }) {
   const d = t().home
   const all = getAllPosts()
