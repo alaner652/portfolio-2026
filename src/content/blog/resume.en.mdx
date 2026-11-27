@@ -62,7 +62,8 @@ _Java · Spring Boot · Vue · PostgreSQL · Docker_
 
 - Built solo: courses, materials, assignments, grades and online exams; deployed on the school's VM, load and recovery tested, not yet in use.
 - Timing, submission and grading happen only on the server, and papers sent to candidates carry no answers; essays are graded anonymously by one or more teachers.
-- Verified on production images with 300 candidates at once (p99 12 ms) and a full exam with no Internet.
+- Load tested to 10,000 people at once (a laptop as the server): 0.2 s responses up to 6,000, no server error at 10,000; found and fixed a proxy running out of connections among others, cutting processor cost per request by about 21%.
+- Also built a phone app for students (Expo) and an AI assistant that is off by default and sees data only after names are replaced by codes.
 
 ### Build The Cat Gunner — Roblox game
 

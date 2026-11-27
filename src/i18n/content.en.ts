@@ -12,9 +12,9 @@ export const WORK_EN: Record<
   testa: {
     status: 'Awaiting rollout',
     result:
-      'An online learning platform for a school: courses, assignments, grades and exams in one place. Deployed on the school’s VM, load and recovery tested, not yet in use.',
+      'An online learning platform for a school: courses, assignments, grades and exams in one place, plus a phone app for students. Held 10,000 people at once with a laptop as the server, restore rehearsed, not yet in use.',
     description:
-      'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one VM inside the school, with all data in PostgreSQL and daily backups.',
+      'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one host, with all data in PostgreSQL and daily backups; no Redis, no message queue, and responses still take 0.2 s with 6,000 people at once.',
   },
   'build-the-cat-gunner': {
     status: 'Live',
