@@ -40,7 +40,7 @@ export const NAV_LINKS: NavLink[] = [
 ]
 
 export const ABOUT_WHO =
-  'small R，網路上叫 alaner652。國中自己摸 Roblox Studio，2022 年開始接 Roblox 案子；後來自己做產品，前端、後端、部署一個人包。2026 年因為通報校務系統的漏洞被電算中心找進去，在授權範圍內做資安和內部自動化，接著替學校設計並交付了電腦教室借用系統 LabSlot 和線上學習平台 Testa。現在想做的是組織真的在用的系統，也在學怎麼把技術變成能長期經營的產品。'
+  'small R，網路上叫 alaner652。國中自己摸 Roblox Studio，2022 年開始接 Roblox 案子；後來自己做產品，前端、後端、部署一個人包。2026 年因為通報校務系統的漏洞被電算中心找進去，在授權範圍內做資安和內部自動化，接著替學校設計並交付了電腦教室借用系統 LabSlot 和線上學習平台 Testa LMS。現在想做的是組織真的在用的系統，也在學怎麼把技術變成能長期經營的產品。'
 
 export const ABOUT_WORDS = {
   lead: '喜歡的東西一直在換：一開始是遊戲，後來是網頁，現在是資安。家裡沒有人做資訊，也沒補習班，每一段都是自己查資料摸出來的。下面幾句是一路上真的學到的，不是想出來的。',
@@ -57,7 +57,7 @@ export const OFFERS: Offer[] = [
     verb: '做出來',
     label: '端到端交付',
     description:
-      '從需求、架構、前後端到部署維運，一個人做完。LabSlot 已在校內上線，Testa 已部署到學校的 VM。',
+      '從需求、架構、前後端到部署維運，一個人做完。LabSlot 已在校內上線，Testa LMS 已部署到學校的 VM。',
   },
   {
     verb: '守得住',
@@ -69,7 +69,7 @@ export const OFFERS: Offer[] = [
     verb: '接得上',
     label: '系統整合',
     description:
-      '把沒有文件的既有系統摸清楚，接上去而不動它。LabSlot 和 Testa 都只唯讀讀取學校的資料庫，學校原本的系統一行都沒改。',
+      '把沒有文件的既有系統摸清楚，接上去而不動它。LabSlot 和 Testa LMS 都只唯讀讀取學校的資料庫，學校原本的系統一行都沒改。',
   },
 ]
 
@@ -262,13 +262,28 @@ export const WORK_ITEMS: WorkItem[] = [
     status: '已部署，待啟用',
     tone: 'open',
     category: 'Web',
-    slug: 'testa',
+    slug: 'testa-lms',
     featured: true,
-    title: 'Testa',
+    title: 'Testa LMS',
     result:
       '替學校做的線上學習平台，課程、作業、成績和考試在同一個地方，另有學生用的手機 App。筆電當伺服器壓到一萬人同時使用沒有壞，完成復原演練，還沒正式啟用。',
     description:
       '老師在課程裡放教材、出作業、開討論、辦考試；學生用學校帳號登入，交作業、作答、看成績。名單和課程每天從學校資料庫唯讀同步，學校的系統停了，課程照常能用。考試的計時、交卷、批改只在伺服器做，送給學生的試卷不含答案；選擇與填空自動批改，申論題由一到多位老師匿名評分。整套用 Docker Compose 跑在一台主機上，資料都在 PostgreSQL，每天備份；沒有 Redis、沒有訊息佇列，6,000 人同時使用時回應還在 0.2 秒。',
+    metrics: ['Java', 'Spring Boot', 'Vue', 'PostgreSQL', 'Docker'],
+    preview: '/shots/works/testa-lms/cover.jpg',
+    video: '/shots/works/testa-lms/intro.mp4',
+    coverTone: 'light',
+    gallery: [1, 2, 3].map((n) => `/shots/works/testa-lms/more-${n}.jpg`),
+  },
+  {
+    status: '功能完成',
+    tone: 'open',
+    category: 'Web',
+    slug: 'testa',
+    title: 'Testa',
+    result: '招生考試用的線上考試系統：在正式環境的映像檔上驗過 300 人同時作答與斷網考完一整場。Testa LMS 的考試功能從這裡來。',
+    description:
+      '教師出題、承辦人排考試並印登入單，考生在電腦教室用准考證號和登入碼作答；選擇與填空自動批改，申論題由一到多位老師匿名評分。計時、交卷、批改都只在伺服器做，送給考生的試卷不含答案。整套跑在一台主機上，有沒有外網都能運作；另有選用的 AI 匯入，用本機小模型把舊考卷整理成題目，答案只採用原檔裡寫的。',
     metrics: ['Java', 'Spring Boot', 'Vue', 'PostgreSQL', 'Docker'],
     preview: '/shots/works/testa/cover.jpg',
     video: '/shots/works/testa/intro.mp4',
@@ -507,7 +522,7 @@ export const JOURNEY: JourneyEntry[] = [
     title: '替學校做系統',
     milestone: true,
     detail:
-      '4 到 6 月在校務系統找到漏洞，透過 HITCON ZeroDay 通報，之後被電算中心找進去，在授權範圍內做資安和內部自動化。接著替學校做了兩套系統：電腦教室借用系統 LabSlot 已在校內上線；線上學習平台 Testa 已部署到學校的 VM。第一次做的東西是一個組織每天要用的，要想的變成帳號、權限、備份和交接。',
+      '4 到 6 月在校務系統找到漏洞，透過 HITCON ZeroDay 通報，之後被電算中心找進去，在授權範圍內做資安和內部自動化。接著替學校做了兩套系統：電腦教室借用系統 LabSlot 已在校內上線；線上學習平台 Testa LMS 已部署到學校的 VM。第一次做的東西是一個組織每天要用的，要想的變成帳號、權限、備份和交接。',
   },
   {
     period: '2026 —',

@@ -9,12 +9,20 @@ export const WORK_EN: Record<
     description:
       'Staff sign in with their school account, see each computer lab’s week (scheduled classes and periods already booked), request periods, and an administrator approves. Timetables and roles are read from the school database, read-only; requests and the audit log live in LabSlot’s own SQLite. Frontend and backend ship as one jar, deployed with Docker on the school’s Ubuntu server. Every choice started with one question: will this hold up when nobody is watching it?',
   },
-  testa: {
+  'testa-lms': {
+    title: 'Testa LMS',
     status: 'Awaiting rollout',
     result:
       'An online learning platform for a school: courses, assignments, grades and exams in one place, plus a phone app for students. Held 10,000 people at once with a laptop as the server, restore rehearsed, not yet in use.',
     description:
       'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one host, with all data in PostgreSQL and daily backups; no Redis, no message queue, and responses still take 0.2 s with 6,000 people at once.',
+  },
+  testa: {
+    status: 'Feature complete',
+    result:
+      'An online exam system for admission exams: verified on production images with 300 candidates at once and a full exam with no Internet. The exams in Testa LMS come from here.',
+    description:
+      'Teachers write questions, an exam officer schedules the exam and prints login slips, and candidates sit it in a computer lab with a candidate number and login code. Choice and fill-in questions grade themselves; essays are graded anonymously by one or more teachers. Timing, submission and grading happen only on the server, and papers sent to candidates never contain answers. Everything runs on one host and works with or without the Internet; an optional AI import turns old papers into questions with a small local model, keeping only the answers the paper itself holds.',
   },
   'build-the-cat-gunner': {
     status: 'Live',
@@ -153,7 +161,7 @@ export const JOURNEY_EN: { track: string; title: string; detail: string }[] = [
     track: 'Systems',
     title: 'Building systems for the school',
     detail:
-      'Between April and June I found vulnerabilities in the school system and reported them through HITCON ZeroDay; the computing center brought me in for authorized security work and internal automation. Then I built two systems for the school: LabSlot, a computer-lab booking system, is live on campus; Testa, an online learning platform, is deployed on the school’s VM. It was the first time something I built was what an organization uses every day, and the questions became accounts, permissions, backups and handover.',
+      'Between April and June I found vulnerabilities in the school system and reported them through HITCON ZeroDay; the computing center brought me in for authorized security work and internal automation. Then I built two systems for the school: LabSlot, a computer-lab booking system, is live on campus; Testa LMS, an online learning platform, is deployed on the school’s VM. It was the first time something I built was what an organization uses every day, and the questions became accounts, permissions, backups and handover.',
   },
   {
     track: 'Now',
@@ -168,7 +176,7 @@ export const OFFERS_EN: { verb: string; label: string; description: string }[] =
     verb: 'Build',
     label: 'End-to-end delivery',
     description:
-      'From requirements and architecture to front end, back end, deployment and operations, all by one person. LabSlot is live on campus; Testa is deployed on the school’s VM.',
+      'From requirements and architecture to front end, back end, deployment and operations, all by one person. LabSlot is live on campus; Testa LMS is deployed on the school’s VM.',
   },
   {
     verb: 'Defend',
@@ -180,12 +188,12 @@ export const OFFERS_EN: { verb: string; label: string; description: string }[] =
     verb: 'Integrate',
     label: 'Systems integration',
     description:
-      'Work out an undocumented existing system and connect to it without touching it. LabSlot and Testa only read the school database, read-only; not a line of the school’s own systems changed.',
+      'Work out an undocumented existing system and connect to it without touching it. LabSlot and Testa LMS only read the school database, read-only; not a line of the school’s own systems changed.',
   },
 ]
 
 export const ABOUT_WHO_EN =
-  "small R, alaner652 online. Taught myself Roblox Studio in middle school and started taking Roblox commissions in 2022; later I built my own products, front end, back end and deployment all by myself. In 2026 I reported a vulnerability in the school's administrative system, the computing center brought me in for authorized security work and internal automation, and I went on to design and deliver two systems for the school: LabSlot, a computer-lab booking system, and Testa, an online learning platform. What I want to build now is systems an organization actually runs on, and I'm learning how to turn technology into products that last."
+  "small R, alaner652 online. Taught myself Roblox Studio in middle school and started taking Roblox commissions in 2022; later I built my own products, front end, back end and deployment all by myself. In 2026 I reported a vulnerability in the school's administrative system, the computing center brought me in for authorized security work and internal automation, and I went on to design and deliver two systems for the school: LabSlot, a computer-lab booking system, and Testa LMS, an online learning platform. What I want to build now is systems an organization actually runs on, and I'm learning how to turn technology into products that last."
 
 export const ABOUT_WORDS_EN = {
   lead: 'What I like keeps changing: games first, then the web, now security. No one at home works in tech and there was no cram school; every step was looked up and figured out alone. The lines below were actually learned along the way, not made up.',

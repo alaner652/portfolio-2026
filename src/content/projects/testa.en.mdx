@@ -1,55 +1,37 @@
 ## Context and constraints
 
-Testa began as an online exam system for an admission exam and grew into a school's online learning platform: teachers post materials, set assignments, open discussions and run exams inside a course, students sign in with their school account, and scores collect in one gradebook. The exam went from being the product to being one activity in a course; even the admission exam is just an exam in a course under the admissions office.
+A school's admission exam is moving from paper to computer labs: a few hundred candidates at once, one exam officer running the exam, a few teachers writing and grading. Testa covers the whole path, from writing questions and scheduling to proctoring, grading and publishing results.
 
-I built all of it alone: the web app, the backend, the deployment, and a phone app for students. Three constraints explain most of the decisions below:
+What sets an exam system apart from an ordinary website is the cost of getting it wrong:
 
-- **The people who will run it are not engineers.** School staff have to handle backups, restores and settings from a document, without signing in to the server to edit files.
-- **The school's existing systems must not change.** Accounts, courses and rosters live in the school's own database, which is old, shared by every system, and read-only to me.
-- **Getting an exam wrong is expensive.** A candidate's computer must not be able to change the time, the paper must not carry the answers, graders must not know whose paper they are grading; the lab may be cut off from the Internet, and a restart mid-exam must lose nothing.
+- **The exam has to be fair.** A candidate's computer must not be able to change the time, the paper must not carry the answers, and graders must not know whose paper they are grading.
+- **The lab may be cut off from the Internet.** Nothing can depend on an outside service; even fonts and math rendering are bundled.
+- **There is no time to investigate during an exam.** If the backend or database restarts mid-exam, no one may be signed out and no answer may be lost, and whoever runs the server has to be able to handle it from the docs.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    U[Browser · phone app<br/>students · teachers · candidates] --> N[Nginx<br/>static files · rate limit]
-    N -->|/api| S[Spring Boot<br/>courses · exams · permissions]
-    S --> D[(PostgreSQL<br/>all data and sessions)]
-    X[(School database)] -.nightly read-only sync.-> S
+    U[Browser<br/>candidates · staff] --> N[Nginx<br/>static files · rate limit]
+    N -->|/api| S[Spring Boot<br/>timing · submission · grading]
+    S --> D[(PostgreSQL<br/>banks · answers · sessions)]
+    S -. optional .-> M[Small local model<br/>AI paper import]
     B[Daily backup] --> D
 ```
 
-Everything runs with Docker Compose on one host. The frontend is Vue 3 + TypeScript, the app is Expo, the backend Java 21 + Spring Boot, data lives in PostgreSQL, and the schema is managed by Flyway, add-only. Sessions are in the database too, so restarting the backend signs nobody out.
+Everything runs with Docker Compose on one VM inside the school. The frontend is Vue 3 + TypeScript, the backend Java 21 + Spring Boot, data lives in PostgreSQL, and the schema is managed by Flyway, add-only, never editing a shipped version. Sessions live in the database too, so restarting the backend signs no one out.
 
 ## Key trade-offs
-
-<Decision chose="A nightly copy of the school's data in my own database" over="Querying the school when someone opens a page" lang="en">
-
-The school's database is slow and every system uses it. Pages read only the local copy: courses keep working when the school's systems are down, and no amount of clicking can drag the school down. The permission check (does this student take this course) runs on every request, so it has to be a local query as well. The sync has a guard: a read with under half the rows of the previous one is rejected whole, so a bad day on the school's side cannot wipe the rosters.
-
-</Decision>
-
-<Decision chose="One host and one PostgreSQL, adding more only when a measurement says so" over="Redis, a message queue, several backends backing each other up" lang="en">
-
-Where Redis would have gone, a local table with a sync time is the cache; background work is a table read with `FOR UPDATE SKIP LOCKED`, which survives a restart. One service fewer is one thing fewer to deploy, back up and monitor. This is not a guess: with a laptop as the server, responses still take 0.2 s at 6,000 people, and at 10,000 the first thing to run out is the processor, with no slow query in the database. Resilience is handled separately: restarting the backend and the database mid-exam is tested, backups run daily, and a backup has actually been restored into an empty database.
-
-</Decision>
-
-<Decision chose="Removing features that were already built" over="Keeping whatever exists" lang="en">
-
-Once the platform took shape I went back and deleted: standalone exam units, the site-wide exam list, the staff home, the members page, emergency access, batch accounts. The admission exam kept only the three things that really differ: the roster file, the login slips and the candidate sign-in page; the rest is shared with any course exam. In a system one person maintains, every extra path is one more thing to test, document and explain at handover.
-
-</Decision>
-
-<Decision chose="AI off by default, data replaced by codes before it leaves, a model that can only read" over="Handing the model whatever is on the page" lang="en">
-
-The assistant can answer "which students should I talk to", but that touches grades and absences. So the model reaches data only through a set of read-only tools, and the tools replace names and student numbers with codes before returning anything; it cannot post an announcement or change a score, only draft text. Each use leaves one line: who, which kinds of data, how many seconds; not the question and not the answer. If the school does not turn it on, it does not exist.
-
-</Decision>
 
 <Decision chose="Timing, submission and grading only on the server" over="A browser countdown that submits when time is up" lang="en">
 
 A browser's clock can be changed and a computer can crash. So the deadline exists only on the backend: a candidate who reconnects gets the remaining time from the server, candidates who never come back are submitted by the backend, and extra time only moves the server-side deadline. The countdown in the browser is display only. Papers sent to candidates use a separate data shape with no fields for answers, explanations or rubrics, and a test enforces it.
+
+</Decision>
+
+<Decision chose="One VM, with resilience from restarts, extra time and rehearsed restores" over="A distributed deployment with hosts backing each other up" lang="en">
+
+A few hundred candidates fit easily on one machine; several machines would bring more syncing and operations problems than they solve. The effort went into what happens when things break instead: restarting the backend and database mid-exam is tested and candidates resume where they left off, and the daily backup has been restored into an emptied database for real.
 
 </Decision>
 
@@ -59,9 +41,9 @@ Candidates are not students yet and have no school account, and asking them to r
 
 </Decision>
 
-<Decision chose="System administrators cannot read banks, papers or scores" over="Administrators can see everything" lang="en">
+<Decision chose="Administrators cannot see papers without the exam owner's time-limited grant" over="Administrators can see everything" lang="en">
 
-Administrators look after accounts, backups and the system, not teaching content. Every permission check goes through one guard, and a system administrator never passes its course-role checks: they can manage that a course exists, how much space it uses and its backups, but cannot read the questions or the scores inside.
+Administrators look after accounts and the system, not exam content. When someone really needs to step in (the school asked for emergency access with authorisation and a record), the exam's owner grants one administrator time-limited, read-only access, and every view goes into the append-only audit log. Every permission check goes through one guard instead of being scattered around the code.
 
 </Decision>
 
@@ -77,31 +59,37 @@ Essays need teacher review, and the school announces results on its own website.
 
 </Decision>
 
+<Decision chose="AI only drafts; code reads the answers from the file, and the teacher confirms every question" over="Send the paper to a model and put the result straight into the bank" lang="en">
+
+Teachers have stacks of old papers, and retyping them question by question takes hours, so there is an optional AI import: once an administrator turns it on, a teacher uploads a Word or PDF file and a small local model (4B, no GPU needed) turns it into draft questions. The rule is to use code wherever code can do the job: reading the file, checking types and points, and finding the answers. Testing with public national exam papers showed that when a paper has no answers, the model fills in the choice answers anyway, and got 9 of 10 right; a good guess is worse than a bad one, because a teacher is likely to accept it. So a choice answer is now kept only when the file holds it (code recognises answer tables, "1.C 2.A" and "答：C"), and otherwise cleared and marked. A paper and its answer sheet can be uploaded together; questions that disagree with the answer table are marked, not silently changed, and with the answer sheet all 10 were right. Drafts enter the bank only after the teacher confirms them, and candidate data never goes to a model.
+
+</Decision>
+
 <Decision chose="Everything a site may need to adjust lives in the admin pages, in plain words" over="Settings in a file on the server" lang="en">
 
-The people who will run Testa are school staff, not engineers. So the grader disagreement threshold, data retention, sign-in lockout and the backup schedule are picked from menus in the system settings, with the defaults marked; restoring and deleting backups also happens in the admin pages, behind a confirmation, and the most destructive actions ask for typed text. The operation manual lives inside the system with short videos, and a script regenerates its screenshots and clips from demo data whenever the UI changes.
+The people who will run the system are school staff, not engineers. So the AI endpoint, the grader disagreement threshold, data retention, sign-in lockout and the backup schedule are picked from menus in the system settings, with the defaults marked; restoring and deleting backups also happens in the admin pages, behind a confirmation, and the most destructive actions ask for typed text. The operation manual lives inside the system with short videos, and a script regenerates its screenshots and clips from demo data whenever the UI changes.
 
 </Decision>
 
 ## Before launch
 
-It is not in use yet. Everything that can be checked in development has been checked on the production images:
+It has not run a real exam yet. Everything that can be checked in development has been checked on the production images:
 
-**10,000 people at once.** A second computer simulated 10,000 people spread over courses, grades, forums, hand-ins, exams, surveys and the app, with a laptop as the server. Up to 6,000 people the median response is 0.17 s and a whole page takes under half a second; at 10,000, about 1.26 million requests with 7 failures, no server error and no restart, a page taking about 2.5 s. How it went, including the run that broke, is in [this post](/blog/load-testing-to-ten-thousand) (in Chinese).
+**300 candidates at once.** 300 candidates signing in, answering and submitting at the same time with no failures; p99 through Nginx is 12 ms.
 
-**A class of 500.** Roster, gradebook, progress table and hand-in list answer in 10 to 22 ms.
+**A full exam with no Internet.** On a network with no Internet access, start-up, first-run setup and a whole exam all work, and the browser makes no external requests.
 
-**A full exam with no Internet.** On a network with no Internet access, start-up, first-run setup and a whole exam all work, and the browser makes no external request.
+**An automated end-to-end exam.** One script runs a whole exam, from first-run setup, authoring and roster import to answering, grading, publishing and archiving; backend integration tests run against real PostgreSQL in CI on every push.
 
-**A rehearsed restore.** A backup restored into an empty database; the restore backs up the current data first and is refused during an exam or for a dump from another schema version.
+What is left is the on-site rehearsal: internal DNS and routing from every lab, browsers on Windows, and login slips printed on the school's printers can only be tested on site.
 
-**Automated tests.** 180 backend integration tests on a real PostgreSQL, plus a suite that walks every page in a real browser as a teacher, a student and a candidate.
+## What came next
 
-What is left can only be checked on site: the real host, the school's network and proxy, and how fast the school's database actually answers.
+The school needed more than exams, so I branched [Testa LMS](/projects/testa-lms) off from Testa: courses, materials, assignments and grades in one place, with an exam as one kind of activity in a course. The exam rules above went over unchanged.
 
 ## What I learned
 
-- **Put each rule in one place and let tests guard it.** Timing only on the backend, one permission guard, no answers in papers: these hold because they live in one place with tests, not because I remember them every time.
-- **Measure before adding anything.** I expected the database connection pool to be the limit; tripling it left the processor just as full. The real problems were the proxy's connection handling and a piece of repeated parsing. Without measuring I would have spent the time in the wrong place.
-- **Removing a feature is feature work.** That round of deletions took nothing away from anyone, and made the manual, the tests and the handover document shorter.
-- **Test everything development can test first, so the site trial is only about the site.** Load, offline, restarts and restores were all checked beforehand.
+- **Put each rule in one place and let tests guard it.** Timing only on the backend, one permission guard, no answers in papers: these hold because they live in one place under test, not because someone remembers them every time.
+- **Requirements change, so ask what might change.** The number of graders went from three to one or more, and score access became a per-exam choice; making the likely changes settings kept each change small.
+- **Check what a model says with code, and drop what has no source.** A small model that guesses right is easier to trust blindly than one that guesses wrong.
+- **Test everything development can test first, so the site trial is only about the site.** Load, offline, restarts and restores were all checked in development, leaving the lab rehearsal free to focus on the network and the hardware.
