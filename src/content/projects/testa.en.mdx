@@ -71,17 +71,15 @@ The people who will run the system are school staff, not engineers. So the AI en
 
 </Decision>
 
-## Before launch
+## Verification
 
-It has not run a real exam yet. Everything that can be checked in development has been checked on the production images:
+All checked on the production images:
 
 **300 candidates at once.** 300 candidates signing in, answering and submitting at the same time with no failures; p99 through Nginx is 12 ms.
 
 **A full exam with no Internet.** On a network with no Internet access, start-up, first-run setup and a whole exam all work, and the browser makes no external requests.
 
 **An automated end-to-end exam.** One script runs a whole exam, from first-run setup, authoring and roster import to answering, grading, publishing and archiving; backend integration tests run against real PostgreSQL in CI on every push.
-
-What is left is the on-site rehearsal: internal DNS and routing from every lab, browsers on Windows, and login slips printed on the school's printers can only be tested on site.
 
 ## What came next
 

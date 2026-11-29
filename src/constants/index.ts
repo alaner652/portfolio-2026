@@ -276,15 +276,16 @@ export const WORK_ITEMS: WorkItem[] = [
     gallery: [1, 2, 3].map((n) => `/shots/works/testa-lms/more-${n}.jpg`),
   },
   {
-    status: '功能完成',
+    status: '開源',
     tone: 'open',
     category: 'Web',
     slug: 'testa',
     title: 'Testa',
-    result: '招生考試用的線上考試系統：在正式環境的映像檔上驗過 300 人同時作答與斷網考完一整場。Testa LMS 的考試功能從這裡來。',
+    result: '開源的線上考試系統：在正式環境的映像檔上驗過 300 人同時作答與斷網考完一整場。Testa LMS 的考試功能從這裡來。',
     description:
       '教師出題、承辦人排考試並印登入單，考生在電腦教室用准考證號和登入碼作答；選擇與填空自動批改，申論題由一到多位老師匿名評分。計時、交卷、批改都只在伺服器做，送給考生的試卷不含答案。整套跑在一台主機上，有沒有外網都能運作；另有選用的 AI 匯入，用本機小模型把舊考卷整理成題目，答案只採用原檔裡寫的。',
     metrics: ['Java', 'Spring Boot', 'Vue', 'PostgreSQL', 'Docker'],
+    link: 'https://github.com/alaner652/tpcu-testa',
     preview: '/shots/works/testa/cover.jpg',
     video: '/shots/works/testa/intro.mp4',
     coverTone: 'light',

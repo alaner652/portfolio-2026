@@ -18,9 +18,9 @@ export const WORK_EN: Record<
       'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one host, with all data in PostgreSQL and daily backups; no Redis, no message queue, and responses still take 0.2 s with 6,000 people at once.',
   },
   testa: {
-    status: 'Feature complete',
+    status: 'Open source',
     result:
-      'An online exam system for admission exams: verified on production images with 300 candidates at once and a full exam with no Internet. The exams in Testa LMS come from here.',
+      'An open-source online exam system: verified on production images with 300 candidates at once and a full exam with no Internet. The exams in Testa LMS come from here.',
     description:
       'Teachers write questions, an exam officer schedules the exam and prints login slips, and candidates sit it in a computer lab with a candidate number and login code. Choice and fill-in questions grade themselves; essays are graded anonymously by one or more teachers. Timing, submission and grading happen only on the server, and papers sent to candidates never contain answers. Everything runs on one host and works with or without the Internet; an optional AI import turns old papers into questions with a small local model, keeping only the answers the paper itself holds.',
   },
