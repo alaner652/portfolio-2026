@@ -45,11 +45,11 @@ export function Pre({ children }: { children: ReactNode }) {
       )
     return (
       <MacWindow title={lang}>
-        <pre>{body}</pre>
+        <pre tabIndex={0}>{body}</pre>
       </MacWindow>
     )
   }
-  return <pre>{children}</pre>
+  return <pre tabIndex={0}>{children}</pre>
 }
 
 export const mdxOptions = {

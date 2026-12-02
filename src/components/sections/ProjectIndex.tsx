@@ -119,9 +119,9 @@ function MobileCard({ item, index, d }: { item: WorkItem; index: number; d: P })
           <span>·</span>
           <span>{item.status}</span>
         </div>
-        <h3 className="text-text text-[22px] leading-tight font-black tracking-[-0.02em]">
+        <h2 className="text-text text-[22px] leading-tight font-black tracking-[-0.02em]">
           {item.title}
-        </h3>
+        </h2>
         <p className="text-text-2 line-clamp-2 text-sm leading-[1.7]">
           {item.result ?? item.description}
         </p>
