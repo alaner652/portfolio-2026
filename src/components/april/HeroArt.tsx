@@ -9,7 +9,7 @@ const STARS = [
   [1140, 430, 30, '#ffe600'],
 ] as const
 
-function burst(cx: number, cy: number, r: number, points = 12, inner = 0.55) {
+export function burst(cx: number, cy: number, r: number, points = 12, inner = 0.55) {
   return Array.from({ length: points * 2 }, (_, i) => {
     const a = (Math.PI * i) / points
     const d = i % 2 ? r * inner : r

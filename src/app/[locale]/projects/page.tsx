@@ -1,3 +1,4 @@
+import { Wild } from '@/components/april/Wild'
 import { CountUp } from '@/components/motion/CountUp'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { ProjectIndex } from '@/components/sections/ProjectIndex'
@@ -22,9 +23,9 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           </RevealItem>
           <RevealItem small>
             <h1 className="text-text mt-2.5 text-[34px] leading-[1.2] font-black tracking-[-0.02em] md:mt-3 md:text-[clamp(44px,4.5vw,64px)] md:leading-[1.1] md:tracking-[-0.03em]">
-              {d.h1a}
+              <Wild text={d.h1a} />
               <br className="hidden md:block" />
-              {d.h1b}
+              <Wild text={d.h1b} />
             </h1>
           </RevealItem>
         </Reveal>

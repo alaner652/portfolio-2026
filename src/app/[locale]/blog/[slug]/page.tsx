@@ -2,6 +2,7 @@ import GithubSlugger from 'github-slugger'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 
+import { Wild } from '@/components/april/Wild'
 import { Toc, TocMobile, type TocHeading } from '@/components/common/Toc'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { SITE_CONFIG } from '@/constants'
@@ -137,7 +138,7 @@ export default async function PostPage({
         </RevealItem>
         <RevealItem small>
           <h1 className="text-text mt-3.5 text-[32px] leading-[1.35] font-black text-balance md:mt-6 md:text-[clamp(40px,4vw,56px)] md:leading-[1.3] md:tracking-[-0.02em]">
-            {post.frontmatter.title}
+            <Wild text={post.frontmatter.title} />
           </h1>
         </RevealItem>
         <RevealItem

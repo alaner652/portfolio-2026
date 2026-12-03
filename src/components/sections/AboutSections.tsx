@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { Wild } from '@/components/april/Wild'
 import { SkillIcon } from '@/components/common/SkillIcon'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { YearRail, YearSpot } from '@/components/motion/YearRail'
@@ -44,7 +45,7 @@ export function AboutHero() {
         </RevealItem>
         <RevealItem small>
           <h1 className="text-text mt-1 text-[46px] leading-[1.05] font-black tracking-[-0.03em] md:mt-2 md:text-[clamp(56px,6vw,88px)] md:leading-[1.02] md:tracking-[-0.04em]">
-            {d.h1}
+            <Wild text={d.h1} />
           </h1>
         </RevealItem>
         <RevealItem

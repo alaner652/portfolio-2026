@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 
+import { Wild } from '@/components/april/Wild'
 import { TechList } from '@/components/common/TechList'
 import { SITE_CONFIG, WORK_ITEMS } from '@/constants'
 import { LLink as Link } from '@/i18n/client'
@@ -153,11 +154,11 @@ export default async function ProjectPage({
           <nav aria-label="麵包屑" className="text-text-3 text-sm">
             <Link href="/projects" className="text-text-2 hover:text-text transition-colors">
               {d.title}
-            </Link>
-            {' '}/ {item.title}
+            </Link>{' '}
+            / {item.title}
           </nav>
           <h1 className="text-text mt-3 text-[clamp(44px,12vw,56px)] leading-none font-black tracking-[-0.04em] md:mt-4 md:text-[clamp(72px,9.5vw,140px)] md:leading-[0.95] md:tracking-[-0.05em]">
-            {item.title}
+            <Wild text={item.title} />
           </h1>
           {item.result && (
             <p className="text-text-2 mt-3 max-w-[34em] text-[15px] leading-[1.75] md:mt-5 md:text-[21px] md:leading-[1.7]">

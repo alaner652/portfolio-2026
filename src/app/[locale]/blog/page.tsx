@@ -1,3 +1,4 @@
+import { Wild } from '@/components/april/Wild'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { PostIndex } from '@/components/sections/PostIndex'
 import { pageMeta } from '@/i18n/meta'
@@ -39,16 +40,17 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
               {d.count(posts.length)}
               {latest && oldest && (
                 <span className="hidden md:inline">
-                  {' '}· {ym(oldest)} — {ym(latest)}
+                  {' '}
+                  · {ym(oldest)} — {ym(latest)}
                 </span>
               )}
             </span>
           </RevealItem>
           <RevealItem small>
             <h1 className="text-text mt-2.5 text-[48px] leading-[1.05] font-black tracking-[-0.04em] md:mt-3.5 md:text-[clamp(64px,8.3vw,120px)] md:leading-none md:tracking-[-0.05em]">
-              {d.h1a}
+              <Wild text={d.h1a} />
               <br />
-              {d.h1b}
+              <Wild text={d.h1b} />
             </h1>
           </RevealItem>
           <RevealItem

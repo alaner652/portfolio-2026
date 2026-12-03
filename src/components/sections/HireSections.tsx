@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { Wild } from '@/components/april/Wild'
 import { WorkRows } from '@/components/home/WorkRows'
 import { Accordion } from '@/components/motion/Accordion'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
@@ -30,9 +31,9 @@ export function HireHero() {
       </RevealItem>
       <RevealItem small>
         <h1 className="text-text mt-4 text-[clamp(40px,11vw,50px)] leading-[1.05] font-black tracking-[-0.04em] md:mt-6 md:text-[clamp(64px,7.8vw,112px)] md:leading-[1.02] md:tracking-[-0.05em]">
-          {d.h1a}
+          <Wild text={d.h1a} />
           <br />
-          {d.h1b}
+          <Wild text={d.h1b} />
           <span className="text-accent md:text-text relative inline-block md:isolate">
             {d.h1c}
             <Reveal

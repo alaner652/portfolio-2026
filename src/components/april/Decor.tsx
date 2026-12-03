@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
+import { PageArt } from '@/components/april/PageArt'
 import { splitLocale } from '@/i18n/config'
 
 const TICKER = {
@@ -23,11 +24,18 @@ const TICKER = {
     'Do not print this page and hand it to your professor',
   ],
 }
+const ART: Record<string, { zh: [string, string]; en: [string, string] }> = {
+  about: { zh: ['本人', '如假包換'], en: ['ME', 'the real one'] },
+  projects: { zh: ['能動', '全部親手做'], en: ['WORKS', 'all handmade'] },
+  blog: { zh: ['好文', '純手工打字'], en: ['READ', 'typed by hand'] },
+  hire: { zh: ['可談', '現在下單'], en: ['HIRE', 'order now'] },
+}
 const VISITS = 'april-visits'
 const FIRST = 1337
 
 export function Decor() {
-  const { locale } = splitLocale(usePathname())
+  const { locale, path } = splitLocale(usePathname())
+  const art = ART[path.split('/')[1] ?? '']?.[locale]
   const counter = useRef<HTMLSpanElement>(null)
   const line = TICKER[locale].map((s) => `★ ${s} `).join('')
 
@@ -63,17 +71,20 @@ export function Decor() {
   }, [])
 
   return (
-    <div className="april-bar print:hidden">
-      <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
-        <div className="marquee flex w-max whitespace-nowrap">
-          <span className="pr-8">{line}</span>
-          <span className="pr-8">{line}</span>
+    <>
+      {art && <PageArt word={art[0]} shout={art[1]} />}
+      <div className="april-bar print:hidden">
+        <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
+          <div className="marquee flex w-max whitespace-nowrap">
+            <span className="pr-8">{line}</span>
+            <span className="pr-8">{line}</span>
+          </div>
         </div>
+        <span className="april-counter">
+          <span className="sr-only">{locale === 'en' ? 'Visitor number ' : '訪客人數 '}</span>
+          <span ref={counter}>0001337</span>
+        </span>
       </div>
-      <span className="april-counter">
-        <span className="sr-only">{locale === 'en' ? 'Visitor number ' : '訪客人數 '}</span>
-        <span ref={counter}>0001337</span>
-      </span>
-    </div>
+    </>
   )
 }
