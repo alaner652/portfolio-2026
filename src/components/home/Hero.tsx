@@ -19,21 +19,21 @@ export function Hero() {
         <HeroArt hi={d.hi} extra={EXTRA[getLocale()]} />
         <div className="mt-4 flex items-center justify-center gap-3 md:gap-6">
           <Image
-            src="/april/rose-1.jpg"
+            src="/april/cut-rose-1.png"
             alt=""
-            width={500}
-            height={667}
-            className="april-bob april-clip w-16 shrink-0 md:w-32"
+            width={219}
+            height={211}
+            className="april-bob april-cut w-16 shrink-0 md:w-32"
           />
           <p className="april-box max-w-[34em] text-center text-base leading-[1.8] md:text-xl">
             {d.tagline}
           </p>
           <Image
-            src="/april/rose-2.jpg"
+            src="/april/cut-rose-2.png"
             alt=""
-            width={500}
-            height={664}
-            className="april-bob april-clip w-16 shrink-0 [animation-delay:.5s] md:w-32"
+            width={241}
+            height={252}
+            className="april-bob april-cut w-16 shrink-0 [animation-delay:.5s] md:w-32"
           />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-4">

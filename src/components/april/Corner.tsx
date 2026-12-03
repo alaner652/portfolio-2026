@@ -84,7 +84,7 @@ export function Corner() {
   return (
     <section className="wrap grid grid-cols-1 gap-5 py-10 md:grid-cols-3" data-plain="">
       <Window title={c.profile}>
-        <table className="xp-table">
+        <table className="web-table">
           <tbody>
             {c.rows.map(([k, v]) => (
               <tr key={k}>
@@ -116,7 +116,7 @@ export function Corner() {
           </div>
           <div className="mt-2 flex gap-1" aria-hidden="true">
             {['▶', '❚❚', '■', '◀◀', '▶▶'].map((b) => (
-              <span key={b} className="xp-key">
+              <span key={b} className="web-key">
                 {b}
               </span>
             ))}
@@ -148,6 +148,20 @@ export function Corner() {
             )}
           </ul>
         </Window>
+      </div>
+      <div className="flex items-end justify-around gap-2 md:col-span-3" aria-hidden="true">
+        {(['cut-kitten', 'cut-lotus', 'cut-rose-yellow', 'cut-sunflower'] as const).map(
+          (img, i) => (
+            <Image
+              key={img}
+              src={`/april/${img}.png`}
+              alt=""
+              width={240}
+              height={240}
+              className={`april-cut april-bob w-[22%] max-w-44 ${i % 2 ? '[animation-delay:.6s]' : ''}`}
+            />
+          )
+        )}
       </div>
       <Window title={c.album} className="md:col-span-3">
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">

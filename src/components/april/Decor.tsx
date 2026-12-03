@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react'
 
 import { martian } from '@/components/april/martian'
 import { PageArt } from '@/components/april/PageArt'
-import { Window } from '@/components/april/Window'
 import { splitLocale } from '@/i18n/config'
 
 const TICKER = {
@@ -33,17 +32,20 @@ const ART: Record<string, { zh: [string, string]; en: [string, string] }> = {
 }
 const POPUP = {
   zh: {
-    title: '來自網頁的訊息',
-    text: (n: string) => `恭喜！！您是本站第 ${n} 位訪客，請按確定領取獎品。`,
-    ok: '確定',
-    start: '開始',
+    text: (n: string) => (
+      <>
+        <b>恭喜！！</b>您是本站第 {n} 位訪客，點此領取獎品
+      </>
+    ),
+    ok: '[ 關閉廣告 ]',
   },
   en: {
-    title: 'Message from webpage',
-    text: (n: string) =>
-      `Congratulations!! You are visitor number ${n}. Press OK to claim your prize.`,
-    ok: 'OK',
-    start: 'start',
+    text: (n: string) => (
+      <>
+        <b>YOU WON!!</b>You are visitor number {n}. Click here to claim your prize
+      </>
+    ),
+    ok: '[ close ad ]',
   },
 }
 const VISITS = 'april-visits'
@@ -149,29 +151,15 @@ export function Decor() {
         </filter>
       </svg>
       {popup && (
-        <div
-          className="april-popup print:hidden"
-          role="dialog"
-          aria-label={POPUP[locale].title}
-          data-plain=""
-        >
-          <Window title={POPUP[locale].title}>
-            <p className="flex items-center gap-3">
-              <span className="april-warn" aria-hidden="true">
-                !
-              </span>
-              {POPUP[locale].text(popup)}
-            </p>
-            <p className="mt-4 text-center">
-              <button type="button" className="xp-key px-6" onClick={() => setPopup('')}>
-                {POPUP[locale].ok}
-              </button>
-            </p>
-          </Window>
+        <div className="april-ad print:hidden" data-plain="">
+          {POPUP[locale].text(popup)}
+          <br />
+          <button type="button" onClick={() => setPopup('')}>
+            {POPUP[locale].ok}
+          </button>
         </div>
       )}
       <div className="april-bar print:hidden">
-        <span className="april-start">{POPUP[locale].start}</span>
         <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
           <div className="marquee flex w-max whitespace-nowrap">
             <span className="pr-8">{line}</span>
