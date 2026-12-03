@@ -25,7 +25,7 @@ export const SITE_CONFIG: SiteConfig = {
   avatar: '/avatar-plush.jpg',
   heroPhoto: undefined,
   description:
-    'small R（alaner652），台北的系統工程師。設計並交付組織實際在用的資訊系統，也在大學電算中心做授權範圍內的資安與內部自動化。',
+    'small R（alaner652），台北的軟體工程師。設計並交付組織實際在用的資訊系統，也在大學電算中心做授權範圍內的資安與內部自動化。',
   location: 'Taipei',
   timezone: 'GMT+8',
   copyright: '© 2026 small R · 台北',

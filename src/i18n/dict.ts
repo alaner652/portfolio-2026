@@ -31,7 +31,7 @@ export const zh = {
   },
   home: {
     hi: '嗨，我是 small R —',
-    line1: 'Systems Engineer',
+    line1: 'Software Engineer',
     line2: '& Builder.',
     accent: 'Builder',
     cta: '看作品 →',
@@ -123,11 +123,11 @@ export const zh = {
     ridingPrev: '上一張',
     ridingNext: '下一張',
     description:
-      'small R (alaner652) 的經歷與會的東西。系統工程師，替學校交付實際上線的系統，在大學電算中心做授權範圍內的資安工作。',
+      'small R (alaner652) 的經歷與會的東西。軟體工程師，替學校交付實際上線的系統，在大學電算中心做授權範圍內的資安工作。',
   },
   resume: {
     title: '履歷',
-    role: '系統工程師 · 資安',
+    role: '軟體工程師 · 資安',
     experience: '經歷',
     projects: '專案',
     skills: '技能',
@@ -135,7 +135,7 @@ export const zh = {
     offDuty: '工作之外',
     location: '台北 · GMT+8',
     signature: '— small R',
-    description: '吳宸麒 — 系統工程師，專注在系統交付、資安與整合。',
+    description: '吳宸麒 — 軟體工程師，專注在系統交付、資安與整合。',
   },
   hire: {
     title: '接案',
@@ -167,9 +167,9 @@ export const zh = {
       '找 small R 接 Roblox 案：戰鬥系統、技能與打擊感、遊戲系統，也能接整個遊戲。客戶評價、接案紀錄和作品都在這頁。按案報價，PayPal 收款。',
   },
   site: {
-    title: 'alaner652 — Systems Engineer & Builder',
+    title: 'alaner652 — Software Engineer & Builder',
     description:
-      'small R（alaner652），台北的系統工程師。設計並交付組織實際在用的資訊系統，也在大學電算中心做授權範圍內的資安與內部自動化。',
+      'small R（alaner652），台北的軟體工程師。設計並交付組織實際在用的資訊系統，也在大學電算中心做授權範圍內的資安與內部自動化。',
   },
 }
 
@@ -208,7 +208,7 @@ export const en: Dict = {
   },
   home: {
     hi: "Hi, I'm small R —",
-    line1: 'Systems Engineer',
+    line1: 'Software Engineer',
     line2: '& Builder.',
     accent: 'Builder',
     cta: 'Explore my work →',
@@ -299,11 +299,11 @@ export const en: Dict = {
     ridingPrev: 'Previous photo',
     ridingNext: 'Next photo',
     description:
-      'small R (alaner652): background and skills. Systems engineer who delivers systems a school runs on and does authorized security work at a university computing center.',
+      'small R (alaner652): background and skills. Software engineer who delivers systems a school runs on and does authorized security work at a university computing center.',
   },
   resume: {
     title: 'Resume',
-    role: 'Systems engineer · Security',
+    role: 'Software engineer · Security',
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',

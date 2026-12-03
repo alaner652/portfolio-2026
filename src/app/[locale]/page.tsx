@@ -19,7 +19,7 @@ const personJsonLd = {
     SITE_CONFIG.discord,
     SITE_CONFIG.linkedin,
   ].filter(Boolean),
-  jobTitle: 'Systems Engineer',
+  jobTitle: 'Software Engineer',
   description: SITE_CONFIG.description,
   address: { '@type': 'PostalAddress', addressLocality: 'Taipei', addressCountry: 'TW' },
 }

@@ -52,9 +52,9 @@ export async function generateMetadata({
     keywords: [
       'alaner652',
       'small R',
-      'Systems Engineer',
-      '系統工程師',
       'Software Engineer',
+      '軟體工程師',
+      'Full-stack Engineer',
       'Roblox Scripter',
       'Security Research',
       'Next.js',
