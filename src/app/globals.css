@@ -916,7 +916,8 @@ h2 {
   font-weight: 700;
 }
 
-main img {
+main img[src*='avatar'],
+main img[src*='riding'] {
   filter: saturate(1.9) contrast(1.15) url(#april-photo);
   image-rendering: pixelated;
 }
