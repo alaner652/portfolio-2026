@@ -1,3 +1,4 @@
+import { Learned } from '@/components/april/Learned'
 import { Bento } from '@/components/home/Bento'
 import { Caps } from '@/components/home/Caps'
 import { Hero } from '@/components/home/Hero'
@@ -33,6 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Hero />
+      <Learned />
       <Work />
       <Caps />
       <Bento />

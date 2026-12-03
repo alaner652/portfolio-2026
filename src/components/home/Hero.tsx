@@ -1,4 +1,5 @@
 import { Duck, Rose, Sticker, Thinker } from '@/components/april/Art'
+import { Burst, Handles } from '@/components/april/Learned'
 import { LLink as Link } from '@/i18n/client'
 import { getLocale, t } from '@/i18n/server'
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/lib/button'
@@ -8,11 +9,13 @@ const COPY = {
     title: '工程的程是程式的程',
     by: '報告人：small R',
     sub: 'Systems Engineer & Builder 可靠度改良研究與樣品實作',
+    like: '讚',
   },
   en: {
     title: 'Systems Engineer & Builder',
     by: 'Presented by: small R',
     sub: 'A Study on Making Things Work, with Working Samples',
+    like: 'WOW',
   },
 }
 const SPARKS = [
@@ -40,14 +43,29 @@ export function Hero() {
           <defs>
             <path id="april-arc" d="M90 330 Q600 20 1110 330" />
             <path id="april-sub" d="M150 450 Q600 350 1050 450" />
+            <linearGradient id="april-title-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#ff1a00" />
+              <stop offset=".45" stopColor="#ff7a00" />
+              <stop offset=".7" stopColor="#ffe600" />
+              <stop offset="1" stopColor="#00d0ff" />
+            </linearGradient>
           </defs>
-          <text className="april-title" textAnchor="middle" textLength="1010" lengthAdjust="spacingAndGlyphs">
+          <text className="april-title" fill="url(#april-title-fill)" textAnchor="middle" textLength="1010" lengthAdjust="spacingAndGlyphs">
             <textPath href="#april-arc" startOffset="50%">
               {c.title}
             </textPath>
           </text>
           <text className="april-by" x="600" y="330" textAnchor="middle">
             {c.by}
+          </text>
+          <Handles x={360} y={290} w={480} h={56} />
+          <Burst x={1090} y={90} r={80} fill="#ffe600">
+            <text x="1090" y="116" textAnchor="middle" className="april-like" transform="rotate(12 1090 90)">
+              {c.like}
+            </text>
+          </Burst>
+          <text x="60" y="440" className="april-omg" transform="rotate(-16 60 440)">
+            OMG!
           </text>
           <text className="april-sub" textAnchor="middle" textLength="880" lengthAdjust="spacingAndGlyphs">
             <textPath href="#april-sub" startOffset="50%">
