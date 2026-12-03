@@ -44,7 +44,8 @@ export function PageArt({ word, shout }: { word: string; shout: string }) {
           {word}
         </text>
         <text
-          x="560" y="215"
+          x="560"
+          y="215"
           className="april-easy"
           transform="skewX(-24) scale(1 .7)"
           textLength="230"

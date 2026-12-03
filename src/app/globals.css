@@ -39,7 +39,7 @@
   --text-h2: clamp(1.75rem, 3.2vw, 3.5rem);
   --text-h1: clamp(2.25rem, 5vw, 4rem);
 
-  --font-body: 'BiauKai', 'DFKai-SB', 'LXGW WenKai TC', var(--font-noto-tc), serif;
+  --font-body: 'PMingLiU', '新細明體', 'Songti TC', 'Times New Roman', serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand: 'Comic Sans MS', 'Chalkboard SE', 'LXGW WenKai TC', cursive;
 
@@ -435,7 +435,7 @@
 
 @layer base {
   :root:lang(en) {
-    --font-body: 'Times New Roman', 'BiauKai', 'LXGW WenKai TC', serif;
+    --font-body: 'Times New Roman', 'PMingLiU', 'Songti TC', serif;
   }
 
   * {
@@ -767,5 +767,110 @@ main figure img {
 @media (prefers-reduced-motion: no-preference) {
   .april-c:hover {
     animation: april-wiggle 0.3s linear infinite;
+  }
+}
+
+* {
+  border-radius: 0 !important;
+}
+html {
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+body {
+  -webkit-font-smoothing: none;
+  background: linear-gradient(
+      120deg,
+      #ff9900 0 14%,
+      #ffcc00 14% 28%,
+      #ffff00 28% 44%,
+      #ccff00 44% 58%,
+      #66ff66 58% 72%,
+      #00ffcc 72% 86%,
+      #00ccff 86%
+    )
+    fixed;
+}
+h1 {
+  text-shadow: 4px 4px 0 #808080;
+}
+h2 {
+  background: linear-gradient(180deg, #ff0000 0 25%, #ffff00 25% 50%, #00ff00 50% 75%, #0000ff 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(3px 3px 0 #808080);
+  transform: scaleX(1.25);
+}
+.april-c2 {
+  background: linear-gradient(180deg, #ff0000 0 33%, #ffff00 33% 66%, #00ffff 66%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(3px 3px 0 #808080);
+}
+.april-c1 {
+  transform: translateY(-0.1em) scaleX(1.35);
+}
+.april-c4 {
+  transform: scaleY(1.5) scaleX(0.8);
+}
+nav [class*='backdrop-blur'] {
+  background: #c0c0c0 !important;
+  border: 3px outset #f4f4f4 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+nav a,
+main a,
+footer a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+main a:visited {
+  color: #551a8b;
+}
+.rounded-card,
+.rounded-2xl,
+.april-box {
+  border: 3px outset #f4f4f4 !important;
+  box-shadow: none;
+}
+.april-box {
+  background: #fff;
+  font-family: 'BiauKai', 'DFKai-SB', 'LXGW WenKai TC', serif;
+}
+.april-hero svg,
+.april-page-art {
+  filter: url(#april-crunch);
+}
+.april-hero {
+  background: linear-gradient(180deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+}
+.april-page-art {
+  background: linear-gradient(180deg, #ff0000, #ff9900, #ffff00, #99ff00, #00ffcc);
+}
+nav a {
+  font-size: 17px;
+}
+.april-hero {
+  border-bottom: 6px groove #c0c0c0;
+}
+hr,
+.border-t {
+  border-image: none;
+  border-top: 3px groove #c0c0c0;
+}
+.prose-portfolio img,
+main figure img {
+  border: 4px inset #c0c0c0;
+  transform: none;
+}
+@media print {
+  html,
+  body {
+    -webkit-font-smoothing: auto;
+  }
+  main a {
+    color: inherit;
+    text-decoration: none;
   }
 }

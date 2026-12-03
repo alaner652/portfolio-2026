@@ -73,6 +73,15 @@ export function Decor() {
   return (
     <>
       {art && <PageArt word={art[0]} shout={art[1]} />}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="april-crunch" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="discrete" tableValues="0 .33 .66 1" />
+            <feFuncG type="discrete" tableValues="0 .33 .66 1" />
+            <feFuncB type="discrete" tableValues="0 .33 .66 1" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       <div className="april-bar print:hidden">
         <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
           <div className="marquee flex w-max whitespace-nowrap">
