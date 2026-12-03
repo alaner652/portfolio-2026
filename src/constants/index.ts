@@ -20,7 +20,7 @@ export const SITE_CONFIG: SiteConfig = {
   github: 'https://github.com/alaner652',
   instagram: 'https://www.instagram.com/alaner652/',
   threads: 'https://www.threads.com/@alaner652',
-  discord: 'https://discord.gg/HXn95dRd',
+  discord: 'https://discord.gg/mSaA4yB3',
   email: 'hhgg12661@gmail.com',
   avatar: '/avatar-plush.jpg',
   heroPhoto: undefined,
