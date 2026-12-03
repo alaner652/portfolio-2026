@@ -1,4 +1,5 @@
-import { Rose } from '@/components/april/Art'
+import Image from 'next/image'
+
 import { HeroArt } from '@/components/april/HeroArt'
 import { LLink as Link } from '@/i18n/client'
 import { getLocale, t } from '@/i18n/server'
@@ -17,11 +18,23 @@ export function Hero() {
         <h1 className="sr-only">{d.line1 + ' ' + d.line2}</h1>
         <HeroArt hi={d.hi} extra={EXTRA[getLocale()]} />
         <div className="mt-4 flex items-center justify-center gap-3 md:gap-6">
-          <Rose className="april-bob w-14 shrink-0 md:w-24" />
+          <Image
+            src="/april/rose-1.jpg"
+            alt=""
+            width={500}
+            height={667}
+            className="april-bob april-clip w-16 shrink-0 md:w-32"
+          />
           <p className="april-box max-w-[34em] text-center text-base leading-[1.8] md:text-xl">
             {d.tagline}
           </p>
-          <Rose className="april-bob w-14 shrink-0 [animation-delay:.5s] md:w-24" />
+          <Image
+            src="/april/rose-2.jpg"
+            alt=""
+            width={500}
+            height={664}
+            className="april-bob april-clip w-16 shrink-0 [animation-delay:.5s] md:w-32"
+          />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-4">
           <Link href="/projects" className={BUTTON_PRIMARY}>

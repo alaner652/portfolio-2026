@@ -934,3 +934,161 @@ body {
     max-width: 100%;
   }
 }
+
+.xp-window {
+  border: 3px solid #0831d9;
+  border-top: 0;
+  background: #ece9d8;
+  color: #000;
+  text-shadow: none;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  font-size: 15px;
+}
+.xp-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  background: linear-gradient(180deg, #0997ff, #0053ee 12%, #0050ee 50%, #0066ff 80%, #003dd7);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #0f1089;
+}
+.xp-buttons {
+  display: flex;
+  gap: 2px;
+}
+.xp-buttons i {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #fff;
+  background: #2a6af0;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1;
+}
+.xp-buttons .xp-close {
+  background: #e0432a;
+}
+.xp-body {
+  padding: 12px;
+}
+.xp-body a {
+  color: #0000ee;
+}
+.xp-table th {
+  text-align: left;
+  white-space: nowrap;
+  padding: 2px 12px 2px 0;
+  vertical-align: top;
+  color: #0831d9;
+}
+.xp-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 28px;
+  border: 2px outset #fff;
+  background: #ece9d8;
+  color: #000;
+  font-size: 13px;
+}
+button.xp-key:active {
+  border-style: inset;
+}
+.april-digits {
+  font-family: var(--font-mono);
+  background: #000;
+  color: #00ff3c;
+  padding: 1px 6px;
+  letter-spacing: 0.15em;
+}
+.april-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 3px inset #c0c0c0;
+}
+.april-card strong,
+.april-card em {
+  position: absolute;
+  inset-inline: 4px;
+  text-align: center;
+  font-style: normal;
+  font-family: 'BiauKai', 'DFKai-SB', 'LXGW WenKai TC', serif;
+  -webkit-text-stroke: 1px #fff;
+  paint-order: stroke fill;
+}
+.april-card strong {
+  top: 6%;
+  font-size: clamp(22px, 4.2vw, 46px);
+  line-height: 1.1;
+  font-weight: 900;
+  color: #ff0000;
+  text-shadow: 3px 3px 0 #ffff00;
+  transform: rotate(-4deg);
+}
+.april-card em {
+  bottom: 6%;
+  font-size: clamp(14px, 2vw, 22px);
+  color: #0000ff;
+  text-shadow: 2px 2px 0 #fff;
+}
+.april-clip {
+  border: 3px solid #fff;
+  height: auto;
+}
+main img[src*='april'] {
+  filter: saturate(1.9) contrast(1.15) url(#april-photo);
+  image-rendering: pixelated;
+}
+.april-popup {
+  position: fixed;
+  z-index: 90;
+  top: 28%;
+  left: 50%;
+  width: min(420px, 90vw);
+  transform: translateX(-50%);
+}
+.april-warn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% !important;
+  background: #ffd800;
+  border: 2px solid #000;
+  font-weight: 900;
+  font-size: 22px;
+}
+.april-bar {
+  padding-left: 0;
+  background: linear-gradient(180deg, #3a80f2, #245edb 12%, #1f55cf 85%, #1941a5);
+  border-top: 2px solid #5b9bff;
+  color: #fff;
+}
+.april-start {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding-inline: 22px 28px;
+  background: linear-gradient(180deg, #5eac56, #3c873c 15%, #2f7a2f 85%, #1f5f1f);
+  border-radius: 0 14px 14px 0 !important;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 18px;
+  text-shadow: 1px 1px 1px #123;
+}
+.april-counter {
+  border: 0;
+  background: #0f8ee9;
+  color: #fff;
+  box-shadow: inset 1px 0 0 #1941a5;
+}
+
+.xp-window {
+  min-width: 0;
+}

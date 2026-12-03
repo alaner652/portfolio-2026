@@ -1,3 +1,4 @@
+import { Corner } from '@/components/april/Corner'
 import { Guestbook } from '@/components/april/Guestbook'
 import { Bento } from '@/components/home/Bento'
 import { Caps } from '@/components/home/Caps'
@@ -34,6 +35,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <Hero />
+      <Corner />
       <Work />
       <Caps />
       <Bento />
