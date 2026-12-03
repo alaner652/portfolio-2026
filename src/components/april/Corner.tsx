@@ -1,7 +1,6 @@
 import Image from 'next/image'
 
 import { Window } from '@/components/april/Window'
-import { SITE_CONFIG } from '@/constants'
 import { getLocale } from '@/i18n/server'
 
 const COPY = {
@@ -11,8 +10,6 @@ const COPY = {
       ['暱稱', 'small R'],
       ['心情', '粉好 ^^'],
       ['狀態', '寫程式中，勿擾'],
-      ['興趣', '修東西、騎車、熬夜'],
-      ['座右銘', '只要查得到答案，就做得出來'],
     ],
     hot: '人氣',
     today: '今日人氣',
@@ -22,12 +19,7 @@ const COPY = {
       ['路人甲', '3 分鐘前'],
       ['水瓶座ㄉ女孩', '12 分鐘前'],
       ['阿姨', '今天早上 5:30'],
-      ['隔壁班ㄉ', '昨天'],
-      ['匿名', '很久以前'],
     ],
-    music: '背景音樂',
-    playing: '♪ 現正播放：bgm01.mid ♪ 請開喇叭 ♪',
-    friends: '好友連結',
     album: '相簿：生活照',
     cards: [
       ['lotus', '早安', '平安喜樂'],
@@ -44,8 +36,6 @@ const COPY = {
       ['Nickname', 'small R'],
       ['Mood', 'great ^^'],
       ['Status', 'coding, do not disturb'],
-      ['Hobbies', 'fixing things, riding, staying up'],
-      ['Motto', 'if the answer can be found, it can be built'],
     ],
     hot: 'Popularity',
     today: 'Visits today',
@@ -55,12 +45,7 @@ const COPY = {
       ['passerby', '3 minutes ago'],
       ['aquarius_girl', '12 minutes ago'],
       ['auntie', 'this morning, 5:30'],
-      ['classmate', 'yesterday'],
-      ['anonymous', 'a long time ago'],
     ],
-    music: 'Background Music',
-    playing: '♪ Now playing: bgm01.mid ♪ turn your speakers on ♪',
-    friends: 'Friend Links',
     album: 'Album: Daily Life',
     cards: [
       ['lotus', 'Good Morning', 'peace and joy'],
@@ -72,13 +57,6 @@ const COPY = {
     ],
   },
 }
-const LINKS: [string, string | undefined][] = [
-  ['GitHub', SITE_CONFIG.github],
-  ['Instagram', SITE_CONFIG.instagram],
-  ['Threads', SITE_CONFIG.threads],
-  ['Discord', SITE_CONFIG.discord],
-]
-
 export function Corner() {
   const c = COPY[getLocale()]
   return (
@@ -95,60 +73,27 @@ export function Corner() {
           </tbody>
         </table>
       </Window>
-      <div className="grid min-w-0 grid-cols-1 gap-5">
-        <Window title={c.hot}>
-          <p>
-            {c.today}：<b className="april-digits">0000087</b>
-          </p>
-          <p className="mt-2">
-            {c.total}：
-            <b className="april-digits" data-april-total="">
-              0001337
-            </b>
-          </p>
-        </Window>
-        <Window title={c.music}>
-          <div className="overflow-hidden">
-            <div className="marquee flex w-max whitespace-nowrap">
-              <span className="pr-8">{c.playing}</span>
-              <span className="pr-8">{c.playing}</span>
-            </div>
-          </div>
-          <div className="mt-2 flex gap-1" aria-hidden="true">
-            {['▶', '❚❚', '■', '◀◀', '▶▶'].map((b) => (
-              <span key={b} className="web-key">
-                {b}
-              </span>
-            ))}
-          </div>
-        </Window>
-      </div>
-      <div className="grid min-w-0 grid-cols-1 gap-5">
-        <Window title={c.who}>
-          <ul>
-            {c.visitors.map(([who, when]) => (
-              <li key={who} className="flex justify-between gap-3">
-                <span>★ {who}</span>
-                <span>{when}</span>
-              </li>
-            ))}
-          </ul>
-        </Window>
-        <Window title={c.friends}>
-          <ul>
-            {LINKS.map(([label, href]) =>
-              href ? (
-                <li key={label}>
-                  ☞{' '}
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {label}
-                  </a>
-                </li>
-              ) : null
-            )}
-          </ul>
-        </Window>
-      </div>
+      <Window title={c.hot}>
+        <p>
+          {c.today}：<b className="april-digits">0000087</b>
+        </p>
+        <p className="mt-2">
+          {c.total}：
+          <b className="april-digits" data-april-total="">
+            0001337
+          </b>
+        </p>
+      </Window>
+      <Window title={c.who}>
+        <ul>
+          {c.visitors.map(([who, when]) => (
+            <li key={who} className="flex justify-between gap-3">
+              <span>★ {who}</span>
+              <span>{when}</span>
+            </li>
+          ))}
+        </ul>
+      </Window>
       <div className="flex items-end justify-around gap-2 md:col-span-3" aria-hidden="true">
         {(['cut-kitten', 'cut-lotus', 'cut-rose-yellow', 'cut-sunflower'] as const).map(
           (img, i) => (

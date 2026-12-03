@@ -957,28 +957,12 @@ body {
 .web-panel-body {
   padding: 12px;
 }
-.web-panel-body a {
-  color: #0000ee;
-}
 .web-table th {
   text-align: left;
   white-space: nowrap;
   padding: 2px 12px 2px 0;
   vertical-align: top;
   color: #cc0066;
-}
-.web-key {
-  display: inline-grid;
-  place-items: center;
-  min-width: 34px;
-  min-height: 28px;
-  border: 2px outset #f4f4f4;
-  background: #c0c0c0;
-  color: #000;
-  font-size: 13px;
-}
-button.web-key:active {
-  border-style: inset;
 }
 .april-digits {
   font-family: var(--font-mono);
