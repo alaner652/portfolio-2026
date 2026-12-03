@@ -105,6 +105,13 @@ export function Decor() {
             <feFuncB type="discrete" tableValues="0 .33 .66 1" />
           </feComponentTransfer>
         </filter>
+        <filter id="april-photo" colorInterpolationFilters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="discrete" tableValues="0 .2 .4 .6 .8 1" />
+            <feFuncG type="discrete" tableValues="0 .2 .4 .6 .8 1" />
+            <feFuncB type="discrete" tableValues="0 .2 .4 .6 .8 1" />
+          </feComponentTransfer>
+        </filter>
       </svg>
       <div className="april-bar print:hidden">
         <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">

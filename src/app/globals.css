@@ -915,3 +915,8 @@ h2 {
   color: #ffff00;
   font-weight: 700;
 }
+
+main img {
+  filter: saturate(1.9) contrast(1.15) url(#april-photo);
+  image-rendering: pixelated;
+}
