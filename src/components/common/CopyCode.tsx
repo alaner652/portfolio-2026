@@ -3,7 +3,10 @@
 import { Check } from 'lucide-react'
 import { useEffect, useState, type MouseEvent } from 'react'
 
+import { useDict } from '@/i18n/client'
+
 export function CopyCode() {
+  const d = useDict().footer
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -26,16 +29,16 @@ export function CopyCode() {
     <button
       type="button"
       onClick={copy}
-      aria-label="複製程式碼"
+      aria-label={d.copy}
       className="text-text-2 hover:text-text inline-flex min-h-9 cursor-pointer items-center gap-1 px-2.5 font-mono text-xs transition-colors"
     >
       {copied ? (
         <>
           <Check size={13} strokeWidth={2.5} className="text-accent" aria-hidden="true" />
-          已複製
+          {d.copied}
         </>
       ) : (
-        '複製'
+        d.copy
       )}
     </button>
   )

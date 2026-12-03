@@ -1,0 +1,85 @@
+---
+title: 'A chain of stray thoughts that stopped at one question'
+date: '2026-09-05'
+description: 'From “devices have all moved to Wi-Fi”, through smart valves and speed cameras, to a question I have not thought through yet but believe has something in it. This is a record of the process, not a conclusion.'
+tags: ['security', 'red-team', 'curiosity']
+---
+
+This is not a tutorial or a finding, and not even a decision yet. I am just writing down a loop of thoughts that has been going round in my head lately. It ended at a question I think has something in it and am still thinking about, and the side roads on the way were more interesting than the question itself.
+
+---
+
+## Where it started: Bluetooth became Wi-Fi
+
+I have been thinking about one small thing lately: many devices no longer use Bluetooth and connect over Wi-Fi instead.
+
+For the user this is only “more convenient”: you can control it without your phone being nearby. From a security point of view, the whole attack surface has moved house. Bluetooth assumes physical distance, so you have to stand next to it. Once a device moves to Wi-Fi, or is connected to the cloud, it goes from “near field” to “anyone who can reach it”. Convenience and exposure are two sides of the same thing.
+
+Once that thought is in your head, you cannot help looking one layer deeper at everything.
+
+---
+
+## Something cool, and then my mind wandered
+
+I saw someone show a smart electronic valve that can be controlled from a phone. My first reaction was that it was cool. My second was: if I were a red team, what could I do with it?
+
+It is a habit I find hard to switch off. When I see something that can be controlled remotely, I automatically wonder where its trust boundary is, who can send it commands, and what happens if the wrong command is sent.
+
+That valve is fitted to an exhaust pipe. Its purpose is to lower the decibels, which in plain words means making it harder to be reported or photographed when tearing through the streets. So I went one step further: if there were a way to affect such a valve from outside, could it become a tool that helps the police catch this kind of offence? At that moment I even thought it was a business opportunity.
+
+---
+
+## Then I hit the brakes
+
+The idea did not get far before it got stuck on something very simple:
+
+> If I can build the ability to “control someone’s exhaust valve for the police”, then I also have the ability to “control someone’s exhaust valve”.
+
+The two are the same technology, and the only difference is who I point it at. The more basic problem is that interfering with a device that is not mine already crosses the line, whether I think I am catching bad people or anything else. Motive does not change the nature of the act.
+
+The funny part is that I have a pile of opinions and plenty of anger about the current traffic system, and yet the first thing my head came up with was how to “help catch offenders”. I am probably more contradictory than I thought.
+
+So I put that one down. What stayed was not the idea but the moment of “wait, this is wrong”. I think being able to recognise when to stop matters more than how many attack points I can come up with.
+
+---
+
+## A different direction: speed cameras
+
+After dropping the valve, my curiosity turned to something else I see on the road every day, and which is “official”: speed cameras.
+
+My first question was: is that kind of speed camera networked? If so, it is not just a camera but a node. I do not know the answer yet and will have to look it up.
+
+The second question was where the specifications come from. This kind of equipment is usually bought through government tenders, and tender documents often state technical specifications. Government procurement information is public. In other words, many clues about how this thing really works are lying in plain sight, and nobody goes out of their way to read them. That is interesting in itself: public does not mean anyone has actually read it.
+
+---
+
+## The question that really made me stop
+
+Realising that speed cameras work by image recognition, a question came to mind, and all the stray thoughts before it suddenly pointed to the same place:
+
+> It is image recognition, right? So what happens if I put an XSS or SQL injection string next to my own number plate?
+
+The characters on a plate are “read” in by the recognition system. The backend code very likely treats that recognised string as trusted internal data it computed itself, and uses it directly to query the database or show it on an admin page. But who decides what that string is? The vehicle owner does. A recognition model sits in between, and that layer relaxes the alertness that should be there. Everyone knows form input must be filtered, but text read by a camera is often not treated as “external input” by anyone.
+
+That is no longer a stray thought. It feels like a question that can be tested.
+
+---
+
+## A direction I am still thinking about
+
+If I really did it, it would look roughly like this: **build number plate recognition, and then examine it from a security point of view.** Can an attack string be placed on a plate, or on any recognised medium? How much of that string is still usable after the recognition layer? What risk does it finally pose to the backend?
+
+I have not decided whether this will become my graduation project. I may think about it and find some fundamental hole, or find that someone has already done it. For now it is a candidate direction and I am still weighing it. One thing is certain: if I do it, I will not touch any real speed enforcement system. That is a red line. The whole thing will only run on my own computer in a closed environment: images I generate with payloads printed on them, my own recognition pipeline, my own vulnerable backend, measuring how many attacks the recognition layer actually stops. The speed camera and the exhaust valve were only ever the motivation, never the target.
+
+```mermaid
+flowchart LR
+  A["Bluetooth → Wi-Fi<br/>attack surface moves"] --> B["Smart valve<br/>red-team instinct"]
+  B --> C["Help police catch street racers?"]
+  C -.brakes.-> D["Over the line, dropped"]
+  A --> E["Speed cameras<br/>are they networked?"]
+  E --> F["It is image recognition"]
+  F --> G["XSS / SQLi on a plate<br/>what happens?"]
+  G --> H["A direction still in thought:<br/>recognition output trusted blindly downstream"]
+```
+
+Looking back, this went from “devices moved to Wi-Fi” to a question that is still not settled, passing an idea I gave up on purpose. I am keeping this post because the most real thing in the process is not the destination, which I have not reached, but the side roads, including the one I walked halfway down, saw I should not be on, and came back from.

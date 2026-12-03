@@ -13,7 +13,7 @@ const ym = (d: string) => d.slice(0, 7).replace('-', '.')
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await initLocale(params)
   const d = t().blog
-  const posts = getAllPosts()
+  const posts = getAllPosts(locale)
   const latest = posts[0]?.frontmatter.date
   const oldest = posts.at(-1)?.frontmatter.date
   const freq = new Map<string, number>()

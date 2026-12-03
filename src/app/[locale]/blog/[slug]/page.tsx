@@ -89,7 +89,7 @@ export default async function PostPage({
   if (!post || post.frontmatter.hidden) notFound()
 
   const headings = extractHeadings(post.content)
-  const posts = getAllPosts()
+  const posts = getAllPosts(locale)
   const index = posts.findIndex((p) => p.slug === slug)
   const older = index >= 0 ? posts[index + 1] : undefined
   const newer = index > 0 ? posts[index - 1] : undefined

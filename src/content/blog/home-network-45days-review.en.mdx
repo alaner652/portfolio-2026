@@ -1,0 +1,99 @@
+---
+title: 'The home network after 45 days: topology, stability, and the compromise of one cable'
+date: '2026-06-17'
+description: 'OpenWrt has run steadily for 45 days. A good moment to set down the real network topology: why the DVR hangs off the access point, and the physical limit behind that design.'
+tags: ['networking', 'homelab', 'openwrt', 'review']
+---
+
+It has been almost two months since I fixed the cameras going offline and then deployed Tailscale.
+
+Today I opened the LuCI admin page and saw OpenWrt’s uptime at **45 days 5 hours**. It felt like time for a postscript.
+
+---
+
+## First, a correction: the topology diagram was not quite right
+
+The subnet map in the previous post was drawn like this:
+
+```text
+OpenWrt → switch → AP
+                 → DVR
+```
+
+But that is not how it is actually wired. **The DVR is not plugged straight into the switch. It hangs off the access point.**
+
+### Why is it designed this way?
+
+The reason is simple: **only one physical network cable runs from upstairs to downstairs.**
+
+Running cable from the third floor to the first is a lot of trouble, and only one was laid at the time. The problem is that the first floor has two needs:
+
+1. The DVR needs a wired connection (stable, no dropped packets)
+2. The family needs Wi-Fi (phones, tablets)
+
+The solution is to have **the access point play two roles at once**:
+
+- The cable from the third floor goes into the access point’s WAN/LAN port
+- The DVR connects out from one of the access point’s LAN ports
+- The access point itself keeps broadcasting Wi-Fi
+
+Because the access point is already set to plain bridge mode (DHCP off, plugged into a LAN port), every device still gets its IP from OpenWrt on the third floor, all inside the same `10.0.0.0/24` subnet.
+
+### The real topology
+
+```mermaid
+flowchart TD
+  WAN["Internet / public IP"] -->|PPPoE| OW["OpenWrt\n10.0.0.1\n3F"]
+  OW -->|LAN| SW["Switch\n3F"]
+  SW -->|the only cable downstairs| AP["D-Link AP\n10.0.0.2\n1F (bridge mode)"]
+  AP -->|LAN port| DVR["Aquila DVR\n10.0.0.200\n1F"]
+  AP -->|Wi-Fi| PHONE["Phones / tablets"]
+```
+
+The benefit of this design is that no second cable is needed. The access point is the “splitter” for that one line.
+
+---
+
+## How it ran over 45 days
+
+```text
+Hostname: OpenWrt
+Model: AMD Corporation Pumori CRB
+Architecture: AMD R-260H APU with Radeon HD Graphics
+Firmware Version: OpenWrt 23.05.3 r23809-234f1a2efa
+Kernel Version: 5.15.150
+Uptime: 45d 5h 35m 3s
+Load Average: 0.00, 0.00, 0.00
+```
+
+A load of `0.00` does not mean it is doing nothing. An industrial PC simply does not break a sweat over this much traffic. In its previous life this machine was a mini PC retired by some company, and it has proved its worth in a new role.
+
+It was never restarted by hand in those 45 days, and a UPS covers power cuts, so it really is in the “install it and forget it” state.
+
+---
+
+## What is still switched on
+
+- **Port forwarding (port 80 → DVR)**: so my dad can watch the cameras from the phone app when he is out
+- **Tailscale (subnet router)**: when I need to get into the internal network from outside, I go through the VPN and expose no extra ports
+- **Exit node (not on all the time)**: used now and then, sending traffic out through the home line
+
+These features contradict each other a little. Port forwarding is “opening the door to people outside”, and Tailscale is “climbing over the wall quietly myself”. Ideally only Tailscale would stay, but I have not yet confirmed that the DVR’s app works properly over Tailscale, so port 80 stays open for now.
+
+---
+
+## What comes next
+
+1. **Test whether the DVR app can connect over Tailscale**: if it can, turn off the port 80 forward and reduce the exposure
+2. **Move the DVR to another IP or subnet**: it sits directly on the main subnet now, which is not very clean. I am thinking of putting it on its own VLAN later
+3. **Monitoring and alerts**: for 45 days of uptime I have relied on my own eyes. I should set up simple uptime monitoring so I am told when the connection drops
+
+That is all for now.
+
+> Stable is a win.
+
+---
+
+*Related posts:*
+- [*The cameras went offline: a debugging session that never proved the root cause*](/blog/fixing-home-surveillance-network-glitch)
+- [*Tailscale on OpenWrt: from the pitfalls to a working setup*](/blog/first-time-to-building-tailscale)

@@ -1,0 +1,170 @@
+---
+title: 'How I went from editing game maps to fixing my school’s vulnerabilities'
+date: '2026-06-17'
+description: 'From editing Roblox maps in junior high, to disclosing vulnerabilities in the school’s administration system, to patching and automation work inside the computer centre, with the grades and the school refusal along the way.'
+tags: ['story', 'career']
+---
+
+I go by small R. I am 18, in my third year of a five-year junior college programme in computer science.
+
+---
+
+## Where it started: a second-hand computer I repaired
+
+Nobody in my family works in tech. I had no cram school and no older person to ask.
+
+In junior high I liked playing Roblox, which led me to Roblox Studio and Lua. The computer I used was one I had repaired myself. It was broken, so I opened it up, looked things up, swapped parts, and got it to boot.
+
+The first time I opened Roblox Studio I understood nothing. But I knew that if the answer could be found, the thing could be built. So I read English tutorials, watched YouTube, and asked questions on forums.
+
+> If the answer can be found, it can be built.
+
+I started with the simplest map edits and slowly worked out what a function is, what an event is, what an object is. Then I started writing large game system architectures.
+
+Later I took paid commissions and met a few developers around the world who became regular partners for making games. It was still freelance work at heart, only no longer alone, and all communication was in English. That period taught me a lot: technical things, and the more important lesson that building something is not the same as someone wanting it.
+
+---
+
+## Junior college: someone nobody saw
+
+Honestly, most of the courses taught me very little. Many assignments could be finished with AI in a few minutes, and classroom discussion did not go deep.
+
+The bar was too low, and from the start I felt no challenge at all. Studying slowly lost its meaning for me and my grades collapsed with it. I chose to stop going to class and stop keeping up the image of a diligent student, and put the time into what felt meaningful: teaching myself, building projects, and working out what security really is.
+
+My grades were ugly.
+
+Nobody knew what I was after, and I had not fully worked it out myself. My path was far from standard: no cram school, no guidance from family, no clear route to further study. In a system used to measuring students by attendance and grades, I was hard to understand and impossible to hold up as an example. Back then I was just a student with bad grades who was often absent.
+
+For a while my homeroom teacher gave me two class periods to explain programming to the whole class. I did not do it well, but standing at the front I suddenly understood why teaching is hard: you have to truly understand something before you can explain it clearly. It was one of the few moments in those years when I felt I still existed in that classroom.
+
+---
+
+## 2025: going to look for what I wanted
+
+What school could not give me, I looked for elsewhere.
+
+The web design teacher was another turning point. He taught more than syntax. He shared his experience working at a foreign company, how to write a résumé, how to be seen on LinkedIn, how to think about a career. Because skill levels in the class were so uneven, he later switched to a no-code tool, but I kept doing every assignment in code to hold myself to that standard. He later heard from my homeroom teacher what I was doing outside class and came to talk to me at length. It was the first time I felt someone was speaking to me as a future engineer and not as a student with bad grades.
+
+For the final report in Introduction to Game Design, most classmates presented someone else’s game. I decided to show what I was building: the skill system, the hit-feel logic, the UI design, the daily routine of working with developers abroad. I needed to get used to standing in front of people and saying “I made this”.
+
+That summer I went to a Flutter Meetup as a developer. I was the youngest person there. I sat and listened to people in the industry talk about what they were building.
+
+I also started my first project that was really about solving a problem. So that fans of *BanG Dream! Ave Mujica* could quickly find the screenshot for a given line, I wrote an OCR subtitle extraction tool that turned the video, frame by frame, into a JSON database, and connected a Discord bot so people could query it directly. It was the first time I went from “I want to build this” to “people actually use it”, and the first time I planned and deployed a whole system.
+
+---
+
+## The vulnerability I was not supposed to find
+
+One day I was analysing the HTTP flow of the school’s administration system. It was my practice target for learning web security research with Burp Suite.
+
+I intercepted requests, watched the parameters, and tried changing them.
+
+Then I found several real security problems.
+
+These were not theoretical. They could really affect student data. I knew I could not just forget about it, and I could not casually tell people either.
+
+I chose to submit a responsible disclosure report to **HITCON ZeroDay**: a full analysis of the vulnerabilities, the scope of impact, and suggested fixes.
+
+Afterwards the school’s computer centre contacted me and brought me in to work on the fixes.
+
+---
+
+## After I joined the computer centre
+
+What I did in the computer centre was much more complicated than the day of the report.
+
+I did infrastructure security assessments, looked for weak points in the system architecture, and wrote internal automation tools in Python to make operations more efficient. I also proposed a plan to strengthen the WAF and reverse proxy, from attack surface analysis to defence architecture, turning what I had researched into a proposal that could be carried out.
+
+In the end, for administrative reasons, that plan was outsourced to a vendor. I was not in the decision circle and could not influence the result. But the direction the vendor took matched my proposal closely.
+
+Nobody said “you were right” in a formal setting. In fact, the head of the computer centre kept pushing me forward and trusting my judgement, but he was also limited by his role.
+
+He gave me a lot. He let me fix vulnerabilities legally and gave me a VM for research, and he also helped me understand the complexity behind the institution: the problems IT staff see and the ones non-IT staff see are often two entirely different worlds. He told me many things you can only see from that position, and introduced me to many adults who take their work seriously. That was a world I had no way into before.
+
+The school gave me two minor merits.
+
+After my report, other vulnerabilities in our school began to appear on ZeroDay. That was when I realised the effect of a disclosure does not stay between me and the system. It spreads and becomes something other people have to handle. It made me decide I could not stop at finding holes. I had to understand the system itself more completely before I could really help.
+
+Along the way I found a backdoor by accident and patched it. As I read more code I saw some very old architecture, the kind you would never expect to still be running. I solved some of its XSS problems with my own approach.
+
+The scale was small, but they were solutions I thought of myself and holes I actually fixed.
+
+It was also during this time that I saw real attack and defence between our school and another one. Not a practice environment: someone really was getting in, and someone was really holding them off.
+
+The other reality was that, because of institutional limits and my status, there were many problems I could not fully solve.
+
+> Seeing a problem does not mean you have permission to touch it. Knowing the architecture has a weakness does not mean the organisation is ready to let you fix it.
+
+---
+
+## Where Agora-AI came from
+
+While I was analysing the administration system, I kept wondering whether I could automate the things I did on it.
+
+The first thing I tried was browser automation, running the whole login flow. The login did work, but the site’s structure was so old that I lost my grip on the data whenever the page changed. That road went nowhere.
+
+Then I learned to send requests directly, which opened a new door. The administration system’s API has no public documentation, but once you can read how its requests are put together, you can connect to it yourself.
+
+The first result was **Easy TPCU**, a Python tool that logged in automatically, scraped attendance, drew it as charts and pushed them to Discord. Then it became a CLI, something I used every day. Only at the end did it grow into **Agora-AI**: an LLM-driven campus administration assistant that wraps the administration system’s API as 10 agent tools, so students can simply ask “what classes do I have this week?” or “how many periods did I miss last month?”.
+
+FastAPI for the backend, Next.js for the frontend, SQLite for the data, Docker for containers, Cloudflare Tunnel to deploy on a school VM.
+
+It is paused for now. What I have been thinking about lately is whether making it a web page was necessary at all.
+
+---
+
+## Last semester: the first time I was treated as the answer
+
+In these years I met a teacher who made me feel what computer science really is: Mr. Chen, who taught object-oriented programming.
+
+Every class he typed code by hand at the front, taking apart the stack and the heap, the memory model, and the Java compilation flow (javac → bytecode → JVM) line by line. I had only ever seen people explain low-level principles like that online, and never expected to meet it in a school classroom. The exams were on the computer with him watching, so there was no way to pass with AI.
+
+He gave me full marks for classwork. He recognised my ability in front of the class. He also assigned me to help classmates with problems.
+
+It was the first time at school that I was treated as a source of answers and not a source of problems.
+
+That was when I became truly interested in algorithms and how things work underneath. I know I am not someone who can solve contest problems within a time limit. That takes a great deal of deliberate practice, and my time has gone into getting things built. But solving contest problems and understanding algorithms are two different things. The two-pass scan I later built for subtitle indexing is, at heart, a coarse-to-fine search, and I worked it out myself to solve a real problem.
+
+The curiosity about why a program runs the way it does was planted then. I know my foundation there is not solid enough.
+
+That semester I passed every subject. ALL PASS, for the first time since I enrolled.
+
+---
+
+## This semester: the closest I have been to the industry
+
+The person who left the deepest impression this semester is Mr. Wu. His course builds apps from blocks, which sounds like it has nothing to do with me.
+
+But he knew I cared about software.
+
+He said he had seen many students with poor grades and a “spark”: people who cannot find a way out in the wrong environment but still have light in their eyes. He told me: since you have freelance experience, go and try for a job.
+
+So I tried.
+
+I applied to a startup in Taipei and passed three interview stages, every one of them. I lost at the final choice between three candidates.
+
+The interview itself was beyond anything I expected. The founder led it personally. We discussed system design together, I drew architecture diagrams in my notebook, and I came to understand the company’s technical choices and business logic. It was the first time someone treated me as a person you can seriously discuss systems with. Not a student, not an intern, an engineer.
+
+Over the three stages, which took more than a month, I have forgotten many details.
+
+But I remember the founder saying that at 18 I was already past where he was at 18. I remember him stressing several times that not hiring me had nothing at all to do with ability.
+
+That was the closest I have been to the industry.
+
+---
+
+Looking back, there have always been people in my life who pulled me out of the mud when I was sinking.
+
+Mr. Chen, Mr. Wu, the web design teacher, my homeroom teacher, the head of the computer centre. They may not have meant to, but they all did the same thing: at some point they saw me, and gave me a push forward.
+
+And some people I know online, from friends stuck in the same hole to seniors who gave me technical advice. They encouraged me when I was at my lowest. Sometimes it was only one sentence, but that sentence stayed for a long time.
+
+This semester I have started refusing school again. The reason is not that the classes are too hard. It is that this environment is not what I want. Almost nobody around me pushes me to improve, and discussions never get going. What I want is to collide with people stronger than me, not to stay somewhere nobody argues back.
+
+Watching people around me with no thoughts about the future, I have become anxious too: I keep feeling I am weak, that everyone else is moving faster, and I do not know what comes next.
+
+---
+
+If you found this page through a vulnerability report, a GitHub repo, or a technical post:
+
+Hello, I am Wu Chen-Chi.

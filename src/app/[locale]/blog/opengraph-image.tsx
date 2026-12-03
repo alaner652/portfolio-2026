@@ -9,7 +9,7 @@ export const contentType = 'image/png'
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await ogLocale(params)
   const d = getDict(locale).blog
-  const posts = getAllPosts()
+  const posts = getAllPosts(locale)
   const tags = [...new Set(posts.flatMap((p) => p.frontmatter.tags ?? []))]
   return ogImage({
     locale,
