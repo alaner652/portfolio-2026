@@ -1,78 +1,81 @@
-import Image from 'next/image'
-
-
-import { Chars } from '@/components/motion/Chars'
-import { HeroDrift } from '@/components/motion/HeroDrift'
-import { Reveal } from '@/components/motion/Reveal'
-import { SITE_CONFIG } from '@/constants'
+import { Duck, Rose, Sticker, Thinker } from '@/components/april/Art'
 import { LLink as Link } from '@/i18n/client'
-import { t } from '@/i18n/server'
+import { getLocale, t } from '@/i18n/server'
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/lib/button'
-import { charsEnd } from '@/lib/motion'
+
+const COPY = {
+  zh: {
+    title: '工程的程是程式的程',
+    by: '報告人：small R',
+    sub: 'Systems Engineer & Builder 可靠度改良研究與樣品實作',
+  },
+  en: {
+    title: 'Systems Engineer & Builder',
+    by: 'Presented by: small R',
+    sub: 'A Study on Making Things Work, with Working Samples',
+  },
+}
+const SPARKS = [
+  'left-[58%] top-[8%]',
+  'left-[92%] top-[26%] [animation-delay:.4s]',
+  'left-[84%] top-[44%] [animation-delay:.9s]',
+  'left-[6%] top-[52%] [animation-delay:.6s]',
+  'left-[70%] top-[62%] [animation-delay:1.2s]',
+]
 
 export function Hero() {
   const d = t().home
-  const LINE_1 = d.line1
-  const LINE_2 = d.line2
-  const photo = SITE_CONFIG.heroPhoto
-  const t1 = 0.1
-  const t2 = charsEnd(LINE_1, t1)
-  const tCta = charsEnd(LINE_2, t2) + 0.1
+  const c = COPY[getLocale()]
   return (
-    <section
-      className={
-        photo
-          ? 'relative flex min-h-[78svh] flex-col justify-end overflow-hidden md:min-h-[min(800px,92svh)]'
-          : 'relative flex min-h-[64svh] flex-col justify-center overflow-hidden md:min-h-[min(680px,78svh)]'
-      }
-      data-nav-overlay=""
-    >
-      {!photo && <div aria-hidden="true" className="stripes fade-down absolute inset-0" />}
-      {photo && (
-        <>
-          <Image
-            src={photo}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[70%_center]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,16,19,.92)_0%,rgba(14,16,19,.55)_42%,rgba(14,16,19,0)_70%),linear-gradient(0deg,#0e1013_0%,rgba(14,16,19,0)_28%)]"
-          />
-        </>
-      )}
-      <HeroDrift className={photo ? 'wrap relative pb-8 md:pb-16' : 'wrap relative py-10 md:py-14'}>
-        <Reveal load small as="p" className="font-hand text-accent text-[26px] md:text-[34px]">
-          {d.hi}
-        </Reveal>
-        <h1
-          aria-label={LINE_1 + LINE_2}
-          className="text-text mt-1.5 text-[clamp(38px,10.6vw,48px)] leading-[1.08] font-black tracking-[-0.04em] md:mt-2.5 md:text-[clamp(64px,7.2vw,104px)] md:leading-[1.02] md:tracking-[-0.045em]"
-        >
-          <Chars text={LINE_1} delay={t1} />
-          <Chars text={LINE_2} delay={t2} accent={d.accent} />
-        </h1>
-        <Reveal
-          load
-          small
-          as="p"
-          delay={tCta}
-          className="text-text-body mt-5 max-w-[34em] text-base leading-[1.8] md:mt-7 md:text-xl"
-        >
+    <section className="relative overflow-hidden" data-nav-overlay="">
+      <Sticker className="absolute top-(--nav-h) left-0 w-16 md:w-28" />
+      {SPARKS.map((pos) => (
+        <span key={pos} aria-hidden="true" className={`april-spark absolute ${pos}`}>
+          ✦
+        </span>
+      ))}
+      <div className="wrap relative pt-6 pb-10 md:pt-10 md:pb-14">
+        <h1 className="sr-only">{d.line1 + ' ' + d.line2}</h1>
+        <svg viewBox="0 0 1200 470" className="block w-full" aria-hidden="true">
+          <defs>
+            <path id="april-arc" d="M90 330 Q600 20 1110 330" />
+            <path id="april-sub" d="M150 450 Q600 350 1050 450" />
+          </defs>
+          <text className="april-title" textAnchor="middle" textLength="1010" lengthAdjust="spacingAndGlyphs">
+            <textPath href="#april-arc" startOffset="50%">
+              {c.title}
+            </textPath>
+          </text>
+          <text className="april-by" x="600" y="330" textAnchor="middle">
+            {c.by}
+          </text>
+          <text className="april-sub" textAnchor="middle" textLength="880" lengthAdjust="spacingAndGlyphs">
+            <textPath href="#april-sub" startOffset="50%">
+              {c.sub}
+            </textPath>
+          </text>
+        </svg>
+        <div className="mt-2 flex items-end justify-between gap-2">
+          <Thinker className="april-bob w-[22%] max-w-52 shrink-0" />
+          <div className="flex min-w-0 flex-1 justify-center">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Rose key={i} className={`-mx-[3%] w-[26%] max-w-40 ${i === 2 ? 'z-10 scale-125' : ''}`} />
+            ))}
+          </div>
+          <Duck className="april-bob w-[24%] max-w-56 shrink-0 [animation-delay:.5s]" />
+        </div>
+        <p className="april-box mx-auto mt-8 max-w-[34em] text-center text-base leading-[1.8] md:text-xl">
           {d.tagline}
-        </Reveal>
-        <Reveal load small delay={tCta + 0.1} className="mt-6 flex flex-wrap gap-3 md:mt-9">
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-4">
           <Link href="/projects" className={BUTTON_PRIMARY}>
             {d.cta}
           </Link>
           <a href="#contact" className={BUTTON_SECONDARY}>
             {d.cta2}
           </a>
-        </Reveal>
-      </HeroDrift>
+        </div>
+      </div>
     </section>
   )
 }

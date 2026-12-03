@@ -5,6 +5,7 @@ import { JetBrains_Mono, Noto_Sans_TC, Caveat } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { ViewTransition } from 'react'
 
+import { Decor } from '@/components/april/Decor'
 import { Footer } from '@/components/layout/Footer'
 import { Nav } from '@/components/layout/Nav'
 import { MotionProviders } from '@/components/motion/Providers'
@@ -112,7 +113,6 @@ export default async function RootLayout({
         >
           {d.nav.skip}
         </a>
-        <div className="grain print:hidden" aria-hidden="true" />
         <noscript>
           <style>{'[style*="opacity"]{opacity:1!important;transform:none!important}'}</style>
         </noscript>
@@ -122,6 +122,7 @@ export default async function RootLayout({
             <ViewTransition default="page">{children}</ViewTransition>
           </main>
           <Footer />
+          <Decor />
         </MotionProviders>
         <Analytics />
       </body>

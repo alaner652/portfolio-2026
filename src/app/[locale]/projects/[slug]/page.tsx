@@ -145,7 +145,7 @@ export default async function ProjectPage({
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(0deg,#0e1013_0%,rgba(14,16,19,.75)_45%,rgba(14,16,19,.45)_100%)]"
+              className="absolute inset-0 bg-[linear-gradient(0deg,#fff200_0%,rgba(255,242,0,.75)_45%,rgba(255,242,0,.45)_100%)]"
             />
           </>
         )}

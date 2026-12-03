@@ -150,7 +150,7 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
               transition: { duration: 0.9, ease: [0.2, 0.7, 0.1, 1] },
             },
           }}
-          className="resume-paper border-line bg-[#14171a] border px-4.5 py-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] md:px-16 md:py-14 print:border-0 print:p-0 print:shadow-none"
+          className="resume-paper border-line bg-[#fffbd1] border px-4.5 py-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] md:px-16 md:py-14 print:border-0 print:p-0 print:shadow-none"
         >
           <header className="border-text grid gap-4 border-b-2 pb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-6 md:pb-7">
             <div>

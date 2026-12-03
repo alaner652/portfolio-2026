@@ -4,24 +4,24 @@
 }
 
 @theme inline {
-  --color-bg: #0e1013;
-  --color-bg-deep: #0a0b0d;
-  --color-surface: #16191d;
-  --color-raised: #1e2227;
-  --color-line: #23272d;
-  --color-border: #2a2e34;
-  --color-border-strong: #3a3f46;
-  --color-text: #f2efe9;
-  --color-text-body: #c4c7cd;
-  --color-text-2: #a3a7ae;
-  --color-text-3: #82878f;
-  --color-accent: #ff8648;
-  --color-accent-hover: #ff9d68;
-  --color-on-accent: #120a05;
-  --color-accent-soft: rgba(255, 134, 72, 0.12);
-  --color-selection: #5a2a12;
-  --color-selection-text: #ffd9c4;
-  --color-live: #4ade80;
+  --color-bg: #fff200;
+  --color-bg-deep: #ffd000;
+  --color-surface: #fffbd1;
+  --color-raised: #d6fff6;
+  --color-line: #ff00c8;
+  --color-border: #ff00c8;
+  --color-border-strong: #0000ff;
+  --color-text: #14006e;
+  --color-text-body: #2a007a;
+  --color-text-2: #4b0082;
+  --color-text-3: #5b0a91;
+  --color-accent: #e60000;
+  --color-accent-hover: #ff5a00;
+  --color-on-accent: #ffff00;
+  --color-accent-soft: rgba(255, 0, 0, 0.14);
+  --color-selection: #ff00c8;
+  --color-selection-text: #ffff00;
+  --color-live: #008a00;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
 
   --text-2xs: 0.72rem;
@@ -39,9 +39,9 @@
   --text-h2: clamp(1.75rem, 3.2vw, 3.5rem);
   --text-h1: clamp(2.25rem, 5vw, 4rem);
 
-  --font-body: var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-body: 'BiauKai', 'DFKai-SB', 'LXGW WenKai TC', var(--font-noto-tc), serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-hand: var(--font-caveat), 'LXGW WenKai TC', var(--font-noto-tc), cursive;
+  --font-hand: 'Comic Sans MS', 'Chalkboard SE', 'LXGW WenKai TC', cursive;
 
   --radius-chip: 6px;
   --radius-card: 10px;
@@ -150,7 +150,7 @@
 .prose-portfolio code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  color: #ffb48a;
+  color: #c40000;
   background: var(--color-surface);
   padding: 2px 6px;
   border-radius: var(--radius-chip);
@@ -367,11 +367,11 @@
   background-size: 200px 200px;
 }
 .stripes {
-  background-image: repeating-linear-gradient(135deg, transparent 0 13px, #202328 13px 14px);
+  background-image: repeating-linear-gradient(135deg, transparent 0 13px, rgba(255, 0, 200, 0.5) 13px 15px);
 }
 .blueprint {
   background-image:
-    linear-gradient(#1f2227 1px, transparent 1px), linear-gradient(90deg, #1f2227 1px, transparent 1px);
+    linear-gradient(#ff00c8 1px, transparent 1px), linear-gradient(90deg, #ff00c8 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: -1px -1px;
 }
@@ -430,7 +430,7 @@
 
 @layer base {
   :root:lang(en) {
-    --font-body: 'Latin Quotes', var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+    --font-body: 'Times New Roman', 'BiauKai', 'LXGW WenKai TC', serif;
   }
 
   * {
@@ -468,5 +468,138 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
+  }
+}
+
+body {
+  background: linear-gradient(120deg, #ff7a00, #fff200 28%, #7dff00 55%, #00e5ff 85%, #3d9bff) fixed;
+  padding-bottom: 40px;
+}
+h1,
+h2 {
+  color: #e60000 !important;
+  -webkit-text-stroke: 0.06em #ffe600;
+  paint-order: stroke fill;
+  text-shadow:
+    0.05em 0.05em 0 #7a0000,
+    0.1em 0.1em 0 #0000ff;
+}
+hr,
+.border-t {
+  border-image: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta) 1;
+}
+.rounded-card,
+.rounded-2xl,
+.april-box {
+  box-shadow: 6px 6px 0 #0000ff;
+}
+.april-box {
+  background: #fffbd1;
+  border: 4px ridge #ff00c8;
+  padding: 12px 18px;
+  color: #14006e;
+}
+.april-title {
+  font-size: 104px;
+  font-weight: 900;
+  font-family: 'Arial Black', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  fill: #f02222;
+  stroke: #9c1010;
+  stroke-width: 5px;
+  paint-order: stroke fill;
+  filter: drop-shadow(5px 5px 0 #ffe600);
+}
+.april-by {
+  font-size: 34px;
+  fill: #14006e;
+  letter-spacing: 0.12em;
+}
+.april-sub {
+  font-size: 40px;
+  fill: #3b1fb5;
+}
+.april-spark {
+  color: #ffc400;
+  font-size: 28px;
+  text-shadow: 0 0 8px #fff;
+}
+.april-bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 60;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 12px;
+  background: #0000a8;
+  color: #ffff00;
+  border-top: 4px ridge #c0c0c0;
+  font-weight: 700;
+}
+.april-counter {
+  font-family: var(--font-mono);
+  background: #000;
+  color: #00ff3c;
+  padding: 2px 8px;
+  border: 2px inset #c0c0c0;
+  letter-spacing: 0.2em;
+}
+.april-trail {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  font-size: 18px;
+  transform: translate(-50%, -50%);
+  animation: april-fall 0.7s ease-out forwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .april-spark {
+    animation: april-twinkle 1.4s ease-in-out infinite;
+  }
+  .april-bob {
+    animation: april-bob 2.4s ease-in-out infinite;
+  }
+  .april-bar .marquee {
+    animation-duration: 28s;
+  }
+  nav a:hover {
+    animation: april-wiggle 0.3s linear infinite;
+  }
+}
+@keyframes april-twinkle {
+  50% {
+    opacity: 0.2;
+    transform: scale(0.5) rotate(90deg);
+  }
+}
+@keyframes april-bob {
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+@keyframes april-wiggle {
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes april-fall {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.3) rotate(180deg);
+  }
+}
+@media print {
+  body {
+    background: #fff;
+    padding-bottom: 0;
+  }
+  h1,
+  h2 {
+    -webkit-text-stroke: 0;
+    text-shadow: none;
   }
 }

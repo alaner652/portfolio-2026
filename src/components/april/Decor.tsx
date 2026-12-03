@@ -1,0 +1,79 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import { useEffect, useRef } from 'react'
+
+import { splitLocale } from '@/i18n/config'
+
+const TICKER = {
+  zh: [
+    '歡迎光臨 small R 的個人網站',
+    '本站最佳瀏覽解析度 800×600',
+    '建議使用 IE 6 瀏覽',
+    '愚人節限定版，4/2 恢復正常',
+    '動畫很多，請耐心等候',
+    '請勿將本頁列印後交給教授',
+  ],
+  en: [
+    'Welcome to the home page of small R',
+    'Best viewed at 800×600',
+    'Internet Explorer 6 recommended',
+    'April Fools edition, back to normal on April 2',
+    'Lots of animation, please be patient',
+    'Do not print this page and hand it to your professor',
+  ],
+}
+const VISITS = 'april-visits'
+const FIRST = 1337
+
+export function Decor() {
+  const { locale } = splitLocale(usePathname())
+  const counter = useRef<HTMLSpanElement>(null)
+  const line = TICKER[locale].map((s) => `★ ${s} `).join('')
+
+  useEffect(() => {
+    let n = FIRST
+    try {
+      n = Number(localStorage.getItem(VISITS) ?? FIRST) + 1
+      localStorage.setItem(VISITS, String(n))
+    } catch {
+      n = FIRST + 1
+    }
+    if (counter.current) counter.current.textContent = String(n).padStart(7, '0')
+  }, [])
+
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches)
+      return
+    let last = 0
+    function onMove(e: PointerEvent) {
+      if (e.timeStamp - last < 45) return
+      last = e.timeStamp
+      const s = document.createElement('span')
+      s.className = 'april-trail'
+      s.textContent = '✦'
+      s.style.left = `${e.clientX}px`
+      s.style.top = `${e.clientY}px`
+      s.style.color = `hsl(${Math.round(e.timeStamp / 4) % 360} 100% 50%)`
+      document.body.appendChild(s)
+      setTimeout(() => s.remove(), 700)
+    }
+    window.addEventListener('pointermove', onMove)
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [])
+
+  return (
+    <div className="april-bar print:hidden">
+      <div className="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
+        <div className="marquee flex w-max whitespace-nowrap">
+          <span className="pr-8">{line}</span>
+          <span className="pr-8">{line}</span>
+        </div>
+      </div>
+      <span className="april-counter">
+        <span className="sr-only">{locale === 'en' ? 'Visitor number ' : '訪客人數 '}</span>
+        <span ref={counter}>0001337</span>
+      </span>
+    </div>
+  )
+}
