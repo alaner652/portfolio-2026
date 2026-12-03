@@ -3,16 +3,18 @@
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
 
+import { martian } from '@/components/april/martian'
 import { PageArt } from '@/components/april/PageArt'
 import { splitLocale } from '@/i18n/config'
 
 const TICKER = {
   zh: [
-    '歡迎光臨 small R 的個人網站',
+    '安安～歡迎光臨 small R ㄉ個人網站',
     '本站最佳瀏覽解析度 800×600',
-    '建議使用 IE 6 瀏覽',
-    '愚人節限定版，4/2 恢復正常',
-    '動畫很多，請耐心等候',
+    '建議使用 IE 6 瀏覽ㄛ',
+    '愚人節限定版，4/2 就恢復正常ㄌ',
+    '動畫粉多，請耐心等候 Orz',
+    '看完記得留言＋按讚，3Q',
     '請勿將本頁列印後交給教授',
   ],
   en: [
@@ -25,10 +27,10 @@ const TICKER = {
   ],
 }
 const ART: Record<string, { zh: [string, string]; en: [string, string] }> = {
-  about: { zh: ['本人', '如假包換'], en: ['ME', 'the real one'] },
-  projects: { zh: ['能動', '全部親手做'], en: ['WORKS', 'all handmade'] },
-  blog: { zh: ['好文', '純手工打字'], en: ['READ', 'typed by hand'] },
-  hire: { zh: ['可談', '現在下單'], en: ['HIRE', 'order now'] },
+  about: { zh: ['本人', '偶素本人'], en: ['ME', 'the real one'] },
+  projects: { zh: ['ㄅㄧㄤˋ', '全部偶做ㄉ'], en: ['WORKS', 'all handmade'] },
+  blog: { zh: ['推', '借分享 3Q'], en: ['READ', 'typed by hand'] },
+  hire: { zh: ['口以', '粉便宜ㄛ'], en: ['HIRE', 'order now'] },
 }
 const VISITS = 'april-visits'
 const FIRST = 1337
@@ -69,6 +71,30 @@ export function Decor() {
     window.addEventListener('pointermove', onMove)
     return () => window.removeEventListener('pointermove', onMove)
   }, [])
+
+  useEffect(() => {
+    if (locale !== 'zh') return
+    const skip =
+      'script,style,pre,code,textarea,input,.sr-only,.resume-paper,[data-plain],.april-bar'
+    function walk(root: Node) {
+      const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+      for (let node = it.nextNode(); node; node = it.nextNode()) {
+        const value = node.nodeValue ?? ''
+        if (!/[\u4e00-\u9fff]/.test(value) || node.parentElement?.closest(skip)) continue
+        const next = martian(value)
+        if (next !== value) node.nodeValue = next
+      }
+    }
+    walk(document.body)
+    const watch = new MutationObserver((changes) => {
+      for (const c of changes) {
+        if (c.type === 'characterData') walk(c.target.parentNode ?? c.target)
+        else c.addedNodes.forEach(walk)
+      }
+    })
+    watch.observe(document.body, { childList: true, subtree: true, characterData: true })
+    return () => watch.disconnect()
+  }, [locale])
 
   return (
     <>

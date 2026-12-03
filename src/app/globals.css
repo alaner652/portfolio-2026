@@ -894,3 +894,24 @@ h2 {
     display: none;
   }
 }
+
+.april-guestbook {
+  border: 3px outset #f4f4f4;
+  background: #fff;
+  border-collapse: separate;
+  border-spacing: 2px;
+  text-shadow: none;
+}
+.april-guestbook th,
+.april-guestbook td {
+  border: 2px inset #c0c0c0;
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.april-guestbook th {
+  width: 11em;
+  background: #000080;
+  color: #ffff00;
+  font-weight: 700;
+}

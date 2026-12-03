@@ -1,3 +1,4 @@
+import { Guestbook } from '@/components/april/Guestbook'
 import { Bento } from '@/components/home/Bento'
 import { Caps } from '@/components/home/Caps'
 import { Hero } from '@/components/home/Hero'
@@ -37,6 +38,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Caps />
       <Bento />
       <Writing limit={3} />
+      <Guestbook />
     </>
   )
 }

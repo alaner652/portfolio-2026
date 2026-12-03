@@ -5,7 +5,7 @@ import { getLocale, t } from '@/i18n/server'
 import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/lib/button'
 
 const EXTRA = {
-  zh: { good: '‹‹‹ 很可靠 ›››', like: '讚', easy: '真的做得出來' },
+  zh: { good: '‹‹‹ 粉可靠 ›››', like: '讚', easy: '很ㄅㄧㄤˋ' },
   en: { good: '‹‹‹ SO RELIABLE ›››', like: 'WOW', easy: 'it actually ships' },
 }
 
