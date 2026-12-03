@@ -1,0 +1,250 @@
+---
+title: 'One full-width bracket kept my deploys quietly dead for a month'
+date: '2026-09-01'
+description: 'Every image for two series on the site was down. It took a long time to find that the root cause was one echo line in the deploy script: the bash 3.2 that ships with macOS swallowed a full-width comma into a variable name, and with set -u it simply exited without leaving a word. Along the way I dug up two more holes: “one file, two sources” and “the frontend swallowed every error”.'
+tags: ['debugging', 'bash', 'deployment', 'postmortem', 'frontend']
+---
+
+Every image for two series on the site was down. I spent an afternoon on it, and the root cause was one `echo` line in the deploy script: the bash 3.2 that ships with macOS swallowed a full-width comma into a variable name, and with `set -u` it simply ended without leaving a word. Along the way I dug up two more holes.
+
+## The symptom: every image for two series was down
+
+After [一句一幀](https://girls-band-shot.alaner652.com) went live I added two more series over time. One day I opened the site, searched MyGO!!!!! and YUME∞MITA, and not a single image appeared, while Ave Mujica was completely normal.
+
+My first instinct was that the query was broken. Calling the API showed otherwise: `/api/search` returned 200 with the data sitting in it. What was down was every `/api/image/...` on the result cards, all 500.
+
+The search succeeded. It was the images that could not be produced. On screen those two things look exactly the same, and that fact comes back to bite me later.
+
+---
+
+## First, prove it is not the code
+
+I started the dev server locally and hit each of the three series once:
+
+| Series | `/api/search` | `/api/image` |
+|---|---|---|
+| ave-mujica | 200 | 200 (144 KB JPEG) |
+| mygo | 200 | 200 (105 KB JPEG) |
+| yumemita | 200 | 200 (155 KB JPEG) |
+
+All three SQLite files passed `PRAGMA integrity_check`, the schemas were identical, and the project’s own `check-media.mjs` showed that every `video_path` matched a real file.
+
+All green locally, two series all red in production. The code and the local data could be ruled out. The problem was the **state** on the server.
+
+And just then SSH would not connect. So I had to change direction: stop looking at what the server looks like now, and look at **how things get sent there**.
+
+---
+
+## The first hole: one echo swallowed the whole data channel
+
+Deployment for this project is split into two channels, which I separated on purpose:
+
+- **code**: the code and `meta.json` go through git: push, pull on the remote, rebuild the container
+- **data**: `subtitles.db` and the videos go through rsync, because they are generated data and do not belong in the repo
+
+`./deploy.sh data` is the data channel. Its loop looks like this:
+
+```bash
+local hasdb="無 db"; [ -f "$src/subtitles.db" ] && hasdb="含 db"
+echo -e "  → ${BOLD}$s${NC}（$hasdb，$count 個 mp4）"
+remote "mkdir -p web/data/$s"
+rsync -avz --progress --partial ...
+```
+
+The problem is the `echo` in the middle.
+
+The `/bin/bash` that ships with macOS is **3.2.57** (a 2007 release, which Apple has never updated because of licensing). Under `zh_TW.UTF-8`, it treats the bytes of full-width punctuation such as `（`, `：` and `，` as valid identifier characters. So `$hasdb，` is not “the variable `hasdb` followed by a comma”. It is parsed as a variable named `hasdb，`, which of course does not exist.
+
+The script begins with `set -uo pipefail`. Under `set -u` an undefined variable is a fatal error, and a non-interactive shell exits at once.
+
+A minimal reproduction:
+
+```console
+$ /bin/bash -c 'set -u; V=hello; echo "連不上 $V（測試）"'
+/bin/bash: V?: unbound variable
+
+$ /bin/bash -c 'set -u; V=hello; echo "連不上 ${V}（測試）"'
+連不上 hello（測試）
+```
+
+The only difference is a pair of braces.
+
+### Why this hole was especially bad
+
+The same pattern appears four times in the script, but only this one is fatal, because the other three are in error or warning messages, on paths that are normally never taken.
+
+This one is on the main line of the loop, and **before** `rsync`:
+
+```mermaid
+flowchart TD
+    A["./deploy.sh data"] --> B["List the series to sync"]
+    B --> C["Count mp4s, check for a db"]
+    C --> D["echo a progress message"]
+    D -->|"set -u:\nhasdb, unbound"| X["Abort"]
+    D -.->|"the path it should take"| E["rsync db + videos → VM"]
+    E -.-> F["Correct data on the VM"]
+```
+
+All it wanted to do was print a line of progress. A line that does not matter at all to what the script does, standing in front of everything that does.
+
+Worse, it **makes no noise**. The `set -u` error message does appear, but it is mixed into a pile of coloured progress output, and the script ends so cleanly that it looks like a normal finish. From the end of July, when I wrote that line, every “data deploy” sent not a single byte, and I believed it had.
+
+> A failure that throws an error, you fix. A failure that ends quietly, you believe succeeded.
+
+---
+
+## The second hole: one file, two sources
+
+Digging this far, I found something else.
+
+In July I did a tidy-up, with the commit message “move `subtitles.db` out of git, use rsync instead”. But that commit only added one line to `.gitignore`.
+
+**`.gitignore` has no effect on files that are already tracked.**
+
+So those three `subtitles.db` files were in git all along (and later an 815 KB `.bak` backup was even committed by accident). The same file was managed by two channels at once:
+
+- git considers it version-controlled content, to be updated on `pull`
+- rsync overwrites it directly on every deploy
+
+So on the server these files were always “modified tracked files” in git’s eyes. And the code channel in `deploy.sh` is written like this:
+
+```bash
+git fetch origin && git checkout $branch && git pull && docker compose up -d --build
+```
+
+`git pull` refuses as soon as it meets “your local changes would be overwritten”, the `&&` chain breaks on the spot, and `docker compose up --build` never runs. So **both channels were in fact broken**, only for different reasons.
+
+The fix is to add the missing `git rm --cached`, that is, to really finish what the July commit started.
+
+<Card>
+
+**There is a counter-intuitive trap during the migration**: once the files are untracked, running `git checkout -- web/data` on the server **throws away** the db that rsync put there and restores the git version. Then `git pull` **deletes** them (because they are no longer in the tree). The result is not one db left on the server, and the site cannot find any series. The safe way is to back up first, then pull, then put them back through the data channel.
+
+</Card>
+
+---
+
+## The third hole: an old path
+
+The third thing is the data itself. The MyGO db was produced by an earlier extractor, and its `video_path` looks like this:
+
+```text
+../web/data/mygo/videos/ep01.mp4     ← old
+videos/ep01.mp4                       ← the current format
+```
+
+The API resolves the path with `path.resolve(DATA_BASE, series, videoPath)`. The old format points to a place that does not exist at all, so every image in that series had to be a 500.
+
+I had noticed this long ago and rebuilt the db to fix it. But because of the first hole, the fixed db had been sitting on my own computer the whole time.
+
+---
+
+## What three holes look like stacked up
+
+Taken apart, the two series were broken for different reasons:
+
+| | db on the server? | Videos on the server? | Why 500 |
+|---|---|---|---|
+| **MyGO** | Yes, but the old one from git | Yes | `video_path` points to a path that does not exist |
+| **YUME∞MITA** | Yes, and perfectly fine | No | 4 videos, 301 MB, never sent |
+
+My first assumption was “the db was not deployed properly”. Half right for MyGO, and entirely wrong for YUME∞MITA: its db had been fine all along, and what was missing was the videos.
+
+What they really had in common was not the db. It was the **data channel that had not moved for a whole month**.
+
+---
+
+## The part I judged wrong
+
+At one point I was convinced “the frontend was rolled back to an old version after a deploy”.
+
+Looking back, there was counter-evidence from the start: the branch is a strict descendant of `main`, so a checkout could not move the code backwards. I did not check that then, because what I saw on screen looked so much like “wrong version”: things that should be there were not.
+
+In fact the frontend was the right version all along. It just had no data to show, and the way it shows “no data” looks the same as the way it would show “old version”.
+
+<MetricChip>Similar symptoms</MetricChip> do not mean <MetricChip>the same cause</MetricChip>. All the extra time I spent on this, I added myself.
+
+---
+
+## The part most worth telling: why the frontend was no help
+
+After so long on this, the sharpest point is this: **the backend had in fact said it clearly.**
+
+After launch I had added a layer of error handling. When an image cannot be produced, it logs the path it actually resolved and the likely cause:
+
+```ts
+throw new MediaError(
+  "video not found",
+  `series=${series} video_path=${videoPath} → ${resolved}（...）`
+);
+```
+
+That message is complete, precise, and points straight at the problem. And it never left the server’s log. The frontend passed on not one word of it.
+
+Looking back at the frontend, three places had no error handling, and each disguised “broken” as something else:
+
+**When an image returns 500, the screen stays on the skeleton forever.** The `<img>` had only `onLoad` and no `onError`. The image fails → `imgLoaded` stays `false` → the skeleton never goes away. Worse, the hover overlay is gated by the same flag, so not even the line and timestamp are shown. The search had succeeded and the line was in hand, yet it was hidden along with everything else because the image could not be produced. What the user saw was a whole field of grey blocks pulsing forever.
+
+**A failed search API is reported as “nothing found”.**
+
+```ts
+const res = await fetch(`/api/search?${params}`);
+const data = await res.json();      // res.ok is never checked
+setResults(data.results ?? []);     // 400 / 500 → empty array
+```
+
+No check of `res.ok`, no try/catch. When the server returns 400 or 500, the screen says “No results, try different keywords”, translating a system error into the user’s problem. And there is no `finally`, so if the response is not JSON (say, a reverse proxy returns an HTML error page), `res.json()` throws and the loading state can never be cleared.
+
+**If the series list API is down, the whole page is blank.** That fetch has no `.catch()` either. It fails → the series list is empty → later queries return early → none of the three screen states (loading / no results / results) holds → pure white.
+
+What the three have in common is that **the error is swallowed at some layer, and things carry on in a state that looks normal.** It is the same disease as that `echo`, in a different language.
+
+---
+
+## Three things I learned
+
+**One: failure has to make noise.** This was the most expensive lesson. `set -u` and `set -e` are good things. They make a script stop when something goes wrong. But “stopping” and “letting someone know it stopped” are two different things. A script that ends quietly in the middle of a heap of coloured progress messages is far more dangerous than one that blows up loudly.
+
+**Two: a file can have only one source.** Neither git nor rsync was at fault. The problem was that I let both manage the same file. Generated data goes through rsync, version-controlled data goes through git, and the line has to be fixed. A half-finished move (changing `.gitignore` without `git rm --cached`) is worse than not moving at all, because it makes you think the move is done.
+
+**Three: an error message has to travel all the way to where it can be seen.** However well the backend writes its diagnostics, if the frontend does not receive and show them, they might as well not exist. Users (including me) do not read container logs. They can only see the screen.
+
+And one thing that is harder to put into words: none of these three holes is hard to fix on its own. What is hard is that when they are stacked, the symptoms cover for each other. MyGO had a wrong path and YUME∞MITA had files that never arrived, but on screen they looked identical, so I naturally went looking for one cause that would explain both, and looked in the wrong direction.
+
+<Card>
+
+**One part of this post I never verified directly**: throughout the investigation I never managed to SSH into the server, so “the data channel never ran” is inferred from the script’s behaviour and local evidence, not something I saw on the server. The final confirmation was crude: I really synced the data, and the images worked. That is enough to show the conclusion is right, but it is not a full check on the scene.
+
+</Card>
+
+---
+
+## Not finished yet
+
+The fix for the script is boring: whenever a variable is followed by Chinese or full-width punctuation, always write `${VAR}`. I also added a scan command to the checklist:
+
+```bash
+grep -nP '\$[A-Za-z_][A-Za-z0-9_]*[^\x00-\x7F]' *.sh
+```
+
+What I really still owe is those three places in the frontend. The fixes are not hard: give the image an `onError` that shows the line and “image could not be generated” in place of an endless skeleton, and give the search a `res.ok` check and a `finally`, with a state that can be retried on error in place of pretending nothing was found.
+
+<TaskList tasks='[
+  {"title":"Full-width character bug in the deploy script (4 places)","completed":true},
+  {"title":"Really move subtitles.db out of git","completed":true},
+  {"title":"Rebuild the video_path values for MyGO","completed":true},
+  {"title":"Show an error when an image fails, not an endless skeleton","completed":false},
+  {"title":"Show an error when the search API fails, not “nothing found”","completed":false}
+]' />
+
+Once that is done, the next time this kind of problem happens I will be able to tell from the screen whether the data is broken or the search truly found nothing. This time I could not, so it cost me a whole afternoon.
+
+---
+
+## References
+
+- [How this project’s architecture came about](/blog/redesigning-avemujicabot): the previous post, on the rewrite and the space–time trade-off
+- [Bash Reference: Shell Parameter Expansion](https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html): where `${VAR}` marks the boundary of a variable name explicitly
+- [How `set -u` / `set -e` behave](https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html)
+- [gitignore has no effect on tracked files](https://git-scm.com/docs/gitignore): the easy-to-miss premise in the official documentation
+- Live site: [一句一幀](https://girls-band-shot.alaner652.com)

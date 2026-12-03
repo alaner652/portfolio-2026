@@ -1,6 +1,6 @@
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { LLink as Link } from '@/i18n/client'
-import { t } from '@/i18n/server'
+import { getLocale, t } from '@/i18n/server'
 import { getAllPosts } from '@/lib/mdx'
 
 export function shortDate(date: string) {
@@ -10,7 +10,7 @@ export function shortDate(date: string) {
 
 export function Writing({ limit = 3 }: { limit?: number }) {
   const d = t().home
-  const all = getAllPosts()
+  const all = getAllPosts(getLocale())
   const posts = all.slice(0, limit)
 
   return (

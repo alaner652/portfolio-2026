@@ -18,7 +18,7 @@ export function estimateReadingMinutes(content: string): number {
   return Math.max(1, Math.round(cjk / 400 + words / 200))
 }
 
-export function getAllPosts(): BlogPost[] {
+export function getAllPosts(locale: 'zh' | 'en' = 'zh'): BlogPost[] {
   if (!fs.existsSync(BLOG_DIR)) return []
 
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.mdx') && !f.endsWith('.en.mdx'))
@@ -26,8 +26,9 @@ export function getAllPosts(): BlogPost[] {
   return files
     .map((filename) => {
       const slug = filename.replace(/\.mdx$/, '')
-      const raw = fs.readFileSync(path.join(BLOG_DIR, filename), 'utf8')
-      const { data, content } = matter(raw)
+      const en = path.join(BLOG_DIR, `${slug}.en.mdx`)
+      const source = locale === 'en' && fs.existsSync(en) ? en : path.join(BLOG_DIR, filename)
+      const { data, content } = matter(fs.readFileSync(source, 'utf8'))
       return {
         slug,
         frontmatter: data as BlogPostFrontmatter,

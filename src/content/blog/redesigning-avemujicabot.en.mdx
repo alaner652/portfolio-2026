@@ -1,0 +1,556 @@
+---
+title: 'Redesigning AveMujicaBot: from three messes to one clean architecture'
+date: '2026-06-21'
+description: 'Rewriting three separate projects (Python OCR, a Node.js API, Discord.js) into one clear architecture: a two-stage coarse-to-fine scan to build the subtitle index, SQLite for the timeline, ffmpeg generating screenshots and GIFs on demand, and 4 GB of stored images cut to 0. A record of the space–time trade-off from “store as much as possible ahead of time” to “store only the minimum raw data”.'
+tags: ['python', 'architecture', 'algorithms', 'caching', 'ffmpeg', 'sqlite', 'refactoring']
+---
+
+This project began very simply: I wanted to search for subtitle screenshots from the Ave Mujica anime on Discord. Type a line, the bot returns that frame. That was all. I ended up with three messes, then rewrote them into one. This post records the change of mind in the middle: “why store the images at all?”
+
+## Where it started: I just wanted a Discord bot to return a screenshot
+
+I had little full-stack experience then but wanted to build some, so I pushed through. By accident I ended up with three separate projects:
+
+```text
+AveMujicaBot/
+├── ave-mujica-subtitle-extractor/   # Python
+├── ave-mujica-api/                  # Node.js + Express
+└── Ave-Mujica-Bot/                  # Discord.js
+```
+
+### How the old architecture worked
+
+```mermaid
+flowchart TD
+    YT[YouTube video] --> PY["subtitles_frames.py\nOCR every 8 frames"]
+    PY -->|PNG screenshots| DISK[("output/ep01/frames/\n4 GB+ on disk")]
+    PY -->|subtitle text| JSON[("output/ep01/subtitles.json")]
+    DISK --> API
+    JSON --> API["Node.js API\n192.168.1.111:3000\nGET /api/search/keyword\nGET /api/images/{episode}/{frame}"]
+    API --> BOT["Discord.js bot\nwith Vue.js + Pinia inside\n/keyword  /all  /info  /help"]
+```
+
+**Extractor**: downloads the YouTube video, runs OCR every 8 frames, saves screenshots as PNG and subtitles as JSON.
+
+**API**: reads the JSON files, does fuzzy search, serves the PNG images. The IP was hard-coded as `192.168.1.111:3000`.
+
+**Bot**: calls the API and sends the result to Discord. It had Vue.js and Pinia installed.
+(Yes, a Discord bot with a frontend framework inside, because I thought state management needed Pinia.)
+
+### What it actually looked like
+
+Each entry in `subtitles.json` looked like this:
+
+```json
+{
+  "text": "下次武道館演出時",
+  "frame": 7032,
+  "seconds": 293.0,
+  "timestamp": "00:04:53",
+  "image_path": "frames/ep01_frame_007032.png",
+  "confidence": 0.89,
+  "episode": 1
+}
+```
+
+The bot had only four commands: keyword search, list all, `/info` and `/help`. Search results were paged and you could jump between pages.
+
+Each of the three projects had its own `package.json` or `requirements.txt` (the extractor did not even have a requirements.txt). Deploying meant opening three terminals by hand, and everything broke when the IP changed.
+
+That is not an architecture. It is the product of an accident.
+
+---
+
+## The old thinking: not knowing there was another way
+
+“I need to show a screenshot” → “so save the screenshot”. That was the only way I could think of then. Not because it was best, but because I did not know there was another.
+
+Worse still, I was developing on **Windows**. Python + EasyOCR + ffmpeg on Windows is hell difficulty. I do not know how I got through it.
+
+After launch, it felt odd and awkward to use. But I could think of only one solution:
+
+<Card>
+
+**The only solution I could think of then: move it to the cloud.** Put the images on S3, move the API to EC2, and that should fix it, right?
+
+</Card>
+
+Luckily I never actually built that.
+
+---
+
+## One day I opened the folder, looked for five seconds, and closed it
+
+I decided to rewrite. Not to add features, but because I could not bear to look at it.
+
+The goals were simple:
+1. Not three separate projects
+2. Start with one command
+3. No hard-coded parameters
+
+How to design the architecture, though, I had not worked out.
+
+---
+
+## Architecture decision 1: why store the images?
+
+When I started the rewrite, the first plan was still to put the PNGs in Supabase Storage. That was how the old version did it, after all.
+
+Then I began estimating the storage needed:
+
+| Item | Estimate |
+|---|---|
+| Subtitles per episode | ~400 |
+| Total for 13 episodes | ~5,200 |
+| Each PNG (1080p) | ~800 KB |
+| **Total storage needed** | **~4 GB** |
+
+Supabase’s free plan is 1 GB. Switching to JPEG at 200 KB, 5,200 images = 1 GB. Right on the line, and uncomfortable.
+
+Then I asked myself a question: **why am I storing images?**
+
+Because the API has to return a screenshot to the bot. Where does the screenshot come from? From one frame of the video. I already have the video. It sits in `videos/`, about 1.3 GB for all 13 episodes.
+
+<Columns>
+<Card>
+
+**Old**
+
+Video → screenshot ahead of time → store everything → API returns the stored image
+
+</Card>
+<Card>
+
+**New**
+
+Video → cut the frame when the API receives a request
+
+The video is already there. Why store a second copy?
+
+</Card>
+</Columns>
+
+```python
+# Cut one frame straight from the video with ffmpeg; no stored PNG needed
+ffmpeg.input(video_path, ss=seconds).output("pipe:", vframes=1, vcodec="png")
+```
+
+That one thought removed the whole image storage layer.
+
+---
+
+## Architecture decision 2: the same for GIFs
+
+When I added GIFs, my first reaction was still the old thinking:
+“So I have to store every frame of every subtitle from start to end?”
+
+The sum: a 3-second clip × 10 fps = 30 frames, 5,200 entries × 30 images × 1 MB = <MetricChip>156 GB</MetricChip>. No.
+
+Step back: what is a GIF? A clip of video played on repeat. Everything I need already exists:
+
+- The video file (already there)
+- The start time (found by the OCR scan)
+- The end time (when the next subtitle appears)
+
+There is no need to generate and store GIFs ahead of time.
+
+```python
+# When a GIF is needed, cut it straight from the video
+ffmpeg.input(video_path, ss=start_seconds, t=duration)
+    .filter("fps", 10)
+    .filter("scale", 640, -1)
+    .output("pipe:", format="gif")
+```
+
+So the database needs only: **text + start time + end time + video path**.
+
+```sql
+CREATE TABLE subtitles (
+    id          TEXT PRIMARY KEY,
+    episode_id  TEXT,
+    timestamp   TEXT,       -- "00:01:23"
+    seconds     REAL,       -- 83.0
+    end_seconds REAL,       -- 86.4
+    text        TEXT,
+    video_path  TEXT,       -- "videos/ep01.mp4"
+    confidence  REAL
+);
+```
+
+---
+
+## Architecture decision 3: SQLite for now, Supabase later
+
+Setting up Supabase takes time, and I did not want to spend it on that yet.
+
+So I asked an agent, and it told me about an option I did not know: **SQLite can hold the line for now, the schema is almost the same as the later Supabase one, and switching is one flag**.
+
+It was an option I did not know existed. Once I knew, the decision was obvious.
+
+```bash
+# Now: local SQLite
+python -m extractor.cli process-all --backend sqlite
+
+# Later: change one flag
+python -m extractor.cli process-all --backend supabase
+```
+
+That decision let me get the whole extraction running that same day, and not get stuck on Supabase setup.
+
+---
+
+## The turning point: the moment I stared at the DB
+
+What really settled “store only the timeline” for me was staring at the output while the OCR ran:
+
+```text
+episode_id | timestamp | text              | seconds | end_seconds
+01         | 00:00:21  | 來吧,甦醒之夜到來了 | 21.0    | 24.0
+01         | 00:00:24  | 需不需要我把她叫醒? | 24.0    | 26.4
+```
+
+That is it. **These few columns are everything.**
+
+Screenshots and GIFs can be generated on the spot from these numbers. No media files need to be stored ahead of time.
+
+---
+
+## The agent’s role in this
+
+An AI agent took part throughout, but I want to be clear about what it did and did not do.
+
+<Columns>
+<Card>
+
+**What I did**
+
+- The thought “store only the timeline” (I came to it myself, staring at the DB)
+- Judging the direction of the architecture (store images or not, how to do GIFs)
+- Deciding whether to keep going, and how
+
+</Card>
+<Card>
+
+**What the agent did**
+
+- Filled gaps in my knowledge (SQLite as a stopgap)
+- Checked the direction (is there something I have not thought of?)
+- Sped up the building (an idea could run the same day)
+
+</Card>
+</Columns>
+
+After these projects, the way I use AI tools is: **the overall direction is mine, and the agent checks, builds and fills blind spots**.
+
+The condition is that you need judgement first, to know whether the direction is right. That judgement grew out of the three messes of the old version.
+
+---
+
+## The new architecture
+
+```mermaid
+flowchart TD
+    subgraph extract["Extraction (runs once)"]
+        YT[YouTube video] --> OCR["Two-stage OCR scan\ncoarse: detect subtitle changes\nfine: find the exact start frame"]
+        OCR --> DB[("SQLite\ntext · seconds · end_seconds · video_path")]
+    end
+
+    subgraph api["API (every request)"]
+        Q["/search?keyword=甦醒"] --> SQL["SQL LIKE query"]
+        SQL --> RES["JSON\nid · text · seconds · video_path"]
+    end
+
+    subgraph gen["Media generation (on demand)"]
+        RES --> FFMPEG{ffmpeg}
+        FFMPEG -->|"/image"| PNG["JPEG bytes\nss={seconds}"]
+        FFMPEG -->|"/gif"| GIF["GIF bytes\nss={s} t={duration}"]
+        PNG --> LRU["LRU cache\nmedia 500 items/1h · search 200 items/5m"]
+        GIF --> LRU
+        LRU --> WEB["Next.js search page\n(shadcn/ui + Tailwind)"]
+    end
+
+    DB --> Q
+```
+
+No media is stored ahead of time. No S3 or Supabase Storage. Keep the video, and let ffmpeg generate whatever is needed on the spot.
+
+---
+
+## The two-stage scan: why not OCR every frame
+
+The box labelled “Two-stage OCR scan” in that diagram is the part of this rewrite I think is most worth telling.
+
+### The cost of going frame by frame
+
+The frame rate can be worked back from the old `subtitles.json`: `frame: 7032` matches `seconds: 293.0`, and 7032 ÷ 293 = **24 fps**.
+
+A 24-minute episode is `24 × 60 × 24 ≈ 34,560` frames. Running EasyOCR on a frame is not free, and almost all of those 34,560 calls are wasted, because **the subtitle does not change on every frame**. A line usually stays on screen for one to several seconds, which is dozens of consecutive frames with identical content. Scanning frame by frame means recognising the same sentence dozens of times.
+
+### The coarse scan: narrow the range by sampling first
+
+So the first stage is not “find subtitles”. It is “find where the subtitle **changed**”. Sampling every 8 frames cuts the OCR calls to `1/8`: about 4,320 per episode.
+
+The cost is precision on the timeline. With a sampling interval of 8 frames, when “it changed here” is detected, the real change point lies up to 7 frames earlier, an error of `7 ÷ 24 ≈ 0.29` seconds. For the purpose of “search a line and jump to that frame”, a 0.29-second offset is visible: you might capture the last frame of the previous line.
+
+That is why a second stage is needed.
+
+### The fine scan: converge inside a known interval
+
+The coarse scan does not give the answer. It gives **an interval that contains the answer**. If sample `n` still shows the old subtitle and sample `n+1` already shows the new one, the change point must lie within those 8 frames. The second stage only has to find the exact start frame inside that small interval.
+
+This is **coarse-to-fine search**: cut the search space down cheaply first, then handle what remains precisely. The same shape appears in many places. Image pyramids in image processing and motion estimation in video encoding both “find the rough position at low resolution, then correct it at high resolution”.
+
+The key is that the two stages have asymmetric costs: the coarse scan is cheap but imprecise, the fine scan is precise but expensive. Confining the expensive one to a tiny interval pushes the total cost down.
+
+<Card>
+
+**Homework I have not finished here**: the sampling interval of `8` was set by feel, not measured. The sound way is to measure the shortest time a subtitle stays on screen first, and the sampling interval must be smaller than that, or whole lines will be missed. I have not gone back to check this.
+
+</Card>
+
+---
+
+## The core of the change in mindset
+
+The old logic: **store everything ahead of time as far as possible, so it is fast later.**
+
+> Store only the minimum raw data, and compute the rest when it is needed.
+
+The difference between the two is not technical ability. It is a different definition of “cost”.
+
+The old version treated compute as the most expensive thing, so it precomputed as much as it could.
+The new version found that storage and complexity are in fact more expensive: you have to keep maintaining it, backing it up, migrating it, and debugging it when it goes wrong.
+
+Put plainly, the whole thing is a **space–time trade-off**. I just did not realise at first that I was making a trade, and thought “store it first” was the only answer.
+
+Interestingly, the same trade appears twice in this post, in opposite directions:
+
+| | What is given up | What is gained |
+|---|---|---|
+| **Two-stage scan** | A little more compute (two passes) | 7/8 fewer OCR runs |
+| **No stored media** | A little more compute (computed every time) | 4 GB saved (156 GB counting GIFs) |
+
+So “trade space for time” is not a rule you can memorise. The real question is: **in my situation, which resource is scarcer?**
+
+For this project, what is scarce is storage and my own maintenance effort, not CPU. The video is only 1.3 GB and does not change, and one machine can run it all. In a different situation, say traffic so heavy that the CPU gives out first, the answer would be reversed.
+
+Generating one screenshot with ffmpeg is on the order of tens of milliseconds. I estimated that number by feel and never measured it properly, so the reasoning below rests on the rough premise that “it is far smaller than one network round trip”, not on an exact value.
+
+Even so, the direction is clear: the syncing, versioning and backup problems that come with maintaining a <MetricChip>4 GB</MetricChip> image folder cost far more than one on-the-spot generation. The former is an ongoing maintenance cost and the latter a one-off compute cost.
+
+Luckily I never built the “move it to the cloud” version.
+
+<Card>
+
+**A measurement is owed here**: to make the paragraph above really true, what is needed is the p50 / p99 of ffmpeg seek + encode at a fixed resolution, the difference between cold and warm starts, and what machine it runs on. I have measured none of these. Until I do, please treat it as a judgement of direction, not a performance conclusion.
+
+</Card>
+
+---
+
+## What it looks like now
+
+The Discord bot was not rewritten in the end. It was replaced entirely.
+
+Instead of keeping a bot alive, I made a web page. Search, screenshots and GIFs all run in the browser, with no Discord account and no need to invite a bot into a server.
+
+What finally grew out of it was **雞狗查圖**, a subtitle screenshot search site written in Next.js.
+
+The stack settled here:
+
+- **Extractor**: Python, EasyOCR, yt-dlp, SQLite
+- **Web**: Next.js, better-sqlite3, ffmpeg, LRU cache, shadcn/ui
+
+Two decisions that came by accident:
+
+**The DB goes straight into version control.** Clone it and you can search, without running OCR first. Screenshots and GIFs appear only once the videos are in place. The boundary is clear.
+
+**Multiple series were not designed in.** The schema was not specially designed for it, but because both the folder structure and the DB are separated by series, adding MyGO!!!!! was just adding a folder.
+
+The Supabase migration never happened. SQLite in the repo is enough for now.
+
+### Why the cache is LRU
+
+The price of “no stored media” is computing on every request, so a cache is a necessary companion to this architecture, not a bonus.
+
+Choosing [LRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_lru) (evict what was used longest ago) over FIFO or LFU has to do with the shape of access on this site:
+
+- **FIFO** looks only at arrival order, not whether something is in use. A popular screenshot being viewed again and again would be evicted just because it arrived early, which is plainly wrong when everyone searches the same few famous lines.
+- **LFU** looks at accumulated counts and is more accurate in the long run, but it reacts slowly when popularity shifts. New lines from a newly aired episode take a long time to catch up with old high scorers, and it needs extra counters.
+- **LRU** needs only an access order, is cheap to implement, and its assumption that “what was viewed recently will be viewed again” happens to fit the access pattern when a line goes viral.
+
+The two caches have different parameters because what they hold costs different amounts:
+
+| Cache | Capacity | TTL | Why |
+|---|---|---|---|
+| media (screenshots / GIFs) | 500 items | 1 hour | Each item is an ffmpeg seek + encode, expensive to redo, worth keeping longer |
+| search (query results) | 200 items | 5 minutes | One SQL `LIKE`, cheap to redo, and keeping it long only takes memory |
+
+The cache key is the set of parameters that decides the output (series + time point + format), so different formats of the same frame do not contaminate each other.
+
+<Card>
+
+**A measurement is owed here too**: the capacity and TTL were both picked off the top of my head, and I have not measured the hit rate. To tune them on evidence, I should look at the curve of hit rate against capacity, and how long users actually wait on a miss.
+
+</Card>
+
+<TaskList tasks='[
+  {"title":"API layer (SQLite → HTTP endpoints + ffmpeg on demand)","completed":true},
+  {"title":"Web UI in place of the Discord bot (Next.js + shadcn/ui)","completed":true},
+  {"title":"LRU cache for GIFs and search results","completed":true},
+  {"title":"Deployed and live","completed":true},
+  {"title":"Supabase migration","completed":false}
+]' />
+
+---
+
+## Deployment: the step I thought would be easiest
+
+### The plan
+
+The plan was: a machine at home runs Docker, with an nginx reverse proxy in front, and Cloudflare Tunnel brings the traffic in. I wrote three scripts first, `setup-nginx.sh`, `setup-gateway.sh` and `update.sh`, to wrap up the steps.
+
+### nginx was not needed at all
+
+Only after starting did I find that the nginx layer was entirely redundant.
+
+The value of nginx is when you have several services needing one entry point, SSL termination, rate limiting, or load balancing. A full lab setup needs it. For a single service with CF Tunnel, `cloudflared` is itself the reverse proxy: it brings traffic in from Cloudflare’s edge straight to the service you name. Nothing is needed in between.
+
+The three scripts and `nginx-gateway.conf` were all deleted.
+
+```yaml
+tunnel:
+  image: cloudflare/cloudflared:latest
+  command: tunnel --no-autoupdate run
+  environment:
+    - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+  depends_on:
+    - web
+```
+
+### The pitfalls
+
+**The wrong service URL in the CF dashboard.**
+
+In the CF dashboard I entered the service as `https://localhost:3000`. Wrong. That `localhost` is the `tunnel` container’s own, not the `web` container next door. It should be `http://web:3000`: services on the same Docker Compose network reach each other by name.
+
+**The token was cut short in the terminal.**
+
+A CF Tunnel token is base64 JSON, in the form `eyJ...`. When I pasted it into the terminal the command was truncated and the leading `e` went missing, leaving `yJ...`. cloudflared kept answering `Provided Tunnel token is not valid`, and only after repeated debugging did I find it was one character short.
+
+**The `.env` key name was broken too.**
+
+The same truncation turned `CLOUDFLARE_TUNNEL_TOKEN` into `UDFLARE_TUNNEL_TOKEN`, missing `CLO`. Docker Compose could not read it, the tunnel got no token, and the errors continued.
+
+**I did not want to expose SSH directly.**
+
+Technically my home network can be reached by SSH from outside, but I did not want that. Opening an inbound port and exposing SSH brings too much trouble. The direction of CF Tunnel (the container connects out to Cloudflare, with nothing inbound) is cleaner: no public SSH port and no firewall rules to manage.
+
+### The result
+
+After three scripts, one nginx config and countless `docker compose down` runs, it went live.
+
+[girls-band-shot.alaner652.com](https://girls-band-shot.alaner652.com)
+
+---
+
+## Only after all this did I understand why Vercel is great
+
+After deploying, I finally understood what Vercel does.
+
+What I did by hand that day: tar the files, scp them over, SSH in, write `.env`, `docker compose up`, set up CF Tunnel, change the dashboard, debug a truncated token. None of that exists on Vercel. Push to main, wait two minutes, live.
+
+The price is that it only runs serverless. No ffmpeg, no persistent storage, no SQLite. So this project cannot use Vercel and has to run on its own.
+
+“Running” and “easy to maintain” are two different things. It runs now, but every update still means SSHing in by hand. What I want to explore next is CI/CD: a push triggers the deploy and I never touch the server. But that is for the next project.
+
+---
+
+## After launch: more pitfalls
+
+### Path traversal
+
+After launch I ran security tests against my own API. SQL injection was all blocked, since `better-sqlite3` parameterised queries protect against it anyway.
+
+But the `series` parameter went into `path.join()` unvalidated, and path traversal worked.
+
+```ts
+if (!available.includes(series)) {
+  return NextResponse.json({ error: "invalid series" }, { status: 400 });
+}
+```
+
+An allowlist check, closed in two lines. What you write yourself, you have to attack yourself.
+
+### UX iterations
+
+Searchable does not mean pleasant to use. After launch I made several rounds of adjustments:
+
+- **16:9 card**: the screenshots are 16:9 anyway, so the card became image only, with the text moved to a hover overlay
+- **Skeleton + fade in**: show a skeleton before the image loads and fade in once it has, with the overlay rendered only after the image loads
+- **400 ms debounce**: calling the API on every keystroke is too crude. 400 is a common value I picked by feel, not tuned to real typing rhythm
+- **Single column on phones**: two columns were too cramped on a phone, so it became one column you scroll like a feed
+
+### PNG is lossless
+
+Frames were always output as PNG, and one 1080p frame is 500 KB to 2 MB. Only then did I work out that [PNG is lossless compression](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types#png_portable_network_graphics): it keeps every pixel, and photo-like content such as anime frames has a great deal of detail the eye cannot see.
+
+After switching to JPEG (`-q:v 3`) the files were about an order of magnitude smaller, and I cannot see a difference in the picture. That “about” is an impression from looking at the sizes of a few files, not a systematic comparison:
+
+```ts
+"-vcodec", "mjpeg", "-q:v", "3"
+```
+
+### Discord embeds need a file extension
+
+Pasting an image URL into Discord gave no preview, and a GIF URL showed only a still image.
+
+Discord’s scraper relies heavily on the file extension to decide the media type. Without `.jpg` it does not recognise an image, and without `.gif` it does not play the animation, even when `Content-Type` is correct.
+
+I added suffix stripping to the routes and had the copy button include the extension. Solved.
+
+### Decoupling
+
+Six routes (a v1 set each for image, gif and search) had almost identical core logic, each copy-pasted. I pulled the shared logic out:
+
+```text
+lib/media.ts   ← getFrameBuffer / getGifBuffer
+lib/search.ts  ← searchSubtitles / validateSeries
+lib/api-key.ts ← requireApiKey
+```
+
+The routes became a thin layer responsible only for HTTP. Changing a format or a cache TTL touches only `lib/`, not six routes.
+
+“Changing one thing means editing six files” is not a normal state, but you only really feel it after going live.
+
+---
+
+## Before and after
+
+Only on reaching this point did I notice that the whole post is about the process and never puts “what it became” side by side:
+
+| | Old | New |
+|---|---|---|
+| Projects | 3 separate repos | 1 |
+| Image storage | ~4 GB of stored PNGs | 0 (ffmpeg generates on the spot) |
+| If GIFs were stored too | An estimated ~156 GB | 0 |
+| Subtitle index | JSON files, read whole and fuzzy-matched | SQLite, SQL `LIKE` queries |
+| Interface | Discord bot (needs an account and an invitation to a server) | A web page, open a browser and use it |
+| Series supported | 1 | 3 (Ave Mujica, MyGO!!!!!, YUME∞MITA) |
+| Deployment | Three terminals opened by hand, hard-coded IP | Docker + Cloudflare Tunnel |
+| Shared logic | Copy-pasted in six routes | Moved to `lib/`, routes only do HTTP |
+
+To be clear: only the **storage** rows in this table are calculated. The rest describe structure. Latency, throughput and cache hit rate, the things that really should be measured, I have not measured at all.
+
+---
+
+## References
+
+- [One full-width bracket kept my deploys quietly dead for a month](/blog/silent-deploy-failure): the follow-up, on how this deployment broke a few months after launch
+- [ffmpeg documentation](https://ffmpeg.org/ffmpeg.html): how `-ss` seeking and `-vcodec mjpeg` behave
+- [EasyOCR](https://github.com/JaidedAI/EasyOCR): subtitle text recognition
+- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3): synchronous SQLite for Node
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp): video download
+- [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/): reaching the outside without opening a port
+- [OWASP: Path Traversal](https://owasp.org/www-community/attacks/Path_Traversal): the one I hit in my own API after launch
+- Live site: [一句一幀](https://girls-band-shot.alaner652.com)

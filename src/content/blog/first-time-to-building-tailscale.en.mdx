@@ -1,0 +1,120 @@
+---
+title: 'Tailscale on OpenWrt: from the pitfalls to a working setup'
+date: '2026-05-03'
+description: 'Technical notes on deploying Tailscale on OpenWrt 23.05.3: fixing the flags, configuring a subnet router and an exit node, and suggested firewall rules.'
+tags: ['networking', 'homelab', 'openwrt', 'tailscale', 'vpn']
+---
+
+Installing Tailscale on OpenWrt 23.05.3 and using it as a subnet router and exit node. The pitfalls come first, then a procedure you can follow as written.
+
+## 1. Pitfalls and reflections
+
+During this deployment I realised that even a developer who is comfortable with the command line has to take extra care with the logic of Tailscale’s flags.
+
+### The error I hit
+
+- **Flags overwrite each other**: when I wanted both `--advertise-routes` and `--advertise-exit-node`, I ran the commands separately and got this error: `Error: changing settings via 'tailscale up' requires mentioning all non-default flags.`
+
+- **Cause**: Tailscale’s `up` command overwrites the previous settings. To change a setting you must list every non-default flag in the same command, or use `--reset`.
+
+### What I took from it
+
+- **Backups matter**: back up the configuration before touching network equipment at home. Then even if you break it you can restore quickly and the whole family does not lose the internet.
+
+- **Checking beats speed**: file paths or sections shown in tutorial videos may change between versions. Before acting, confirm that your software version matches the official documentation.
+
+> Back up first, verify before you touch anything.
+
+---
+
+## 2. Record of what I did
+
+### Environment
+
+- **OS**: OpenWrt 23.05.3
+
+### Installation and first start
+
+First update the package list and install Tailscale:
+
+```bash
+opkg update
+opkg install tailscale
+```
+
+After installation, start the service and enable it at boot:
+
+```bash
+/etc/init.d/tailscale enable
+/etc/init.d/tailscale start
+```
+
+Then authenticate the device by signing in at the URL the terminal prints:
+
+```bash
+tailscale up
+```
+
+### Advanced configuration
+
+To make OpenWrt both the way into the home network (subnet router) and an exit node, run the following (**the flags must be combined**):
+
+```bash
+# Advertise the LAN subnet and the exit node together
+tailscale up --advertise-exit-node --advertise-routes=10.0.0.0/24 --snat-subnet-routes=false
+```
+
+---
+
+## 3. Full setup guide
+
+This is the cleaned-up standard procedure. Run it in order.
+
+### Step 1: connect and install
+
+SSH into OpenWrt and run:
+
+1. `opkg update`
+2. `opkg install tailscale`
+3. `/etc/init.d/tailscale enable`
+4. `/etc/init.d/tailscale start`
+
+<Card>
+
+**Note**: on OpenWrt 22.03, adding `--netfilter-mode=off` at start is recommended to avoid a conflict with the newer nftables.
+
+</Card>
+
+### Step 2: firewall and interface (LuCI)
+
+For traffic to be forwarded properly, create the interface and zone by hand:
+
+1. **Create the interface**:
+   - Name: `tailscale`
+   - Protocol: `Unmanaged`
+   - Device: `tailscale0`
+2. **Firewall zone**:
+   - Input / Output: `ACCEPT`
+   - Masquerading: `ON`
+   - Covered networks: `tailscale`
+   - Forwarding: allow `tailscale` ↔ `LAN` as needed.
+
+### Step 3: advertise
+
+In the terminal:
+
+```bash
+# Advertise the LAN subnet and the exit node
+# 10.0.0.0/24 is my home subnet. Check your own before copying this
+tailscale up --advertise-routes=10.0.0.0/24 --advertise-exit-node --snat-subnet-routes=false
+```
+
+`--advertise-routes` takes **the subnet of your own LAN**. Many tutorials write `192.168.1.0/24`, which is only the most common default. Mine was changed to `10.0.0.0/24` during the debugging in the previous post. With the wrong value the subnet router advertises a route that does not exist: you can connect but reach nothing. Confirm with `ip route` or the interfaces page in LuCI.
+
+Finally, be sure to go to the **Tailscale Admin Console** and approve these routes and the node by hand.
+
+---
+
+## References
+
+- [OpenWrt’s official Tailscale guide](https://openwrt.org/docs/guide-user/services/vpn/tailscale/start?s[]=open&s[]=general)

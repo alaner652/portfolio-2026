@@ -1,0 +1,87 @@
+---
+title: 'The cameras went offline: a debugging session that never proved the root cause'
+date: '2026-04-27'
+description: 'The camera app lost its connection, and every piece of evidence pointed to a subnet conflict and not a broken device. A record of isolating variables, turning a router into a plain access point, and rebuilding the DVR setup on OpenWrt, and why in the end I can only say “presumed”, not “proved”.'
+tags: ['networking', 'homelab', 'openwrt', 'debug']
+---
+
+Yesterday my dad suddenly told me the camera app for the first floor had gone offline. Normally it works as long as the external IP is right and port 80 is open, but my instinct said it was not that simple. After all, I had just changed the OpenWrt dial-up setup at home.
+
+This was not a matter of changing a password. It was a debugging fight to **remove the interference and get the logic straight**.
+
+> Fixed does not mean understood.
+
+---
+
+## 0. Surveying the scene: a messy battlefield
+
+The home network dials out from an industrial PC (OpenWrt) connected to the modem on the third floor, then runs through a switch and one long cable down to the first floor.
+
+- **On the first floor:** a D-Link access point and an Aquila DVR.
+- **The early difficulty:** my dad was on the phone with the friend who installed it, and the two were talking past each other. The friend kept asking whether we had a static IP, but that was nowhere near the core of the problem.
+
+**Technical instinct:** this kind of traditional DVR can only be configured with a screen and a mouse attached, and I suspected the first-floor subnet had long since lost its connection to the third floor.
+
+---
+
+## 1. Debugging: brute force and a sharp eye
+
+### Stage one: get a screen, take back control
+
+I told my dad, “Leave it to me.” Once I had a screen I went straight into the DVR. I meant to update the PPPoE password inside it, and it did nothing at all, which was almost funny. That confirmed what I thought: **do not let the DVR dial out. Let it be an ordinary member of the internal network.**
+
+### Stage two: the sharp-eyed moment
+
+I connected my laptop to the first-floor access point to test and found it could not reach the third-floor gateway, `10.0.0.1`. That meant the access point’s settings were in complete conflict, and this line was not reaching upstairs at all.
+
+To remove variables I used the most brute-force test I could:
+
+1. **Physical bypass:** I plugged the cable coming down from the third-floor switch **straight into the DVR**, and took the troublesome access point away for now.
+2. **Hard-coded static IP:** I switched the DVR to LAN mode and set its IP by hand to `10.0.0.200`, with the gateway at `10.0.0.1`.
+3. **It worked:** I ran back to the computer on the third floor and, hands shaking, typed `10.0.0.200`. The page came up. I was logged in through the web interface.
+
+---
+
+## 2. Final setup: the access point reborn, and port forwarding
+
+With the DVR reachable, what remained was to straighten out the first-floor network and send the picture back to my dad’s phone:
+
+1. **Strip the access point down:** reset the D-Link, change its subnet in the admin page, **turn off DHCP**, and plug the cable into a **LAN** port (not WAN). It is now a perfect “wireless switch”.
+2. **Open the door (port forwarding):** in the OpenWrt admin page on the third floor, map external port 80 to `10.0.0.200` inside.
+
+---
+
+## 3. Checklist: my subnet map
+
+```mermaid
+flowchart TD
+  WAN["Internet / public IP"] -->|PPPoE| OW["OpenWrt 10.0.0.1"]
+  OW["OpenWrt 10.0.0.1"] -->|LAN| SW["Switch"]
+  SW["Switch"] --> AP["AP 10.0.0.2"]
+  SW["Switch"] --> DVR["DVR 10.0.0.200"]
+  AP["AP 10.0.0.2"] -->|Wi-Fi| PHONE["Phone app"]
+```
+
+---
+
+## 4. small R’s technical notes
+
+- **Do not listen to people talking past each other:** when debugging, wrong information from others interferes with your judgement. Trust your laptop and a ping test.
+- **Shrink the target:** when the network acts strangely, unplug the access point and connect straight to the device. Confirm that the line works first, then go back and fix the access point.
+- **A sharp eye is standard equipment:** noticing at once that `10.0.0.1` was unreachable saved me hours of blind guessing.
+- **I did not prove the root cause, I only presumed it:** this is what most deserves review. Only after restoring the access point to factory settings did I realise I had wiped the very configuration that showed what was wrong. All the evidence points to a subnet conflict (the DVR worked when connected directly, and things were stable once the access point became a bridge), but **I kept no screenshot of the settings or routing table at the moment of the conflict**. To really prove it, I should have saved `ip route`, the DHCP leases and the access point’s LAN settings before changing anything. Fixed does not mean understood.
+
+---
+
+## Looking ahead: towards a safer, “invisible” network
+
+It is solved for now, but this is only the first step. I have two goals for improvement:
+
+1. **Bring in Tailscale (VPN):** the current port forwarding is convenient, but exposing port 80 to the internet is a security concern. I plan to add Tailscale to OpenWrt so that when I am out I can hop home as if I were on the internal network.
+2. **Security and convenience together:** close the external port forward and let family members reach the devices by switching on a VPN with one tap. That is the “secure and unnoticed” homelab experience I am after.
+
+**Done.** I was exhausted from running up and down the stairs, but the moment the picture came back on the phone, the satisfaction of putting a mess in order was the best feeling there is.
+
+---
+
+*More to come. The next post will cover [deploying Tailscale in practice](/blog/first-time-to-building-tailscale).*
