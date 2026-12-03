@@ -13,9 +13,9 @@
   --color-border-strong: #0000ff;
   --color-text: #14006e;
   --color-text-body: #2a007a;
-  --color-text-2: #4b0082;
-  --color-text-3: #5b0a91;
-  --color-accent: #e60000;
+  --color-text-2: #2a0060;
+  --color-text-3: #3d0066;
+  --color-accent: #b00000;
   --color-accent-hover: #ff5a00;
   --color-on-accent: #ffff00;
   --color-accent-soft: rgba(255, 0, 0, 0.14);
@@ -24,8 +24,8 @@
   --color-live: #008a00;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
 
-  --text-2xs: 0.72rem;
-  --text-xs: 0.8rem;
+  --text-2xs: 0.85rem;
+  --text-xs: 0.9rem;
   --text-sm: 0.875rem;
   --text-base: 0.95rem;
   --text-lg: 1.18rem;
@@ -39,7 +39,7 @@
   --text-h2: clamp(1.75rem, 3.2vw, 3.5rem);
   --text-h1: clamp(2.25rem, 5vw, 4rem);
 
-  --font-body: 'PMingLiU', '新細明體', 'Songti TC', 'Times New Roman', serif;
+  --font-body: var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand: 'Comic Sans MS', 'Chalkboard SE', 'LXGW WenKai TC', cursive;
 
@@ -435,7 +435,9 @@
 
 @layer base {
   :root:lang(en) {
-    --font-body: 'Times New Roman', 'PMingLiU', 'Songti TC', serif;
+    --font-body:
+      'Latin Quotes', var(--font-noto-tc), 'PingFang TC', 'Microsoft JhengHei', system-ui,
+      sans-serif;
   }
 
   * {
@@ -773,12 +775,20 @@ main figure img {
 * {
   border-radius: 0 !important;
 }
-html {
+h1,
+h2,
+.april-hero,
+.april-page-art {
   -webkit-font-smoothing: none;
-  font-smooth: never;
+}
+main,
+footer {
+  font-weight: 500;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 2px #fff;
 }
 body {
-  -webkit-font-smoothing: none;
   background: linear-gradient(
       120deg,
       #ff9900 0 14%,
@@ -872,5 +882,15 @@ main figure img {
   main a {
     color: inherit;
     text-decoration: none;
+  }
+}
+
+h2 {
+  -webkit-text-stroke: 1px #14006e;
+}
+@media (max-width: 767px) {
+  .april-page-art .april-easy,
+  .april-page-art .april-like {
+    display: none;
   }
 }
