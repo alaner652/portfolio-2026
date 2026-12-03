@@ -849,7 +849,7 @@ main a:visited {
   font-family: 'BiauKai', 'DFKai-SB', 'LXGW WenKai TC', serif;
 }
 .april-hero svg,
-.april-page-art {
+.april-page-art svg {
   filter: url(#april-crunch);
 }
 .april-hero {
@@ -920,4 +920,17 @@ main img[src*='avatar'],
 main img[src*='riding'] {
   filter: saturate(1.9) contrast(1.15) url(#april-photo);
   image-rendering: pixelated;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+@media (max-width: 767px) {
+  h2 {
+    transform: scaleY(1.2);
+    max-width: 100%;
+  }
 }

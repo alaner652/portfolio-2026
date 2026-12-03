@@ -98,14 +98,28 @@ export function Decor() {
     <>
       {art && <PageArt word={art[0]} shout={art[1]} />}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <filter id="april-crunch" colorInterpolationFilters="sRGB">
+        <filter
+          id="april-crunch"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="sRGB"
+        >
           <feComponentTransfer>
             <feFuncR type="discrete" tableValues="0 .33 .66 1" />
             <feFuncG type="discrete" tableValues="0 .33 .66 1" />
             <feFuncB type="discrete" tableValues="0 .33 .66 1" />
           </feComponentTransfer>
         </filter>
-        <filter id="april-photo" colorInterpolationFilters="sRGB">
+        <filter
+          id="april-photo"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="sRGB"
+        >
           <feComponentTransfer>
             <feFuncR type="discrete" tableValues="0 .2 .4 .6 .8 1" />
             <feFuncG type="discrete" tableValues="0 .2 .4 .6 .8 1" />
