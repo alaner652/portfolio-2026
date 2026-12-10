@@ -1,6 +1,7 @@
 import {
   AboutHero,
   Beliefs,
+  Records,
   Riding,
   SkillList,
   Timeline,
@@ -19,6 +20,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <AboutHero />
       <Beliefs />
       <Timeline />
+      <Records />
       <SkillList />
       <Riding />
     </>

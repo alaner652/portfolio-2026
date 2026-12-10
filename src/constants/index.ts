@@ -7,6 +7,7 @@ import type {
   WorkItem,
   EducationItem,
   JourneyEntry,
+  RecordEntry,
   Offer,
   HireService,
   HireStep,
@@ -533,6 +534,31 @@ export const JOURNEY: JourneyEntry[] = [
     detail:
       '電算中心的工作還在做。遊戲這邊不再只寫腳本：和 CubexStudios 做工作室自己的遊戲，也自己發行了 Build The Cat Gunner，企劃、UI、數值平衡、投廣告、上線後看數據都自己來。打工、創業、自學繼續並行。',
     current: true,
+  },
+]
+
+/** 紀錄：可以查證的漏洞通報與獲獎，新的在上面。href 是外部連結或站內路徑。 */
+export const RECORDS: RecordEntry[] = [
+  {
+    date: '2026.11',
+    kind: '獲獎',
+    title: '2026 臺北城市通微服務大黑客松佳作',
+    detail: '城市通安心助手，五人團隊；我負責提案發想、agent 設計和工具串接。',
+    href: '/projects/taipei-codefest',
+  },
+  {
+    date: '2026.04',
+    kind: '漏洞通報',
+    title: 'ZD-2026-00351 校務系統 IDOR',
+    detail: '可以越權讀取其他學生的個資，透過 HITCON ZeroDay 負責任揭露。',
+    href: 'https://zeroday.hitcon.org/vulnerability/ZD-2026-00351',
+  },
+  {
+    date: '2026.04',
+    kind: '漏洞通報',
+    title: 'ZD-2026-00341 校務系統登入頁 Reflected XSS',
+    detail: '登入失敗的錯誤訊息直接回顯帳號欄位，沒有做 HTML escaping。',
+    href: 'https://zeroday.hitcon.org/vulnerability/ZD-2026-00341',
   },
 ]
 

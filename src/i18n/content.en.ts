@@ -292,6 +292,26 @@ export const SKILLS_EN_LABELS = [
 ]
 export const SKILL_ITEMS_EN: Record<string, string> = {}
 
+export const RECORDS_EN: { kind: string; title: string; detail: string }[] = [
+  {
+    kind: 'Award',
+    title: 'Honorable Mention, Taipei CodeFest 2026',
+    detail:
+      'Town Pass Assistant, a team of five; I led the pitch, the agent design and tool integration.',
+  },
+  {
+    kind: 'Disclosure',
+    title: "ZD-2026-00351 IDOR in the school's administration system",
+    detail:
+      "It let anyone read other students' personal data; disclosed responsibly through HITCON ZeroDay.",
+  },
+  {
+    kind: 'Disclosure',
+    title: 'ZD-2026-00341 Reflected XSS on the login page',
+    detail: 'The sign-in error message echoed the account field back without HTML escaping.',
+  },
+]
+
 export const EDUCATION_EN = [
   {
     period: '2023 — 2028 (expected)',

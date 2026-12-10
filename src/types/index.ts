@@ -36,6 +36,15 @@ export interface EducationItem {
   note?: string
 }
 
+/** One line in the about page's records: a disclosed vulnerability or an award. */
+export interface RecordEntry {
+  date: string
+  kind: string
+  title: string
+  detail: string
+  href: string
+}
+
 export interface JourneyEntry {
   period: string
   track: string

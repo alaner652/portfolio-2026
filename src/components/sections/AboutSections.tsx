@@ -5,6 +5,7 @@ import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
 import { YearRail, YearSpot } from '@/components/motion/YearRail'
 import { RidingGallery } from '@/components/sections/RidingGallery'
 import { RIDING_PHOTOS, SITE_CONFIG } from '@/constants'
+import { LLink as Link } from '@/i18n/client'
 import { content } from '@/i18n/content'
 import { t } from '@/i18n/server'
 import { cn } from '@/lib/utils'
@@ -159,6 +160,61 @@ export function Timeline() {
           )
         })}
       </YearRail>
+    </section>
+  )
+}
+
+export function Records() {
+  const d = t().about
+  const { RECORDS } = content()
+  return (
+    <section id="records" className="wrap grid gap-2 pt-10 md:grid-cols-12 md:gap-8 md:pt-24">
+      <h2 className="text-text text-[26px] font-black md:col-span-4 md:text-[40px]">{d.records}</h2>
+      <Reveal as="ul" stagger={itemStagger} className="md:col-span-8">
+        {RECORDS.map((r) => {
+          const external = r.href.startsWith('http')
+          const title = (
+            <>
+              {r.title}
+              {external && <span className="text-text-3"> ↗</span>}
+            </>
+          )
+          const linkClass =
+            'text-text decoration-border-strong hover:decoration-text underline-offset-4 transition-colors hover:underline'
+          return (
+            <RevealItem
+              as="li"
+              key={r.href}
+              className="border-line border-t py-4 md:grid md:grid-cols-[160px_minmax(0,1fr)] md:gap-6 md:py-5"
+            >
+              <div className="text-text-3 font-mono text-[11px] md:pt-1 md:text-[13px]">
+                {r.date} · {r.kind}
+              </div>
+              <div className="mt-1.5 md:mt-0">
+                <h3 className="text-[17px] leading-snug font-black md:text-xl">
+                  {external ? (
+                    <a
+                      href={r.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {title}
+                    </a>
+                  ) : (
+                    <Link href={r.href} className={linkClass}>
+                      {title}
+                    </Link>
+                  )}
+                </h3>
+                <p className="text-text-2 mt-1 text-[15px] leading-[1.8] md:text-base">
+                  {r.detail}
+                </p>
+              </div>
+            </RevealItem>
+          )
+        })}
+      </Reveal>
     </section>
   )
 }

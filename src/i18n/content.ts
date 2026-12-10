@@ -5,6 +5,7 @@ import {
   HIRE,
   JOURNEY,
   OFFERS,
+  RECORDS,
   SKILLS,
   WORK_ITEMS,
 } from '@/constants'
@@ -16,6 +17,7 @@ import {
   HIRE_EN,
   JOURNEY_EN,
   OFFERS_EN,
+  RECORDS_EN,
   SKILL_ITEMS_EN,
   SKILLS_EN_LABELS,
   WORK_EN,
@@ -31,6 +33,7 @@ const ZH = {
   ABOUT_WORDS,
   SKILLS,
   EDUCATION,
+  RECORDS,
 }
 
 const EN: typeof ZH = {
@@ -53,6 +56,7 @@ const EN: typeof ZH = {
     items: g.items.map((x) => SKILL_ITEMS_EN[x] ?? x),
   })),
   EDUCATION: EDUCATION_EN,
+  RECORDS: RECORDS.map((r, i) => ({ ...r, ...(RECORDS_EN[i] ?? {}) })),
 }
 
 export function content(locale: Locale = getLocale()) {
