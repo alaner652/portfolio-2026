@@ -86,7 +86,6 @@ function SkillsTile() {
 }
 
 function GithubTile({ data }: { data: Contributions | null }) {
-  const d = t().home
   const pad = data ? new Date(data.days[0].date).getUTCDay() : 0
 
   return (
@@ -107,11 +106,6 @@ function GithubTile({ data }: { data: Contributions | null }) {
       )}
       <div className="text-text-3 text-2xs mt-5 flex items-center font-mono tracking-[0.18em] uppercase">
         GitHub
-        {data && (
-          <span className="ml-3 tracking-[0.04em] normal-case">
-            {d.contributions(data.total.toLocaleString('en-US'))}
-          </span>
-        )}
         <ArrowUpRight
           size={22}
           strokeWidth={1.5}

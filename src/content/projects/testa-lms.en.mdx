@@ -2,7 +2,7 @@
 
 [Testa](/projects/testa) is an online exam system for admission exams; Testa LMS branched off from it and grew into a school's online learning platform: teachers post materials, set assignments, open discussions and run exams inside a course, students sign in with their school account, and scores collect in one gradebook. The exam went from being the product to being one activity in a course; even the admission exam is just an exam in a course under the admissions office.
 
-I built all of it alone: the web app, the backend, the deployment, and a phone app for students. Three constraints explain most of the decisions below:
+I built all of it alone: the web app, the backend, the deployment, and an experimental phone app for students (so far walked screen by screen in a browser, never run on a phone). Three constraints explain most of the decisions below:
 
 - **The people who will run it are not engineers.** School staff have to handle backups, restores and settings from a document, without signing in to the server to edit files.
 - **The school's existing systems must not change.** Accounts, courses and rosters live in the school's own database, which is old, shared by every system, and read-only to me.
@@ -37,13 +37,7 @@ Where Redis would have gone, a local table with a sync time is the cache; backgr
 
 <Decision chose="Removing features that were already built" over="Keeping whatever exists" lang="en">
 
-Once the platform took shape I went back and deleted: standalone exam units, the site-wide exam list, the staff home, the members page, emergency access, batch accounts. The admission exam kept only the three things that really differ: the roster file, the login slips and the candidate sign-in page; the rest is shared with any course exam. In a system one person maintains, every extra path is one more thing to test, document and explain at handover.
-
-</Decision>
-
-<Decision chose="AI off by default, data replaced by codes before it leaves, a model that can only read" over="Handing the model whatever is on the page" lang="en">
-
-The assistant can answer "which students should I talk to", but that touches grades and absences. So the model reaches data only through a set of read-only tools, and the tools replace names and student numbers with codes before returning anything; it cannot post an announcement or change a score, only draft text. Each use leaves one line: who, which kinds of data, how many seconds; not the question and not the answer. If the school does not turn it on, it does not exist.
+Once the platform took shape I went back and deleted: standalone exam units, the site-wide exam list, the staff home, the members page, emergency access, batch accounts. The admission exam kept only the three things that really differ: the roster file, the login slips and the candidate sign-in page; the rest is shared with any course exam. Later the AI features and the students' school-record pages, both finished, went too, to keep it a plain course platform. In a system one person maintains, every extra path is one more thing to test, document and explain at handover.
 
 </Decision>
 
@@ -95,7 +89,7 @@ It is not in use yet. Everything that can be checked in development has been che
 
 **A rehearsed restore.** A backup restored into an empty database; the restore backs up the current data first and is refused during an exam or for a dump from another schema version.
 
-**Automated tests.** 180 backend integration tests on a real PostgreSQL, plus a suite that walks every page in a real browser as a teacher, a student and a candidate.
+**Automated tests.** Backend integration tests on a real PostgreSQL, run by CI on every push, plus a suite that walks every page in a real browser as a teacher, a student and a candidate.
 
 What is left can only be checked on site: the real host, the school's network and proxy, and how fast the school's database actually answers.
 

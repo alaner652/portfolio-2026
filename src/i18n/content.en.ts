@@ -13,7 +13,7 @@ export const WORK_EN: Record<
     title: 'Testa LMS',
     status: 'Awaiting rollout',
     result:
-      'An online learning platform for a school: courses, assignments, grades and exams in one place, plus a phone app for students. Held 10,000 people at once with a laptop as the server, restore rehearsed, not yet in use.',
+      'An online learning platform for a school: courses, assignments, grades and exams in one place. Held 10,000 people at once with a laptop as the server, restore rehearsed, not yet in use.',
     description:
       'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one host, with all data in PostgreSQL and daily backups; no Redis, no message queue, and responses still take 0.2 s with 6,000 people at once.',
   },
@@ -32,9 +32,10 @@ export const WORK_EN: Record<
   },
   'tpcu-mcp': {
     status: 'Open source',
-    result: 'Agora-AI, rethought: no backend, just an MCP server.',
+    result:
+      'Ask "what classes do I have this week" or "how many periods did I miss last month" inside an AI chat, instead of clicking through the school system page by page.',
     description:
-      'Wraps the school system (timetable, attendance, grades, leave requests, work-study clock-ins) into 18 MCP tools, so MCP-capable AI apps like Claude Code and Claude Desktop can query and act straight from the chat. stdio transport, no extra backend; credentials stay in memory and never touch disk. Tools with side effects carry destructiveHint and ask the user first. Page flows and parsing rules carried over from Agora-AI, rewritten in TypeScript as a standalone project.',
+      'The third version of one idea: first Easy TPCU, which charted absences and posted them to Discord; then Agora-AI, with a backend of its own; and finally an MCP server, once it turned out no backend was needed. Wraps the school system (timetable, attendance, grades, leave requests, work-study clock-ins) into MCP tools, so MCP-capable AI apps like Claude Code and Claude Desktop can query and act straight from the chat. stdio transport, no extra backend; credentials stay in memory and never touch disk. Tools with side effects carry destructiveHint and ask the user first. Page flows and parsing rules carried over from Agora-AI, rewritten in TypeScript as a standalone project.',
   },
   'taipei-codefest': {
     title: 'Town Pass Assistant',
@@ -42,7 +43,7 @@ export const WORK_EN: Record<
     result:
       'Town Pass has so many services that most people struggle to find their way, let alone people with disabilities or older residents; so we built more than an agent and made the service usable. Honorable Mention, Taipei CodeFest 2026.',
     description:
-      'An accessible assistant inside Town Pass: say a sentence or tap a suggestion to find accessible toilets or parking, or head to a Town Pass service with the details it already knows; nothing opens until the user confirms, and nothing is submitted for them. Beyond the agent we added accessibility itself: screen-reader support, larger text, haptic and voice feedback. The model runs on the phone, so conversations never reach the cloud. My first hackathon, team of five; I handled the pitch, the agent design and tool integration, starting from the MVP and wrapping Town Pass services and open data into 16 read-only tools.',
+      'An accessible assistant inside Town Pass: say a sentence or tap a suggestion to find accessible toilets or parking, or head to a Town Pass service with the details it already knows; nothing opens until the user confirms, and nothing is submitted for them. Beyond the agent we added accessibility itself: screen-reader support, larger text, haptic and voice feedback. The model runs on the phone, so conversations never reach the cloud. My first hackathon, team of five; I handled the pitch, the agent design and tool integration, starting from the MVP and wrapping Town Pass services and open data into read-only tools.',
     highlights: [
       'I wrote the MVP: Town Pass services wrapped as read-only MCP tools and hooked up to Claude to prove the idea; once it worked, I switched to direct function calls so it could run in the browser and on the phone.',
       'After talking with a mentor we changed how services are connected, to lower the cost of maintaining them: every service and open dataset is a read-only tool, and timeouts, caching and format checks go through one loading layer.',
@@ -58,13 +59,13 @@ export const WORK_EN: Record<
   },
   'girls-band-shot': {
     status: 'Live',
-    result: 'Three separate old projects merged into one and moved to the web.',
+    result: 'Type a line of dialogue and get the screenshot or GIF of that moment.',
     description:
       'Type a line, find the frame. Merged three separate old projects into one web app; screenshots and GIFs are now generated on demand with ffmpeg plus an LRU cache.',
   },
   order: {
-    status: 'Open source',
-    result: 'Orders run on a state machine, with SSE for live progress.',
+    status: 'Paused',
+    result: 'Customers scan a code and order through LINE; the owner gets the order on LINE at once.',
     description:
       'Scan a QR code, log in with LINE, order; each order pushes a Flex Message to the owner. Orders are modeled as a state machine with SSE for progress, and menu snapshots are stored so later menu edits never alter past orders.',
   },
@@ -76,13 +77,13 @@ export const WORK_EN: Record<
   },
   'agora-ai': {
     status: 'Paused',
-    result: 'An undocumented school API, reverse engineered into 10 agent tools.',
+    result: 'An undocumented school system, connected to a chat: just ask "what classes do I have this week".',
     description:
-      'Reverse engineered the undocumented school API and wrapped it into 10 agent tools, so you can just ask "what classes do I have this week". Deployed on a VM provided by the school. Paused for now while I rethink the scope.',
+      'Reverse engineered the undocumented school API and wrapped it into agent tools, so you can just ask "what classes do I have this week". Deployed on a VM provided by the school. Paused; the same idea was later rebuilt as TPCU MCP.',
   },
   'easy-tpcu': {
     status: 'Retired',
-    result: 'A by-product of analyzing the school system; later the starting point of Agora-AI.',
+    result: 'Logs into the school system every day, charts the absences and posts them to Discord.',
     description:
       'Logs into the school system, pulls attendance, charts it and posts to Discord. A by-product of analyzing the school system that later became the starting point of Agora-AI.',
   },
@@ -99,12 +100,6 @@ export const WORK_EN: Record<
     description:
       'Semantic restaurant recommendations. I still think the idea works, but the architecture couldn\'t hold and the backend died long ago. The first time I understood that "it runs" and "it holds up" are two different things.',
   },
-  'osu-map-manager': {
-    status: 'Open source',
-    result: 'Packaged as an exe so friends can run it without installing Python.',
-    description:
-      'A beatmap manager I wrote purely for myself, packaged as an exe so friends can run it without installing Python.',
-  },
   soullike: {
     status: 'Playable prototype',
     result:
@@ -114,7 +109,7 @@ export const WORK_EN: Record<
   },
   'cooking-game': {
     status: 'Client work',
-    result: 'A complete set of game systems and interaction logic in Luau.',
+    result: 'A cooking game built for a client in my freelance years; what remains is the demo video from then.',
     description:
       'A cooking-themed Roblox game built during my freelance years, with game systems and interaction logic in Luau. The video is the demo from back then.',
   },

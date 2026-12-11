@@ -15,7 +15,7 @@ Three constraints:
 ```mermaid
 flowchart LR
     U[User<br/>voice · tap] --> A[Assistant<br/>on-device model]
-    A --> T[16 read-only tools<br/>timeouts · cache · format checks]
+    A --> T[Read-only tools<br/>timeouts · cache · format checks]
     T --> S[Town Pass services]
     T --> O[Open data]
     A -->|only after confirming| L[Service page link]

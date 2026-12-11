@@ -267,7 +267,7 @@ export const WORK_ITEMS: WorkItem[] = [
     featured: true,
     title: 'Testa LMS',
     result:
-      '替學校做的線上學習平台，課程、作業、成績和考試在同一個地方，另有學生用的手機 App。筆電當伺服器壓到一萬人同時使用沒有壞，完成復原演練，還沒正式啟用。',
+      '替學校做的線上學習平台，課程、作業、成績和考試在同一個地方。筆電當伺服器壓到一萬人同時使用沒有壞，完成復原演練，還沒正式啟用。',
     description:
       '老師在課程裡放教材、出作業、開討論、辦考試；學生用學校帳號登入，交作業、作答、看成績。名單和課程每天從學校資料庫唯讀同步，學校的系統停了，課程照常能用。考試的計時、交卷、批改只在伺服器做，送給學生的試卷不含答案；選擇與填空自動批改，申論題由一到多位老師匿名評分。整套用 Docker Compose 跑在一台主機上，資料都在 PostgreSQL，每天備份；沒有 Redis、沒有訊息佇列，6,000 人同時使用時回應還在 0.2 秒。',
     metrics: ['Java', 'Spring Boot', 'Vue', 'PostgreSQL', 'Docker'],
@@ -302,7 +302,7 @@ export const WORK_ITEMS: WorkItem[] = [
     result:
       '城市通服務太多，一般人都難下手，身障者和長者更難；所以不只做 agent，也讓整個服務用得了。2026 臺北城市通微服務大黑客松佳作。',
     description:
-      '城市通裡的無障礙助理：說一句話或點一下，就能找到無障礙廁所、身障車位，或帶著已知的資料前往台北通服務，確認後才前往、不代為送出。agent 之外也補上無障礙：螢幕閱讀器讀得到、字級可放大、震動與語音回饋。模型在手機本機執行，對話不送雲端。第一次參加，五人團隊；我負責提案發想、agent 設計和工具串接，從 MVP 做起，把台北通服務和開放資料包成 16 支唯讀工具。',
+      '城市通裡的無障礙助理：說一句話或點一下，就能找到無障礙廁所、身障車位，或帶著已知的資料前往台北通服務，確認後才前往、不代為送出。agent 之外也補上無障礙：螢幕閱讀器讀得到、字級可放大、震動與語音回饋。模型在手機本機執行，對話不送雲端。第一次參加，五人團隊；我負責提案發想、agent 設計和工具串接，從 MVP 做起，把台北通服務和開放資料包成唯讀工具。',
     highlights: [
       'MVP 是我先寫的：把台北通服務包成唯讀 MCP 工具、接上 Claude，先把構想跑起來；驗證可行後改成直接函式呼叫，才能在瀏覽器和手機上跑。',
       '跟業師討論後調整串接方式，降低後續維護門檻：服務和開放資料一律包成唯讀工具，逾時、快取、格式驗證交給同一層讀取處理。',
@@ -342,9 +342,9 @@ export const WORK_ITEMS: WorkItem[] = [
     category: 'AI',
     slug: 'tpcu-mcp',
     title: 'TPCU MCP',
-    result: 'Agora-AI 的範圍重新想過一次：不做後端，做成 MCP server。',
+    result: '在 AI 對話裡直接問「我這週有什麼課」「上個月缺了幾節」，不用再進校務系統一頁一頁點。',
     description:
-      '把校務系統的課表、缺曠、成績、請假、工讀考勤包成 18 個 MCP 工具，Claude Code、Claude Desktop 這類支援 MCP 的 AI 應用可以直接在對話裡查和操作。stdio transport、零額外後端；帳密只在記憶體，不落地。有副作用的工具帶 destructiveHint，要先向使用者確認。頁面流程和解析規則延用 Agora-AI，用 TypeScript 重寫成獨立專案。',
+      '同一件事做到第三版：先是把缺勤畫成圖推到 Discord 的 Easy TPCU，再是有自己後端的 Agora-AI，最後發現不需要後端，做成 MCP server。把校務系統的課表、缺曠、成績、請假、工讀考勤包成 MCP 工具，Claude Code、Claude Desktop 這類支援 MCP 的 AI 應用可以直接在對話裡查和操作。stdio transport、零額外後端；帳密只在記憶體，不落地。有副作用的工具帶 destructiveHint，要先向使用者確認。頁面流程和解析規則延用 Agora-AI，用 TypeScript 重寫成獨立專案。',
     metrics: ['TypeScript', 'MCP', 'Vitest'],
     link: 'https://github.com/alaner652/tpcu-mcp',
     preview: '/shots/works/tpcu-mcp/cover.jpg',
@@ -355,27 +355,13 @@ export const WORK_ITEMS: WorkItem[] = [
     category: 'Web',
     slug: 'girls-band-shot',
     title: '一句一幀',
-    result: '三個各做各的舊專案，併成一套搬到網頁上。',
+    result: '輸入一句台詞，找到那一幕的截圖或 GIF。',
     description:
       '輸入台詞，找到那個畫面。把三個各做各的舊專案併成一套並搬到網頁上，截圖和 GIF 改成用 ffmpeg 即時生成加 LRU cache。',
     metrics: ['Next.js', 'EasyOCR', 'ffmpeg'],
     link: 'https://girls-band-shot.alaner652.com',
     preview: '/shots/works/girls-band-shot/cover.jpg',
     gallery: ['/shots/works/girls-band-shot/more-1.jpg'],
-  },
-  {
-    status: '開源',
-    tone: 'open',
-    category: 'Web',
-    slug: 'order',
-    title: '早餐店點餐系統',
-    result: '訂單用狀態機管理、SSE 即時同步進度。',
-    description:
-      '掃碼用 LINE 登入點餐，下單推 Flex Message 給店主。訂單用狀態機管、SSE 同步進度，並存菜單快照，之後改菜單不會動到歷史訂單。',
-    metrics: ['Next.js', 'SQLite', 'Drizzle ORM', 'LINE Messaging API'],
-    link: 'https://github.com/alaner652/order',
-    preview: '/shots/works/order/cover.png',
-    card: true,
   },
   {
     status: '可遊玩的原型',
@@ -412,12 +398,26 @@ export const WORK_ITEMS: WorkItem[] = [
     category: 'AI',
     slug: 'agora-ai',
     title: 'Agora-AI',
-    result: '沒有文件的校務 API，逆向成 10 個 agent 工具。',
+    result: '把沒有文件的校務系統接上對話：直接問「我這週有什麼課」。',
     description:
-      '把沒有文件的校務 API 逆向出來，包成 10 個 agent 工具，使用者可以直接問「我這週有什麼課」。部署在校方提供的 VM 上。目前暫停，想重新想清楚範圍。',
+      '把沒有文件的校務 API 逆向出來，包成 agent 工具，使用者可以直接問「我這週有什麼課」。部署在校方提供的 VM 上。目前暫停；同一個想法後來用 TPCU MCP 重做了一次。',
     metrics: ['FastAPI', 'Next.js', 'Docker'],
     link: 'https://github.com/alaner652/Agora-AI',
     preview: '/shots/works/agora-ai/cover.png',
+    card: true,
+  },
+  {
+    status: '已暫停',
+    tone: 'idle',
+    category: 'Web',
+    slug: 'order',
+    title: '早餐店點餐系統',
+    result: '客人掃碼用 LINE 點餐，店主的 LINE 馬上收到訂單。',
+    description:
+      '掃碼用 LINE 登入點餐，下單推 Flex Message 給店主。訂單用狀態機管、SSE 同步進度，並存菜單快照，之後改菜單不會動到歷史訂單。',
+    metrics: ['Next.js', 'SQLite', 'Drizzle ORM', 'LINE Messaging API'],
+    link: 'https://github.com/alaner652/order',
+    preview: '/shots/works/order/cover.png',
     card: true,
   },
   {
@@ -426,7 +426,7 @@ export const WORK_ITEMS: WorkItem[] = [
     category: '遊戲',
     slug: 'cooking-game',
     title: 'Cooking Game',
-    result: '用 Luau 做出整套遊戲系統與互動邏輯。',
+    result: '接案時期替客戶做的料理遊戲，留下來的是當時的展示影片。',
     description:
       '接案期間在 Roblox 上開發的料理主題遊戲，用 Luau 實作遊戲系統與互動邏輯。影片是當時的展示。',
     metrics: ['Luau', 'Roblox Studio'],
@@ -453,10 +453,10 @@ export const WORK_ITEMS: WorkItem[] = [
     category: '工具',
     slug: 'easy-tpcu',
     title: 'Easy TPCU',
-    result: '分析校務系統的副產品，後來變成 Agora-AI 的起點。',
+    result: '每天自動登入校務系統抓缺勤，畫成圖推到 Discord。',
     description:
       '自動登入校務系統抓缺勤、畫成圖推到 Discord。分析校務系統的副產品，後來變成 Agora-AI 的起點。',
-    link: 'https://github.com/alaner652/tpcu-absence-notifier',
+    link: 'https://github.com/alaner652/easy-tpcu',
     preview: '/shots/works/easy-tpcu/cover.png',
     card: true,
   },
@@ -601,6 +601,7 @@ export const SKILLS: SkillGroup[] = [
   {
     label: '後端與服務',
     items: [
+      'Spring Boot',
       'FastAPI',
       'Next.js API Routes',
       'Drizzle ORM',

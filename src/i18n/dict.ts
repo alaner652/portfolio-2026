@@ -36,10 +36,10 @@ export const zh = {
     accent: 'Builder',
     cta: '看作品 →',
     cta2: '談合作',
-    tagline: '設計可靠的系統，把產品做出來，把複雜的問題變成能用的解法。',
+    tagline:
+      '替學校設計並交付資訊系統：教室借用系統已上線，線上學習平台等啟用。也在電算中心做授權範圍內的資安。',
     offDuty: '工作之外',
     skills: '會的東西',
-    contributions: (n: string) => `最近一年 ${n} 次貢獻`,
     bentoLabel: '工作之外、技能、GitHub',
     work: '精選作品',
     allWork: (n: number) => `全部 ${n} 個 →`,
@@ -215,10 +215,9 @@ export const en: Dict = {
     cta: 'Explore my work →',
     cta2: "Let's collaborate",
     tagline:
-      'Designing reliable systems, building meaningful products, and turning complex problems into practical solutions.',
+      'I design and deliver information systems for a school: a lab-booking system that is live and a learning platform awaiting rollout. I also do authorized security work at its computing center.',
     offDuty: 'Off duty',
     skills: 'Skills',
-    contributions: (n) => `${n} contributions in the last year`,
     bentoLabel: 'Off duty, skills, GitHub',
     work: 'Selected work',
     allWork: (n) => `All ${n} →`,
@@ -314,7 +313,7 @@ export const en: Dict = {
     location: 'Taipei · GMT+8',
     signature: '— small R',
     description:
-      'Wu Chen-Chi — systems engineer focused on delivery, security and integration.',
+      'Wu Chen-Chi — software engineer focused on delivery, security and integration.',
   },
   hire: {
     title: 'Hire',
@@ -351,7 +350,7 @@ export const en: Dict = {
   site: {
     title: zh.site.title,
     description:
-      'small R (alaner652), a systems engineer in Taipei. Designs and delivers information systems that organizations actually run on, and does authorized security work and internal automation at a university computing center.',
+      'small R (alaner652), a software engineer in Taipei. Designs and delivers information systems that organizations actually run on, and does authorized security work and internal automation at a university computing center.',
   },
 }
 
