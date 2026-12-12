@@ -59,9 +59,9 @@ export const WORK_EN: Record<
   },
   'girls-band-shot': {
     status: 'Live',
-    result: 'Type a line of dialogue and get the screenshot or GIF of that moment.',
+    result: 'A gallery of girls-band anime dialogue: browse episode by episode, or type a line to find that moment and save it as a screenshot or GIF.',
     description:
-      'Type a line, find the frame. Merged three separate old projects into one web app; screenshots and GIFs are now generated on demand with ffmpeg plus an LRU cache.',
+      'Every line of dialogue is a picture. Browse by series and episode, or type a line to jump straight to the frame and save it as an image or a GIF. It began as a single search page and became a gallery: each series and episode has its own address, the whole episode\'s lines are in the page as it arrives, a shared link shows a frame from that episode, and search engines can read it. Screenshots and GIFs are cut on demand with ffmpeg and cached; the keyless API is rate limited per visitor address. Built solo, with AI assistance.',
   },
   order: {
     status: 'Paused',

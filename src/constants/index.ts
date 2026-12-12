@@ -355,9 +355,9 @@ export const WORK_ITEMS: WorkItem[] = [
     category: 'Web',
     slug: 'girls-band-shot',
     title: '一句一幀',
-    result: '輸入一句台詞，找到那一幕的截圖或 GIF。',
+    result: '少女樂隊動畫的台詞圖庫：一集一集翻，或打一句台詞找到那一幕，存成截圖或 GIF。',
     description:
-      '輸入台詞，找到那個畫面。把三個各做各的舊專案併成一套並搬到網頁上，截圖和 GIF 改成用 ffmpeg 即時生成加 LRU cache。',
+      '每一句台詞都是一張圖。可以照作品和集數翻，也可以打一句台詞直接找到那個畫面，存成圖片或 GIF 當梗圖用。原本是一個搜尋頁，後來改成圖庫：作品和每一集有自己的網址，整集台詞直接寫在頁面裡，貼連結會帶出那一集的圖，搜尋引擎也讀得到。截圖和 GIF 用 ffmpeg 即時生成加快取，沒有金鑰的 API 按來源位址限流。一人開發、AI 輔助。',
     metrics: ['Next.js', 'EasyOCR', 'ffmpeg'],
     link: 'https://girls-band-shot.alaner652.com',
     preview: '/shots/works/girls-band-shot/cover.jpg',
