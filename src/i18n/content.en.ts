@@ -67,7 +67,7 @@ export const WORK_EN: Record<
     status: 'Paused',
     result: 'Customers scan a code and order through LINE; the owner gets the order on LINE at once.',
     description:
-      'Scan a QR code, log in with LINE, order; each order pushes a Flex Message to the owner. Orders are modeled as a state machine with SSE for progress, and menu snapshots are stored so later menu edits never alter past orders.',
+      'Customers scan the QR code on the table, log in with LINE and order: items, options, eat in or take away. The owner gets the order on LINE at once and moves it through accepted, preparing and ready in the admin page, and the customer\'s screen follows. Orders are modeled as a state machine with SSE for progress, and each order keeps a snapshot of names and prices, so later menu edits never alter past orders. Still waiting for a shop willing to try it.',
   },
   'alaner652-portfolio': {
     status: 'Live',
@@ -79,13 +79,13 @@ export const WORK_EN: Record<
     status: 'Paused',
     result: 'An undocumented school system, connected to a chat: just ask "what classes do I have this week".',
     description:
-      'Reverse engineered the undocumented school API and wrapped it into agent tools, so you can just ask "what classes do I have this week". Deployed on a VM provided by the school. Paused; the same idea was later rebuilt as TPCU MCP.',
+      'Reverse engineered the undocumented school API and wrapped it into agent tools. Timetable, absences, grades and leave requests sit on one screen, and the assistant beside them answers "what classes do I have this week"; anything that changes data is confirmed before it runs. Deployed on a VM provided by the school. Frozen, with no new features; the same idea was later rebuilt as TPCU MCP.',
   },
   'easy-tpcu': {
     status: 'Retired',
     result: 'Logs into the school system every day, charts the absences and posts them to Discord.',
     description:
-      'Logs into the school system, pulls attendance, charts it and posts to Discord. A by-product of analyzing the school system that later became the starting point of Agora-AI.',
+      'Logs into the school system, looks up absences and leave for a range of dates, parses the table it returns, draws a chart and a period table, and posts them to Discord with a summary. A by-product of analyzing the school system that later became the starting point of Agora-AI.',
   },
   'ave-mujica-bot': {
     status: 'Retired',
@@ -98,7 +98,7 @@ export const WORK_EN: Record<
     result:
       'The architecture couldn\'t hold and the backend died, but I learned that "it runs" and "it holds up" are two different things.',
     description:
-      'Semantic restaurant recommendations. I still think the idea works, but the architecture couldn\'t hold and the backend died long ago. The first time I understood that "it runs" and "it holds up" are two different things.',
+      'Say what you feel like eating in one sentence; it finds restaurants near you and a model picks a few and says why. I still think the idea works, but the architecture couldn\'t hold, the backend died long ago, and the model and APIs it relied on have expired. The first time I understood that "it runs" and "it holds up" are two different things.',
   },
   soullike: {
     status: 'Playable prototype',

@@ -335,6 +335,7 @@ export const WORK_ITEMS: WorkItem[] = [
     metrics: ['Luau', 'Roblox Studio'],
     link: 'https://www.roblox.com/games/104411764341408',
     preview: '/shots/works/build-the-cat-gunner/cover.png',
+    gallery: [1, 2].map((n) => `/shots/works/build-the-cat-gunner/more-${n}.png`),
   },
   {
     status: '開源',
@@ -400,11 +401,11 @@ export const WORK_ITEMS: WorkItem[] = [
     title: 'Agora-AI',
     result: '把沒有文件的校務系統接上對話：直接問「我這週有什麼課」。',
     description:
-      '把沒有文件的校務 API 逆向出來，包成 agent 工具，使用者可以直接問「我這週有什麼課」。部署在校方提供的 VM 上。目前暫停；同一個想法後來用 TPCU MCP 重做了一次。',
+      '把沒有文件的校務 API 逆向出來，包成 agent 工具。課表、缺曠、成績、假單在同一個畫面，旁邊的助理可以直接問「我這週有什麼課」；會改動資料的操作一定先確認才執行。部署在校方提供的 VM 上。目前凍結，不再加功能；同一個想法後來用 TPCU MCP 重做了一次。',
     metrics: ['FastAPI', 'Next.js', 'Docker'],
     link: 'https://github.com/alaner652/Agora-AI',
-    preview: '/shots/works/agora-ai/cover.png',
-    card: true,
+    preview: '/shots/works/agora-ai/cover.jpg',
+    gallery: ['/shots/works/agora-ai/more-1.jpg'],
   },
   {
     status: '已暫停',
@@ -414,11 +415,11 @@ export const WORK_ITEMS: WorkItem[] = [
     title: '早餐店點餐系統',
     result: '客人掃碼用 LINE 點餐，店主的 LINE 馬上收到訂單。',
     description:
-      '掃碼用 LINE 登入點餐，下單推 Flex Message 給店主。訂單用狀態機管、SSE 同步進度，並存菜單快照，之後改菜單不會動到歷史訂單。',
+      '客人掃桌上的 QR Code、用 LINE 登入就能點餐：選品項和配料、內用或外帶。下單後店主的 LINE 馬上收到訂單，在後台按接單、製作中、可取餐，客人的畫面跟著變。訂單用狀態機管、SSE 同步進度，並存下品名和價格的快照，之後改菜單不會動到歷史訂單。還在等一間願意試用的店。',
     metrics: ['Next.js', 'SQLite', 'Drizzle ORM', 'LINE Messaging API'],
     link: 'https://github.com/alaner652/order',
-    preview: '/shots/works/order/cover.png',
-    card: true,
+    preview: '/shots/works/order/cover.jpg',
+    gallery: ['/shots/works/order/more-1.jpg'],
   },
   {
     status: '接案作品',
@@ -441,11 +442,10 @@ export const WORK_ITEMS: WorkItem[] = [
     title: 'Foodie AI',
     result: '架構撐不住、後端掛了，但學到「跑得起來」和「撐得住」是兩件事。',
     description:
-      '語意餐廳推薦。想法我現在還是覺得可以，但架構撐不住，後端早就掛了。第一次搞懂「跑得起來」和「撐得住」是兩件事。',
+      '用一句話說想吃什麼，它依你的位置找附近的餐廳，再由模型挑出幾間並說明理由。想法我現在還是覺得可以，但架構撐不住，後端早就掛了，依賴的模型和 API 也都過期。第一次搞懂「跑得起來」和「撐得住」是兩件事。',
     link: 'https://github.com/alaner652/FoodieAI',
     demo: 'https://www.youtube.com/watch?v=780-adKzw94',
-    preview: '/shots/works/foodie-ai/cover.png',
-    card: true,
+    preview: '/shots/works/foodie-ai/cover.jpg',
   },
   {
     status: '已停用',
@@ -455,7 +455,7 @@ export const WORK_ITEMS: WorkItem[] = [
     title: 'Easy TPCU',
     result: '每天自動登入校務系統抓缺勤，畫成圖推到 Discord。',
     description:
-      '自動登入校務系統抓缺勤、畫成圖推到 Discord。分析校務系統的副產品，後來變成 Agora-AI 的起點。',
+      '自動登入校務系統，查指定日期區間的缺曠和請假，解析回傳的表格，畫成統計圖和節次表，連同摘要推到 Discord。分析校務系統的副產品，後來變成 Agora-AI 的起點。',
     link: 'https://github.com/alaner652/easy-tpcu',
     preview: '/shots/works/easy-tpcu/cover.png',
     card: true,

@@ -1,0 +1,93 @@
+---
+title: 'I turned a search page into a gallery, then found search engines could not read any of it'
+date: '2026-12-12'
+description: 'Girls Band Shot used to be one search box. This time I turned it into a gallery you can page through episode by episode, and only then found that, to a search engine, the whole site was one title and zero lines of dialogue. This is how the addresses, the page content and the rules for crawlers were filled in, one rate limit I set wrong, and a way to switch versions without pushing or touching the old site.'
+tags: ['nextjs', 'seo', 'rate-limiting', 'deployment', 'docker']
+---
+
+[Girls Band Shot](https://girls-band-shot.alaner652.com) used to be one search box: type a line of dialogue, find that frame. After using it for a while I noticed that what I did more often was "page through some episode", not remember a particular line. So this time I repositioned it: it is a gallery, and looking up a picture is an extra.
+
+Only after the interface was done did I go back and look at what the site looked like to a search engine. The answer was: almost nothing.
+
+Most of the implementation was done together with AI. I decided the direction, looked at the screen, and said what was wrong.
+
+## From a search page to a gallery
+
+The new structure has three levels: series, episodes, frames.
+
+- The home page is the covers of the series.
+- Inside a series are the covers of its episodes, each saying how many frames it has.
+- Inside an episode is every line of that episode, in order of time.
+
+Search is still there, but it became "search where you are": on the home page it looks through every series, inside an episode only through that episode.
+
+## What a search engine saw
+
+I fetched the page source with `curl` instead of looking in a browser, because the source is what a crawler gets.
+
+- **The whole site had one title.** The home page, an episode, a search result: the same `<title>`.
+- **The dialogue was not in the HTML.** The page for searching "一輩子" had 38 results, but in the source those three characters appeared 3 times, all in the search box and its settings. The results were asked from the API after the browser loaded.
+- **No `robots.txt`, no `sitemap.xml`.** Both were 404.
+- **A pasted link showed no picture.** The page declared a large image card and gave no image.
+- **Every place was a query parameter**, like `/?s=mygo&ep=01`.
+
+A site whose content is over twenty thousand lines of dialogue was handing search engines zero of them.
+
+## The five things I filled in
+
+### 1. A place needs an address of its own
+
+A series is `/mygo`, an episode is `/mygo/1`. The old parameter addresses, and the even older `/search?keyword=`, redirect permanently to the new place, so old links out in the world do not break.
+
+Moving around inside the site still does not reload: `history.pushState` changes the address and the front end changes the screen. The buttons for series and episodes became real `<a href>`s; an ordinary click is caught and handled by the front end, and a Cmd-click is the browser's own new tab. A crawler sees ordinary links.
+
+### 2. A whole episode's dialogue arrives with the page
+
+An episode's page looks up the whole episode on the server and writes it into the HTML. Episode 1 of MyGO!!!!! is 402 lines, and the page is about 890 KB before compression. The front end uses what it was given and does not call the API again.
+
+### 3. Every page has its own title, description and picture
+
+An episode's title is "MyGO!!!!! 第 1 集台詞截圖、梗圖", its description carries the first three lines of the episode, and the picture for sharing is the episode's cover. Every page also has an `<h1>` and one line of explanation, written for someone arriving from a search engine who does not know what this site is.
+
+### 4. Tell crawlers what to take and what to leave
+
+- `sitemap.xml` lists the home page, the series and every episode.
+- Search result pages with `?q=` ask not to be indexed. There are endless search terms, and each one is a thin page.
+- A series whose subtitles have not been proofread also asks not to be indexed and stays out of the sitemap. Nothing is gained by having typos indexed.
+- `robots.txt` blocks `/api/` but leaves `/api/image/` open. Having pictures indexed is exactly what a gallery wants; every GIF costs ffmpeg several seconds, and I do not want crawlers touching those.
+
+### 5. A rate limit on the API that needs no key
+
+The API that needs a key already had an hourly limit, but the one the pages themselves use had none at all. If crawlers are being invited, that hole has to be closed: searches, pictures and GIFs are each counted per visitor address, and past the minute's limit the answer is 429.
+
+## The number I set wrong
+
+I first set the limit for pictures at 240 a minute. The reasoning: someone looking at frames one by one in the viewer cannot look at more than 240 full pictures in a minute.
+
+In testing I simulated one visitor scrolling through the thumbnails of a whole episode, and 63 of 280 came back broken.
+
+The cause was the thumbnails. The small pictures in the list did not come straight from `/api/image`; they went through Next.js image optimisation, which, on receiving a request, turns around and asks `/api/image` for the full picture and shrinks it. I had assumed that this "turning around" was the server asking itself and carried no visitor address, so it would not be counted. In fact it passes the visitor's address along, so every thumbnail was counted against that visitor, and scrolling one episode went over the limit.
+
+With the limit changed to 900 a minute, the same test loaded all 386 pictures.
+
+This limit stops a script taking dozens of pictures a second and does not stop a crawler that goes slowly. As long as pictures are cut when the request comes in, that problem remains; the real fix is to cut the pictures ahead of time, which I have not done yet.
+
+## Switching versions: no push, old site untouched
+
+The new version was still on a prototype branch, and I did not want to merge it into the main line just to try it. What I did:
+
+1. Copy the new version's code and data into another folder on the server and build it as another container.
+2. Run it on another port first and check it from the local network.
+3. Stop the old site's container, and have the new container join the same Docker network under the same alias, `web`.
+
+The tunnel to the outside (cloudflared) is configured to go to `http://web:3000`; it only knows the name. Someone else answers to the name, the tunnel is not touched, and the interruption is about ten seconds. The old container is only stopped; going back means stopping the new one and starting the old one again.
+
+There was one small incident: building the image failed twice in a row, once with a DNS timeout and once with a TLS handshake timeout, both failing to reach Docker Hub. At that moment 6.5 GB of video was being uploaded to the same machine. After the upload finished, the build went through.
+
+## Not done yet
+
+- **An address for every line.** When someone searches for half a line, the best place to land is that line's own page. But that is over twenty thousand pages, each with a picture cut on request, and the pictures need to be cut ahead of time before I dare open that.
+- **Cutting pictures ahead of time.** Both of the things above are stuck here.
+- **The new version is not in the main line.** What runs live right now is files copied straight from the prototype branch, and it should not stay that way for long.
+
+Whether any of this works will only be known once search engines have actually come by. All I can say for certain now is that there is finally something for them to read.
