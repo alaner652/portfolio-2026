@@ -59,9 +59,9 @@ export const WORK_EN: Record<
   },
   'girls-band-shot': {
     status: 'Live',
-    result: 'A gallery of girls-band anime dialogue: browse episode by episode, or type a line to find that moment and save it as a screenshot or GIF.',
+    result: 'A gallery of girls-band anime dialogue: browse five series episode by episode, or type a line to find that moment and save it as a screenshot or GIF.',
     description:
-      'Every line of dialogue is a picture. Browse by series and episode, or type a line to jump straight to the frame and save it as an image or a GIF. It began as a single search page and became a gallery: each series and episode has its own address, the whole episode\'s lines are in the page as it arrives, a shared link shows a frame from that episode, and search engines can read it. Screenshots and GIFs are cut on demand with ffmpeg and cached; the keyless API is rate limited per visitor address. Built solo, with AI assistance.',
+      'Every line of dialogue is a picture. Browse by series and episode, or type a line to jump straight to the frame and save it as an image or a GIF, or copy the picture\'s address to paste elsewhere. It began as a single search page and became a gallery: each series and episode has its own address, the whole episode\'s lines are in the page as it arrives, a shared link shows a frame from that episode, and search engines can read it. The lines are read off the subtitles in the video: first find, frame by frame, when each line appears and leaves, then recognise the text. Thumbnails are cut ahead of time and the server only hands out files; full frames and GIFs are cut with ffmpeg when someone asks. There is a keyless API, rate limited per visitor address. It runs on one VM with 2 cores and 3 GB, and held 80 pages and 400 searches a second under load without an error. Built solo, with AI assistance.',
   },
   order: {
     status: 'Paused',
