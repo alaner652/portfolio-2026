@@ -7,7 +7,7 @@ export const WORK_EN: Record<
     result:
       'A computer-lab booking system for a school, running on its own server, without changing a line of the school’s existing systems.',
     description:
-      'Staff sign in with their school account, see each computer lab’s week (scheduled classes and periods already booked), request periods, and an administrator approves. Timetables and roles are read from the school database, read-only; requests and the audit log live in LabSlot’s own SQLite. Frontend and backend ship as one jar, deployed with Docker on the school’s Ubuntu server. Every choice started with one question: will this hold up when nobody is watching it?',
+      'Staff sign in with their school account, see each computer lab’s week (scheduled classes and periods already booked), request periods, and an administrator approves. Timetables and roles are read from the school database, read-only; requests and the audit log live in LabSlot’s own SQLite. Frontend and backend ship as one jar, deployed with Docker on the school’s Ubuntu server.',
   },
   'testa-lms': {
     title: 'Testa LMS',
@@ -15,14 +15,14 @@ export const WORK_EN: Record<
     result:
       'An online learning platform for a school: courses, assignments, grades and exams in one place. Held 10,000 people at once with a laptop as the server, restore rehearsed, not yet in use.',
     description:
-      'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync read-only from the school database every day, so courses keep working when the school’s systems are down. Exam timing, submission and grading happen only on the server, and papers sent to students never contain answers; choice and fill-in questions grade themselves, and essays are graded anonymously by one or more teachers. Everything runs with Docker Compose on one host, with all data in PostgreSQL and daily backups; no Redis, no message queue, and responses still take 0.2 s with 6,000 people at once.',
+      'Teachers post materials, set assignments, open discussions and run exams inside a course; students sign in with their school account to submit work, sit exams and see grades. Rosters and courses sync from the school database every day, so courses keep working when the school’s systems are down. It all runs on one host, with no Redis and no message queue, and responses still take 0.2 s with 6,000 people at once.',
   },
   testa: {
     status: 'Open source',
     result:
       'An open-source online exam system: verified on production images with 300 candidates at once and a full exam with no Internet. The exams in Testa LMS come from here.',
     description:
-      'Teachers write questions, an exam officer schedules the exam and prints login slips, and candidates sit it in a computer lab with a candidate number and login code. Choice and fill-in questions grade themselves; essays are graded anonymously by one or more teachers. Timing, submission and grading happen only on the server, and papers sent to candidates never contain answers. Everything runs on one host and works with or without the Internet; an optional AI import turns old papers into questions with a small local model, keeping only the answers the paper itself holds.',
+      'Teachers write questions, an exam officer schedules the exam and prints login slips, and candidates sit it in a computer lab with a candidate number and login code. Choice and fill-in questions grade themselves and essays are graded anonymously by one or more teachers; timing, submission and grading happen only on the server, and papers sent to candidates never contain answers. It works with or without the Internet.',
   },
   'build-the-cat-gunner': {
     status: 'Live',
@@ -35,7 +35,7 @@ export const WORK_EN: Record<
     result:
       'Ask "what classes do I have this week" or "how many periods did I miss last month" inside an AI chat, instead of clicking through the school system page by page.',
     description:
-      'The third version of one idea: first Easy TPCU, which charted absences and posted them to Discord; then Agora-AI, with a backend of its own; and finally an MCP server, once it turned out no backend was needed. Wraps the school system (timetable, attendance, grades, leave requests, work-study clock-ins) into MCP tools, so MCP-capable AI apps like Claude Code and Claude Desktop can query and act straight from the chat. stdio transport, no extra backend; credentials stay in memory and never touch disk. Tools with side effects carry destructiveHint and ask the user first. Page flows and parsing rules carried over from Agora-AI, rewritten in TypeScript as a standalone project.',
+      'Wraps the school system (timetable, attendance, grades, leave requests, work-study clock-ins) into MCP tools, so AI apps like Claude Code and Claude Desktop can query and act straight from the chat. Credentials stay in memory and never touch disk, and tools that change data ask the user first. It is the third version of one idea: the first two were Easy TPCU, which posted charts to Discord, and Agora-AI, with a backend of its own, until it turned out no backend was needed.',
   },
   'taipei-codefest': {
     title: 'Town Pass Assistant',
@@ -43,25 +43,13 @@ export const WORK_EN: Record<
     result:
       'Town Pass has so many services that most people struggle to find their way, let alone people with disabilities or older residents; so we built more than an agent and made the service usable. Honorable Mention, Taipei CodeFest 2026.',
     description:
-      'An accessible assistant inside Town Pass: say a sentence or tap a suggestion to find accessible toilets or parking, or head to a Town Pass service with the details it already knows; nothing opens until the user confirms, and nothing is submitted for them. Beyond the agent we added accessibility itself: screen-reader support, larger text, haptic and voice feedback. The model runs on the phone, so conversations never reach the cloud. My first hackathon, team of five; I handled the pitch, the agent design and tool integration, starting from the MVP and wrapping Town Pass services and open data into read-only tools.',
-    highlights: [
-      'I wrote the MVP: Town Pass services wrapped as read-only MCP tools and hooked up to Claude to prove the idea; once it worked, I switched to direct function calls so it could run in the browser and on the phone.',
-      'After talking with a mentor we changed how services are connected, to lower the cost of maintaining them: every service and open dataset is a read-only tool, and timeouts, caching and format checks go through one loading layer.',
-      'The model never touches URLs or location: URLs come only from a list in the code, and coordinates are used in the browser just for distance.',
-      'Read-only by design: queries show directly, other actions wait for the user to confirm, and pages that submit, pay or show personal data are links only.',
-      'Proposed a shared service tool registry, where a model on the host parses pages or API docs into tools step by step, so new services need no hand wiring. The team refactored in that direction and a teammate built it.',
-    ],
-    lessons: [
-      'Teamwork is a skill of its own. I used to build alone end to end; this time much of the effort went into aligning and merging.',
-      'AI speeds things up but widens gaps in understanding: without low-level experience it is hard to tell a right answer from one that merely runs.',
-      'Building it is far from shipping it: Android only, some services still on demo data, and an architecture that feels patched together.',
-    ],
+      'An accessible assistant inside Town Pass: say a sentence or tap a suggestion to find accessible toilets or parking, or head to the right service; nothing opens until the user confirms, and nothing is submitted for them. The model runs on the phone, so conversations never reach the cloud. My first hackathon, team of five; I handled the pitch, the agent design and tool integration.',
   },
   'girls-band-shot': {
     status: 'Live',
     result: 'A gallery of girls-band anime dialogue: browse five series episode by episode, or type a line to find that moment and save it as a screenshot or GIF.',
     description:
-      'Every line of dialogue is a picture. Browse by series and episode, or type a line to jump straight to the frame and save it as an image or a GIF, or copy the picture\'s address to paste elsewhere. The line need not be remembered exactly: a character that only sounds the same, one or two that are off, or a sentence the subtitles split in two will still find it. It began as a single search page and became a gallery: each series and episode has its own address, the whole episode\'s lines are in the page as it arrives, a shared link shows a frame from that episode, and search engines can read it. The lines are read off the subtitles in the video: first find, frame by frame, when each line appears and leaves, then recognise the text. Thumbnails are cut ahead of time and the server only hands out files; full frames and GIFs are cut with ffmpeg when someone asks. There is a keyless API, rate limited per visitor address. It runs on one VM with 2 cores and 3 GB, and held 80 pages and 400 searches a second under load without an error. Built solo, with AI assistance.',
+      'Every line of dialogue is a picture. Browse by series and episode, or type a line to find the frame and save it as an image or a GIF; the line need not be exact, and a character that only sounds the same or one or two that are off will still find it. The lines are read off the subtitles in the video. It runs on one VM at home. Built solo, with AI assistance.',
   },
   homelab: {
     status: 'Live',
@@ -75,30 +63,6 @@ export const WORK_EN: Record<
     description:
       'Customers scan the QR code on the table, log in with LINE and order: items, options, eat in or take away. The owner gets the order on LINE at once and moves it through accepted, preparing and ready in the admin page, and the customer\'s screen follows. Orders are modeled as a state machine with SSE for progress, and each order keeps a snapshot of names and prices, so later menu edits never alter past orders. Still waiting for a shop willing to try it.',
   },
-  'alaner652-portfolio': {
-    status: 'Live',
-    result: "The site you're looking at: designed first, then built page by page from the mockups.",
-    description:
-      'This site itself. Next.js App Router, Tailwind CSS v4, posts in MDX. The design was settled on a canvas first (dark, few cards, one layout idea per page), then implemented from the mockups. Projects, experience and skills live in a single data file that the home, about and resume pages all read from.',
-  },
-  'agora-ai': {
-    status: 'Paused',
-    result: 'An undocumented school system, connected to a chat: just ask "what classes do I have this week".',
-    description:
-      'Reverse engineered the undocumented school API and wrapped it into agent tools. Timetable, absences, grades and leave requests sit on one screen, and the assistant beside them answers "what classes do I have this week"; anything that changes data is confirmed before it runs. Deployed on a VM provided by the school. Frozen, with no new features; the same idea was later rebuilt as TPCU MCP.',
-  },
-  'easy-tpcu': {
-    status: 'Retired',
-    result: 'Logs into the school system every day, charts the absences and posts them to Discord.',
-    description:
-      'Logs into the school system, looks up absences and leave for a range of dates, parses the table it returns, draws a chart and a period table, and posts them to Discord with a summary. A by-product of analyzing the school system that later became the starting point of Agora-AI.',
-  },
-  'ave-mujica-bot': {
-    status: 'Retired',
-    result: 'The first thing I made that people actually used.',
-    description:
-      'OCR turns subtitles into a JSON index frame by frame, and a Discord bot looks up screenshots. The first thing I made that people actually used; 一句一幀 has since taken over.',
-  },
   'foodie-ai': {
     status: 'Offline',
     result:
@@ -111,7 +75,7 @@ export const WORK_EN: Record<
     result:
       'A soulslike boss fight you can play start to finish: combos, blocks, executions, and an enemy that reads your moves.',
     description:
-      'A soulslike action game on Roblox that tries to recreate how Souls combat feels as closely as possible; a lot of the time went into studying what each game in the series does and how its numbers work. Five-hit light combo, heavy attack, block, roll i-frames, backstabs and executions; the enemy has a posture bar and staggers when it breaks. Hit timing comes from keyframe markers on the animations, not hand-typed numbers. The enemy notices you by sight, hearing and line of sight, and delays its swings to break your rhythm. Player and enemy share one data-driven state machine, and damage, i-frame and hyper-armor windows are all computed on the server. A faithful recreation is still a long way off: some moves don’t even have animations to build them with yet. Solo, AI-assisted.',
+      'A soulslike action game on Roblox that tries to recreate how Souls combat feels. Combos, heavy attacks, blocks, roll i-frames, backstabs and executions; the enemy has a posture bar and delays its swings to break your rhythm. Hit timing comes from keyframe markers on the animations, and damage and i-frame windows are computed on the server. A faithful recreation is still a long way off. Solo, AI-assisted.',
   },
   'cooking-game': {
     status: 'Client work',
@@ -162,7 +126,7 @@ export const JOURNEY_EN: { track: string; title: string; detail: string }[] = [
     track: 'Systems',
     title: 'Building systems for the school',
     detail:
-      'Between April and June I found vulnerabilities in the school system and reported them through HITCON ZeroDay; the computing center brought me in for authorized security work and internal automation. Then I built two systems for the school: LabSlot, a computer-lab booking system, is live on campus; Testa LMS, an online learning platform, is deployed on the school’s VM. It was the first time something I built was what an organization uses every day, and the questions became accounts, permissions, backups and handover.',
+      'Between April and June I found vulnerabilities in the school system and reported them through HITCON ZeroDay; the computing center brought me in. Then I built LabSlot and Testa LMS for the school. It was the first time something I built was what an organization uses every day, and the questions became accounts, permissions, backups and handover.',
   },
   {
     track: 'Now',
@@ -189,7 +153,7 @@ export const OFFERS_EN: { verb: string; label: string; description: string }[] =
     verb: 'Integrate',
     label: 'Systems integration',
     description:
-      'Work out an undocumented existing system and connect to it without touching it. LabSlot and Testa LMS only read the school database, read-only; not a line of the school’s own systems changed.',
+      'Work out an undocumented existing system and connect to it without touching it. Both systems built for the school only read its database and never write to it.',
   },
 ]
 

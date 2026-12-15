@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url'
 const OUT_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'shots', 'works')
 
 const TARGETS = [
-  { slug: 'agora-ai', kind: 'github', repo: 'alaner652/Agora-AI' },
   { slug: 'order', kind: 'github', repo: 'alaner652/order' },
   {
     slug: 'girls-band-shot',
@@ -16,15 +15,6 @@ const TARGETS = [
     url: 'https://gsc.alaner652.com',
     pages: [{ path: '/search', type: { selector: 'input', text: '祥子' } }],
   },
-  {
-    slug: 'alaner652-portfolio',
-    kind: 'site',
-    url: 'https://alaner652.com',
-    localUrl: process.env.SHOTS_LOCAL_URL ?? 'http://localhost:3000',
-    pages: ['/about', '/projects', '/blog', '/resume', '/hire'],
-  },
-  { slug: 'easy-tpcu', kind: 'github', repo: 'alaner652/tpcu-absence-notifier' },
-  { slug: 'ave-mujica-bot', kind: 'youtube', videoId: '2rXTrJ6X4a8' },
   { slug: 'foodie-ai', kind: 'github', repo: 'alaner652/FoodieAI' },
   { slug: 'osu-map-manager', kind: 'github', repo: 'alaner652/osu_map_manager' },
   { slug: 'cooking-game', kind: 'youtube', videoId: 'gYcwkoDgL_g' },
