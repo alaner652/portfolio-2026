@@ -320,6 +320,7 @@ export const WORK_ITEMS: WorkItem[] = [
     preview: '/shots/works/taipei-codefest/cover-2.jpg',
     gallery: [
       '/shots/works/taipei-codefest/more-1.jpg',
+      '/shots/works/taipei-codefest/award.jpg',
       '/shots/works/taipei-codefest/certificate.jpg',
     ],
   },
