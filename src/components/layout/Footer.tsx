@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation'
 
 import { CopyButton } from '@/components/common/CopyButton'
+import { CopyText } from '@/components/common/CopyText'
 import { Clock } from '@/components/layout/Clock'
 import { Reveal } from '@/components/motion/Reveal'
 import { SITE_CONFIG } from '@/constants'
@@ -16,15 +17,21 @@ const SOCIALS: [string, string | undefined][] = [
 ]
 
 function Discord({ className }: { className: string }) {
+  const d = useDict().footer
+  if (!SITE_CONFIG.discord) return null
   return (
-    <a
-      href={SITE_CONFIG.discord}
-      target="_blank"
-      rel="noopener noreferrer"
+    <CopyText
+      text={SITE_CONFIG.discord}
+      liveText={d.discordCopiedLive}
       className={`em inline-block ${className}`}
+      done={
+        <>
+          Discord<span className="text-accent"> {d.discordCopied}</span>
+        </>
+      }
     >
-      Discord<span className="text-accent"> ↗</span>
-    </a>
+      Discord<span className="text-accent"> {SITE_CONFIG.discord}</span>
+    </CopyText>
   )
 }
 

@@ -21,7 +21,7 @@ export const SITE_CONFIG: SiteConfig = {
   github: 'https://github.com/alaner652',
   instagram: 'https://www.instagram.com/alaner652/',
   threads: 'https://www.threads.com/@alaner652',
-  discord: 'https://discord.gg/mSaA4yB3',
+  discord: 'alaner652',
   email: 'hhgg12661@gmail.com',
   avatar: '/avatar-plush.jpg',
   heroPhoto: undefined,
@@ -359,11 +359,22 @@ export const WORK_ITEMS: WorkItem[] = [
     title: '一句一幀',
     result: '少女樂隊動畫的台詞圖庫：五部作品一集一集翻，或打一句台詞找到那一幕，存成截圖或 GIF。',
     description:
-      '每一句台詞都是一張圖。可以照作品和集數翻，也可以打一句台詞直接找到那個畫面，存成圖片或 GIF 當梗圖用，或複製圖片網址貼出去。原本是一個搜尋頁，後來改成圖庫：作品和每一集有自己的網址，整集台詞直接寫在頁面裡，貼連結會帶出那一集的圖，搜尋引擎也讀得到。台詞是從畫面上的字幕讀出來的：先逐幀找出每一句出現和消失的時間，再辨識文字。縮圖事先切好，伺服器只送檔案；原圖和 GIF 有人要才用 ffmpeg 現切。另有一組不用金鑰的 API，按來源位址限流。跑在一台 2 核 3 GB 的 VM 上，壓測到每秒 80 頁、400 次搜尋沒有出錯。一人開發、AI 輔助。',
+      '每一句台詞都是一張圖。可以照作品和集數翻，也可以打一句台詞直接找到那個畫面，存成圖片或 GIF 當梗圖用，或複製圖片網址貼出去。台詞不用記得一字不差：同音字、差一兩個字，或一句話被字幕切成兩句，都找得到。原本是一個搜尋頁，後來改成圖庫：作品和每一集有自己的網址，整集台詞直接寫在頁面裡，貼連結會帶出那一集的圖，搜尋引擎也讀得到。台詞是從畫面上的字幕讀出來的：先逐幀找出每一句出現和消失的時間，再辨識文字。縮圖事先切好，伺服器只送檔案；原圖和 GIF 有人要才用 ffmpeg 現切。另有一組不用金鑰的 API，按來源位址限流。跑在一台 2 核 3 GB 的 VM 上，壓測到每秒 80 頁、400 次搜尋沒有出錯。一人開發、AI 輔助。',
     metrics: ['Next.js', 'SQLite', 'ffmpeg', 'Docker'],
-    link: 'https://girls-band-shot.alaner652.com',
+    link: 'https://gsc.alaner652.com',
     preview: '/shots/works/girls-band-shot/cover.jpg',
     gallery: [1, 2, 3, 4].map((n) => `/shots/works/girls-band-shot/more-${n}.jpg`),
+  },
+  {
+    status: '運作中',
+    tone: 'live',
+    category: '工具',
+    slug: 'homelab',
+    title: 'Homelab',
+    result: '家裡的路由器和一台 Proxmox 主機：一句一幀就跑在上面，對外只走 Cloudflare Tunnel。',
+    description:
+      '退役的迷你電腦裝 OpenWrt 當路由器，一台主機用 Proxmox 開虛擬機，一句一幀、Home Assistant 和監控都跑在上面。DNS 由 AdGuard 接管，Uptime Kuma 監看服務並把告警送到 Discord，每天自動備份、巡檢一次。網站對外只走 Cloudflare Tunnel，自己從外面進來走 Tailscale。設備和每一次變更都記在一份清冊裡。',
+    metrics: ['Proxmox', 'OpenWrt', 'Docker', 'Cloudflare Tunnel', 'Tailscale'],
   },
   {
     status: '可遊玩的原型',

@@ -13,7 +13,7 @@ const TARGETS = [
   {
     slug: 'girls-band-shot',
     kind: 'site',
-    url: 'https://girls-band-shot.alaner652.com',
+    url: 'https://gsc.alaner652.com',
     pages: [{ path: '/search', type: { selector: 'input', text: '祥子' } }],
   },
   {

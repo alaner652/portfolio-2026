@@ -61,7 +61,13 @@ export const WORK_EN: Record<
     status: 'Live',
     result: 'A gallery of girls-band anime dialogue: browse five series episode by episode, or type a line to find that moment and save it as a screenshot or GIF.',
     description:
-      'Every line of dialogue is a picture. Browse by series and episode, or type a line to jump straight to the frame and save it as an image or a GIF, or copy the picture\'s address to paste elsewhere. It began as a single search page and became a gallery: each series and episode has its own address, the whole episode\'s lines are in the page as it arrives, a shared link shows a frame from that episode, and search engines can read it. The lines are read off the subtitles in the video: first find, frame by frame, when each line appears and leaves, then recognise the text. Thumbnails are cut ahead of time and the server only hands out files; full frames and GIFs are cut with ffmpeg when someone asks. There is a keyless API, rate limited per visitor address. It runs on one VM with 2 cores and 3 GB, and held 80 pages and 400 searches a second under load without an error. Built solo, with AI assistance.',
+      'Every line of dialogue is a picture. Browse by series and episode, or type a line to jump straight to the frame and save it as an image or a GIF, or copy the picture\'s address to paste elsewhere. The line need not be remembered exactly: a character that only sounds the same, one or two that are off, or a sentence the subtitles split in two will still find it. It began as a single search page and became a gallery: each series and episode has its own address, the whole episode\'s lines are in the page as it arrives, a shared link shows a frame from that episode, and search engines can read it. The lines are read off the subtitles in the video: first find, frame by frame, when each line appears and leaves, then recognise the text. Thumbnails are cut ahead of time and the server only hands out files; full frames and GIFs are cut with ffmpeg when someone asks. There is a keyless API, rate limited per visitor address. It runs on one VM with 2 cores and 3 GB, and held 80 pages and 400 searches a second under load without an error. Built solo, with AI assistance.',
+  },
+  homelab: {
+    status: 'Live',
+    result: 'The router at home and one Proxmox host: Girls Band Shot runs on it and reaches the outside only through Cloudflare Tunnel.',
+    description:
+      'A retired mini PC runs OpenWrt as the router, and one host runs Proxmox with virtual machines for Girls Band Shot, Home Assistant and monitoring. AdGuard handles DNS, Uptime Kuma watches the services and sends alerts to Discord, and a backup and a check run every day. The site reaches the outside only through Cloudflare Tunnel, and I come in from outside over Tailscale. Every device and every change is written down in one inventory.',
   },
   order: {
     status: 'Paused',

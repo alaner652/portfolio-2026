@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { CopyText } from '@/components/common/CopyText'
 import { WorkRows } from '@/components/home/WorkRows'
 import { Accordion } from '@/components/motion/Accordion'
 import { Reveal, RevealItem, itemStagger } from '@/components/motion/Reveal'
@@ -58,14 +59,14 @@ export function HireHero() {
         className="mt-5 flex flex-col gap-6 md:mt-10 md:flex-row md:items-end md:justify-between md:gap-10"
       >
         <p className="text-text-2 max-w-[30em] text-base leading-[1.8] md:text-xl">{HIRE.lead}</p>
-        <a
-          href={SITE_CONFIG.discord}
-          target="_blank"
-          rel="noopener noreferrer"
+        <CopyText
+          text={SITE_CONFIG.discord ?? ''}
+          done={d.ctaDone}
+          liveText={d.ctaLive}
           className={cn(BUTTON_PRIMARY, 'shrink-0 justify-center')}
         >
           {d.cta}
-        </a>
+        </CopyText>
       </RevealItem>
     </Reveal>
   )
@@ -347,14 +348,14 @@ export function EndCta() {
             {d.endText}
           </p>
         </div>
-        <a
-          href={SITE_CONFIG.discord}
-          target="_blank"
-          rel="noopener noreferrer"
+        <CopyText
+          text={SITE_CONFIG.discord ?? ''}
+          done={d.ctaDone}
+          liveText={d.ctaLive}
           className={cn(BUTTON_PRIMARY, 'shrink-0 justify-center')}
         >
           {d.cta}
-        </a>
+        </CopyText>
       </Reveal>
     </section>
   )

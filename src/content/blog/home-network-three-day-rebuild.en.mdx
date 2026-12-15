@@ -1,21 +1,15 @@
 ---
 title: 'Three days rebuilding the home network: one power cut, one firewall rule, and a few lessons from working with AI'
 date: '2026-12-15'
-description: 'Six months ago I wrote "stable is a win". This time I spent three days going through the home network from the start: an inventory of every device, a dead access point replaced, monitoring and backups added. Along the way the whole house failed to get an IP after a power cut, Wi-Fi dropped to 50 Mbps, and a day of installing too much was undone the day after. Root causes, wrong turns, and the rules I work by now.'
+description: 'Six months ago I wrote "stable is a win". This time I spent three days going through the home network, and along the way the whole house failed to get an IP after a power cut, Wi-Fi dropped to 50 Mbps, and a day of installing too much was undone the day after. The root causes of those three, and the mistakes that come with letting AI agents do the work.'
 tags: ['networking', 'homelab', 'openwrt', 'proxmox', 'review']
 ---
 
 The [review](/blog/home-network-45days-review) from six months ago ended with "stable is a win", and its to-do list said to add monitoring and alerts. I never did, until this month, and then it took three days.
 
-Most of the commands in those three days were run by AI agents. I decided what to do, stayed to watch the result, and said what was wrong. So half of this post is about networking, and half is about what goes wrong when you work this way.
+In those three days a dead access point was replaced, and monitoring, alerts and a daily backup were added. [Girls Band Shot](https://gsc.alaner652.com) runs on the host at home, so trouble here is more than the family losing its internet.
 
----
-
-## What the three days were
-
-- **Day one**: an inventory of every device at home, one scheme for SSH aliases and keys; monitoring and Discord alerts; a daily Proxmox backup, plus a check that runs once a day.
-- **Day two**: the cable of one access point had failed, so it was retired and replaced. After a power cut the whole house could not get an IP, and the cause turned out to be the firewall. AdGuard took over DNS. In the afternoon I installed Home Assistant, connected the TV and the cameras, and identified the unknown devices on the list one by one. In the evening, why Wi-Fi was slow.
-- **Day three**: a Home Assistant dashboard, the Wi-Fi setting broken the day before put back, a virtual machine's disk enlarged, and Proxmox's update source corrected.
+Most of the commands were run by AI agents. I decided what to do, stayed to watch the result, and said what was wrong. This post keeps to three things that went wrong, and the mistakes that come with working this way.
 
 ---
 
@@ -30,8 +24,6 @@ The real clue was what the failures had in common: **every device that depended 
 The cause was in the firewall. The lan zone only accepted packets whose source was in `10.0.0.0/24`. That sounds reasonable, but the first DHCP request from a device that has no address yet comes from `0.0.0.0`, which belongs to no subnet, so it was dropped.
 
 The rule had been there for a while without trouble, because **renewing a lease and getting one for the first time take different paths**. A device that already has an address only renews, and the renewal carries that address, so it passes the firewall. The problem only shows when everything restarts together.
-
-The power cut exposed one more problem of the same kind: AdGuard failed to start at boot, because the IPv6 address it binds to did not exist yet at that moment. A boot-order problem like this passes every test you run on an ordinary day.
 
 **What I learned:** look at what the failures share before suspecting hardware. And a problem that only appears when everything restarts is only fixed once you have actually simulated the restart.
 
@@ -61,45 +53,19 @@ On day two I had an agent install Grafana, Prometheus and Vaultwarden, and build
 
 The reason is simple: this house has a handful of machines, and Uptime Kuma plus one check a day is enough. Every extra service has to be updated and backed up and can break, and nobody was going to look at those charts.
 
-Alerts follow the same logic. At first there were alerts on devices that go offline as a matter of course (a computer that is switched off, IoT devices that sleep), and the notifications never stopped. **Alerts have to be few and accurate**, or the one that matters gets buried.
-
 Before installing anything now I ask one question: what happens if I don't.
 
 ---
 
 ## What goes wrong when working with AI
 
-Several mistakes in these three days had nothing to do with networking. They came from many hands changing one environment at once, where some of the hands were agents.
+Several mistakes had nothing to do with networking. They came from many hands changing one environment at once, where some of the hands were agents.
 
 - **Reporting the state from memory.** One agent said "there is no AdGuard at home" when another had installed it five minutes earlier. When someone else is changing things, reread the records and look at the real state before reporting.
 - **A backup goes stale.** A router upgrade was scheduled for the middle of the night and did not run: after it was scheduled, the configuration changed in four places, and the backup no longer matched. An operation that cuts the network also belongs in an hour when someone is there.
 - **Configured but not verified.** Kuma's notification setting was missing a quote, so no alert had actually been sent; WPS on the access point was turned off through the wrong key, and came back on after a restart. The first only shows when you send a test message, the second only when you restart.
-- **The monitor breaks too.** When Kuma was down, the daily check could not send its notification either. Notifications also need to say who sent them, because several sources post messages now.
 
 None of these is a mistake only AI makes. Two people changing one router at the same time would do the same. The difference is that agents move fast, so the mistakes arrive fast.
-
----
-
-## Things I had not understood before
-
-- **ARP is more reliable than ping.** Windows and many IoT devices do not answer ping, but anything online shows up in the router's ARP table. An unknown device can usually be identified from its MAC prefix and where it connects to.
-- **A snapshot is not a backup.** A snapshot sits on the same disk as the data, which makes it a way back before an upgrade; a backup is another copy, the one that saves you when the disk dies. And it only counts once you have restored from it.
-- **Real isolation needs VLANs.** The IoT devices only have a different IP range for now. They are on the same wire and can reach everything else. Real isolation means an access point that supports VLANs and a managed switch.
-- **A firewall only recognises replies.** A camera showed no picture for two reasons: the tool did not support the way its account was shared, and it replied from a different port, which the firewall treated as a new connection and dropped. One symptom can have two causes, and fixing one does not fix it.
-- **Home Assistant is worth it for joining different brands together.** With a single TV connected, it looks as if it can do nothing.
-
----
-
-## The rules I work by now
-
-1. Back up before changing a setting, and write down how to undo it.
-2. Measure before the change and after it.
-3. Change one thing at a time.
-4. Start a diagnosis with what the failures share, and with the cheapest check.
-5. Do anything that cuts the network or needs a restart when someone is there.
-6. Passwords and tokens live in restricted files only: not in git, not pasted into a chat.
-7. Every change goes into the device inventory, with the time and who made it.
-8. Remove services nobody uses.
 
 ---
 

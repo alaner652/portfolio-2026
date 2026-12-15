@@ -95,12 +95,12 @@ _Next.js · Drizzle ORM · SQLite · LINE Messaging API_
 - Scan a QR code to order; order status is pushed to the owner over LINE in real time.
 - Orders modeled as a state machine and synced over SSE; orders keep a snapshot so menu edits never alter past orders.
 
-### Girls Band Shot — subtitle screenshot search
+### Girls Band Shot — a gallery of girls-band anime dialogue
 
 _Next.js · Python · EasyOCR · ffmpeg_
 
-- Built a subtitle index with OCR to find the frame for any line across three series.
-- Switched to on-demand ffmpeg generation plus an LRU cache, cutting image storage from 4 GB to zero.
+- Reads each line off the subtitles in the video; five series can be browsed episode by episode, or searched by typing a line.
+- Search tolerates characters that sound the same or are a few off; thumbnails are cut ahead of time, full frames and GIFs with ffmpeg on request.
 
 ---
 
