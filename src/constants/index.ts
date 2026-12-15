@@ -371,10 +371,11 @@ export const WORK_ITEMS: WorkItem[] = [
     category: '工具',
     slug: 'homelab',
     title: 'Homelab',
-    result: '家裡的路由器和一台 Proxmox 主機：一句一幀就跑在上面，對外只走 Cloudflare Tunnel。',
+    result: '家裡的網路和一台 Proxmox 主機：一句一幀跑在上面，對外不開埠。',
     description:
-      '退役的迷你電腦裝 OpenWrt 當路由器，一台主機用 Proxmox 開虛擬機，一句一幀、Home Assistant 和監控都跑在上面。DNS 由 AdGuard 接管，Uptime Kuma 監看服務並把告警送到 Discord，每天自動備份、巡檢一次。網站對外只走 Cloudflare Tunnel，自己從外面進來走 Tailscale。設備和每一次變更都記在一份清冊裡。',
+      '網站由虛擬機連出去到 Cloudflare Tunnel，我自己和監視器都走 VPN，對外不開任何埠。監控、告警、每日備份和巡檢都是自動的。',
     metrics: ['Proxmox', 'OpenWrt', 'Docker', 'Cloudflare Tunnel', 'Tailscale'],
+    preview: '/shots/works/homelab/cover.jpg',
   },
   {
     status: '可遊玩的原型',

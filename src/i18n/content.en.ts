@@ -65,9 +65,9 @@ export const WORK_EN: Record<
   },
   homelab: {
     status: 'Live',
-    result: 'The router at home and one Proxmox host: Girls Band Shot runs on it and reaches the outside only through Cloudflare Tunnel.',
+    result: 'The network at home and one Proxmox host: Girls Band Shot runs on it, with no port open to the outside.',
     description:
-      'A retired mini PC runs OpenWrt as the router, and one host runs Proxmox with virtual machines for Girls Band Shot, Home Assistant and monitoring. AdGuard handles DNS, Uptime Kuma watches the services and sends alerts to Discord, and a backup and a check run every day. The site reaches the outside only through Cloudflare Tunnel, and I come in from outside over Tailscale. Every device and every change is written down in one inventory.',
+      'The website\'s VM connects out to Cloudflare Tunnel, and the cameras and I come in over a VPN, so no port is open to the outside. Monitoring, alerts, the daily backup and the daily check all run by themselves.',
   },
   order: {
     status: 'Paused',

@@ -1,0 +1,37 @@
+## 拓撲
+
+```mermaid
+flowchart TB
+  internet(("Internet"))
+  vpn["Tailscale VPN<br/>自己的筆電與手機"]
+
+  internet --- modem["ISP 數據機"]
+  modem --- router["OpenWrt 路由器<br/>防火牆 · DHCP · 備用 DNS"]
+  vpn -. "遠端管理、看監視器" .-> router
+
+  router --- sw["Gigabit 交換機"]
+  sw --- ap["Wi-Fi AP ×2"]
+  sw --- pc["桌機"]
+  sw --- PVE
+  ap -.- clients["手機 · 筆電 · 電視"]
+  ap -.- iot["IoT 網段<br/>攝影機 · 門鎖"]
+  ap --- nvr["監視器主機<br/>只走 VPN"]
+
+  subgraph PVE["Proxmox VE 主機"]
+    direction TB
+    ha["VM：Home Assistant"]
+    agent["VM：AI agent<br/>AdGuard DNS · 每日巡檢"]
+    kuma["LXC：Uptime Kuma<br/>監控 → Discord 告警"]
+    web["VM：網站<br/>Next.js + Docker"]
+    bk[("每日備份<br/>SSD 與 HDD 交叉存放")]
+  end
+
+  kuma -. 監控 .-> web
+  web == "連出去，不開埠" ==> cf["Cloudflare Tunnel<br/>訪客從這裡進來"]
+```
+
+- **對外不開埠。** 網站由虛擬機主動連出去到 Cloudflare Tunnel；我自己從外面進來、看監視器，都走 VPN。
+- **IoT 另一個網段。** 攝影機和門鎖連不到路由器的管理介面。它們和主網段還在同一條線上，要真的隔離得等換支援 VLAN 的設備。
+- **備份交叉存放。** 每天備份一次，SSD 上的機器備到 HDD，反過來也是。
+
+這套是怎麼整理成現在這樣的，寫在[三天重整家裡的網路](/blog/home-network-three-day-rebuild)。

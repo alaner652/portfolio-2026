@@ -1,0 +1,37 @@
+## Topology
+
+```mermaid
+flowchart TB
+  internet(("Internet"))
+  vpn["Tailscale VPN<br/>my laptop and phone"]
+
+  internet --- modem["ISP modem"]
+  modem --- router["OpenWrt router<br/>firewall · DHCP · backup DNS"]
+  vpn -. "remote admin, cameras" .-> router
+
+  router --- sw["Gigabit switch"]
+  sw --- ap["Wi-Fi AP ×2"]
+  sw --- pc["Desktop"]
+  sw --- PVE
+  ap -.- clients["Phones · laptops · TV"]
+  ap -.- iot["IoT subnet<br/>cameras · door lock"]
+  ap --- nvr["Camera recorder<br/>VPN only"]
+
+  subgraph PVE["Proxmox VE host"]
+    direction TB
+    ha["VM: Home Assistant"]
+    agent["VM: AI agent<br/>AdGuard DNS · daily check"]
+    kuma["LXC: Uptime Kuma<br/>monitoring → Discord alerts"]
+    web["VM: website<br/>Next.js + Docker"]
+    bk[("Daily backup<br/>SSD and HDD, each to the other")]
+  end
+
+  kuma -. monitors .-> web
+  web == "connects out, no open port" ==> cf["Cloudflare Tunnel<br/>visitors come in here"]
+```
+
+- **No port open to the outside.** The website's VM connects out to Cloudflare Tunnel; when I come in from outside, or look at the cameras, it is over the VPN.
+- **IoT on its own subnet.** The cameras and the door lock cannot reach the router's admin page. They still share a wire with the main subnet, and real isolation waits for hardware that supports VLANs.
+- **Backups cross over.** Once a day, machines on the SSD are backed up to the HDD, and the other way round.
+
+How it came to look like this is in [Three days rebuilding the home network](/blog/home-network-three-day-rebuild).
