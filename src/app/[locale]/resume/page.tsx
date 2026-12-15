@@ -74,7 +74,7 @@ function Bullets({ source }: { source: string }) {
 }
 
 const ALIASES: Record<string, string> = {
-  'Breakfast shop ordering system': 'order',
+  'Town Pass Assistant': 'taipei-codefest',
   'Girls Band Shot': 'girls-band-shot',
 }
 function caseHref(title: string) {
