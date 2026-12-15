@@ -151,7 +151,7 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
           }}
           className="resume-paper border-line bg-[#14171a] border px-4.5 py-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] md:px-16 md:py-14 print:border-0 print:p-0 print:shadow-none"
         >
-          <header className="border-text grid gap-4 border-b-2 pb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-6 md:pb-7">
+          <header className="border-text grid gap-4 border-b-2 pb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-6 md:pb-7 print:grid-cols-[minmax(0,1fr)_auto] print:items-end">
             <div>
               <h1 className="text-text text-[34px] leading-none font-black tracking-[-0.02em] md:text-[52px]">
                 吳宸麒{' '}
@@ -163,7 +163,7 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
                 {d.role}
               </div>
             </div>
-            <div className="text-text font-mono text-xs leading-[1.9] md:text-right md:text-[12.5px]">
+            <div className="text-text font-mono text-xs leading-[1.9] md:text-right md:text-[12.5px] print:text-right">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="hover:text-accent transition-colors"
@@ -194,7 +194,7 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
             </p>
           )}
 
-          <div className="mt-7 grid gap-10 md:mt-9 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-12">
+          <div className="mt-7 grid gap-10 md:mt-9 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-12 print:mt-5 print:grid-cols-[minmax(0,2.5fr)_minmax(0,1fr)] print:gap-9">
             <div>
               <H>{d.experience}</H>
               {experience.map((e) => (
@@ -275,7 +275,7 @@ export default async function ResumePage({ params }: { params: Promise<{ locale:
             </div>
           </div>
 
-          <div className="mt-8 flex justify-end md:mt-10">
+          <div className="mt-8 flex justify-end md:mt-10 print:hidden">
             <span className="font-hand text-accent inline-block -rotate-3 text-[28px] md:text-[34px]">
               {d.signature}
             </span>

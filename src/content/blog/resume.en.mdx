@@ -21,10 +21,10 @@ Software engineer who takes a system from requirements to launch and operations 
 
 2026 – present
 
-- Disclosed vulnerabilities in the school's administrative system through HITCON ZeroDay, including an IDOR that exposed other students' data; then brought in by the computing center to assess and fix within authorization.
-- Wrote Python tools that automated operations work previously done by hand.
-- Proposed a WAF and reverse-proxy hardening plan, later carried out by a vendor along largely the same lines.
-- Recognized by the school with two merit citations, a certificate and a scholarship.
+- Disclosed vulnerabilities in the school's administrative system through HITCON ZeroDay, one an IDOR exposing other students' data; then brought in by the computing center to fix them.
+- Wrote Python tools that automated operations work done by hand.
+- Proposed a WAF and reverse-proxy plan that a vendor later carried out along the same lines.
+- Awarded two merit citations, a certificate and a scholarship by the school.
 
 ### Lead scripter · CubexStudios · Remote
 
@@ -36,7 +36,7 @@ Software engineer who takes a system from requirements to launch and operations 
 
 2022 – 2024
 
-- Regular work with developers around the world, all in English: combat, FPS, progression and inventory systems in Luau.
+- With developers abroad, in English: combat, FPS, progression and inventory systems.
 
 ---
 
@@ -48,44 +48,38 @@ Software engineer who takes a system from requirements to launch and operations 
 
 _Java · Spring Boot · React · SQLite · Docker_
 
-- Built solo and deployed on the school's own server, now live; not a line of the school's existing systems was changed.
-- Timetables and roles are read from the school database read-only, and credentials are forwarded to the school's sign-in; no school password is stored.
+- Built solo and live on the school's server; none of its existing systems was changed.
+- Reads timetables and roles from the school database, read-only; stores no passwords.
 - Daily backups, with the restore rehearsed before launch.
 
 ### Testa LMS — online learning platform for a school
 
 _Java · Spring Boot · Vue · PostgreSQL · Docker_
 
-- Built solo: courses, materials, assignments, grades and online exams; deployed on the school's VM, not yet in use.
-- Exam timing, submission and grading happen only on the server, and papers sent to candidates never contain answers.
-- Load tested to 10,000 people at once with a laptop as the server: 0.2 s responses up to 6,000, and no server errors at 10,000.
+- Built solo: courses, assignments, grades and exams; on the school's VM, not yet in use.
+- Exams are timed and graded on the server only; papers sent out never contain answers.
+- Held 10,000 concurrent users on a laptop: 0.2 s responses up to 6,000, no server errors.
 
 ### Town Pass Assistant — Honorable Mention, Taipei CodeFest 2026
 
 _TypeScript · Vue · MCP · Vitest_
 
 - Team of five; I handled the pitch, the agent design and tool integration.
-- Wrote the MVP with MCP and Claude, then moved to direct function calls, wrapping Town Pass services and open data as read-only tools.
-
-### TPCU MCP — the school system inside an AI chat
-
-_TypeScript · MCP · Vitest_
-
-- Timetable, attendance, grades, leave requests and work-study clock-ins as MCP tools; credentials stay in memory, and tools that change data ask the user first.
+- Wrote the MVP with MCP and Claude; city services and open data became read-only tools.
 
 ### Girls Band Shot — a gallery of girls-band anime dialogue
 
 _Next.js · SQLite · ffmpeg · Docker_
 
-- Lines from five series, read off the subtitles in the video; browse episode by episode, or type a line to find that moment.
-- Search tolerates characters that sound the same or are a few off; it runs on my own Proxmox host at home, reachable only through Cloudflare Tunnel.
+- Lines from five series, read off the subtitles; browse by episode or search for a line.
+- Sound-alike and near-miss search; self-hosted on Proxmox behind Cloudflare Tunnel.
 
 ### Build The Cat Gunner — Roblox game
 
 _Luau · Rojo · Lune_
 
-- Built and published solo, launched October 2026; design, UI, balancing, ads and post-launch analytics all my own.
-- Server-authoritative: the client only sends intent, and every remote checks rate, types, ownership and balance.
+- Built and published solo, launched October 2026: design, UI, balancing, ads, analytics.
+- Server-authoritative: every remote checks rate, types, ownership and balance.
 
 ---
 

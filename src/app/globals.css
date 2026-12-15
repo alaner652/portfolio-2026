@@ -422,6 +422,28 @@
   }
 }
 
+/* The resume prints as one A4 sheet: the screen layout, scaled down to fit. */
+@page {
+  size: A4;
+  margin: 11mm 12mm;
+}
+@media print {
+  .resume-paper {
+    zoom: 0.75;
+  }
+  .resume-paper .prose-cv,
+  .resume-paper p,
+  .resume-paper dl {
+    line-height: 1.5;
+  }
+  .resume-paper section {
+    padding-block: 9px;
+  }
+  .resume-paper a[href^='http']::after {
+    content: '';
+  }
+}
+
 @font-face {
   font-family: 'Latin Quotes';
   src: local('Helvetica Neue'), local('Roboto'), local('Segoe UI'), local('Arial');
