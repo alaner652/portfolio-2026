@@ -4,6 +4,7 @@ import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import type { PluggableList } from 'unified'
 
+import { BarChart } from '@/components/common/BarChart'
 import { Card } from '@/components/common/Card'
 import { Columns } from '@/components/common/Columns'
 import { Decision } from '@/components/common/Decision'
@@ -12,6 +13,7 @@ import { MacWindow } from '@/components/common/MacWindow'
 import { Mermaid } from '@/components/common/Mermaid'
 import { MetricChip } from '@/components/common/MetricChip'
 import { RevealWrapper } from '@/components/common/RevealWrapper'
+import { StepChart } from '@/components/common/StepChart'
 import { TaskList } from '@/components/common/TaskList'
 
 export function Pre({ children }: { children: ReactNode }) {
@@ -73,4 +75,6 @@ export const mdxComponents = {
   Eyebrow,
   MetricChip,
   RevealWrapper,
+  BarChart,
+  StepChart,
 }
